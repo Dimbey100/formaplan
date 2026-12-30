@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>FormaPlan — Para</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="theme-color" content="#020617" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #0f172a;
+      --card2: #162036;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --accent-light: #7dd3fc;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --partner: #f472b6;
+      --partner-soft: rgba(244, 114, 182, 0.16);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+    }
+
+    /* Profile: Łukasz Light */
+    body.profile-lukasz.light {
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --card2: #e0f2fe;
+      --border: #bae6fd;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-strong: #0369a1;
+      --accent-light: #38bdf8;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.13);
+      --shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
+    }
+
+    /* Profile: Ania Dark (plum-pink) */
+    body.profile-ania {
+      --bg: #140717;
+      --card: #221028;
+      --card2: #2d1635;
+      --border: #44224f;
+      --text: #f8fafc;
+      --muted: #c4a7ce;
+      --accent: #f472b6;
+      --accent-strong: #ec4899;
+      --accent-light: #f9a8d4;
+      --accent-soft: rgba(244, 114, 182, 0.16);
+      --partner: #38bdf8;
+      --partner-soft: rgba(56, 189, 248, 0.16);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Profile: Ania Light (Default — pastel pink) */
+    body.profile-ania.light {
+      --bg: #fff5f9;
+      --card: #ffffff;
+      --card2: #fce7f3;
+      --border: #fbcfe8;
+      --text: #2a1228;
+      --muted: #7a5275;
+      --accent: #ec4899;
+      --accent-strong: #db2777;
+      --accent-light: #f472b6;
+      --accent-soft: rgba(236, 72, 153, 0.12);
+      --partner: #0284c7;
+      --partner-soft: rgba(2, 132, 199, 0.12);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.13);
+      --shadow: 0 8px 24px rgba(219, 39, 119, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: calc(12px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 20px; color: #ffffff;
+      box-shadow: 0 4px 16px var(--accent-soft);
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -.3px; line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      display: grid; place-items: center;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(.94); }
+
+    .preview-switch {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11.5px; font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 11px; font-weight: 600; color: var(--muted);
+      cursor: pointer;
+    }
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+    .sync-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .sync-dot.busy { background: var(--amber); animation: pulse 1s infinite; }
+    .sync-dot.err { background: var(--red); }
+
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+    /* Cards & common */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px;
+    }
+    .card-title { font-size: 15px; font-weight: 800; letter-spacing: -.2px; }
+    .card-sub { font-size: 12px; color: var(--muted); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .badge.green { background: var(--green-soft); color: var(--green); }
+    .badge.partner { background: var(--partner-soft); color: var(--partner); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 13px;
+      padding: 11px 16px;
+      font-size: 14px; font-weight: 700;
+      cursor: pointer;
+      transition: transform .12s ease, opacity .15s ease;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #ffffff;
+      box-shadow: 0 6px 18px var(--accent-soft);
+    }
+    body.profile-lukasz:not(.light) .btn-primary { color: #041320; }
+    .btn-green {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #04130a;
+    }
+    .btn-ghost {
+      background: var(--card2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    .btn-full { width: 100%; }
+
+    /* Partner mini banner */
+    .partner-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 13px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--card), var(--card2));
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .partner-strip-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .partner-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--partner), var(--accent));
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 14px; color: #fff;
+      flex-shrink: 0; position: relative;
+    }
+    .live-dot {
+      position: absolute; bottom: -1px; right: -1px;
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--green); border: 2px solid var(--card);
+      animation: pulse 1.2s infinite;
+    }
+    .partner-strip-text { min-width: 0; }
+    .partner-strip-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .partner-strip-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+    /* Week strip Pn-Nd */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .day-pill {
+      position: relative;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px;
+      padding: 9px 2px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .day-pill.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .day-pill.done {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+    .day-pill.today .day-name { color: var(--accent); font-weight: 800; }
+    .day-name { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .day-ico { font-size: 15px; line-height: 1; }
+    .day-tag { font-size: 9px; font-weight: 700; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .couple-gym-badge {
+      position: absolute; top: -5px; right: -4px;
+      font-size: 10px; background: var(--card);
+      border: 1px solid var(--partner);
+      border-radius: 999px; padding: 0 3px; line-height: 14px;
+    }
+
+    /* Habits 3-col grid */
+    .habits-bar-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px; gap: 8px;
+    }
+    .habits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .habit-tile {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 8px 9px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      transition: border-color .2s, background .2s;
+    }
+    .habit-tile.done {
+      border-color: var(--green);
+      background: linear-gradient(180deg, var(--green-soft), var(--card));
+    }
+    .habit-check {
+      position: absolute; top: 7px; right: 7px;
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--card2);
+      color: var(--muted);
+      font-size: 11px; font-weight: 900;
+      display: grid; place-items: center;
+      cursor: pointer;
+    }
+    .habit-tile.done .habit-check {
+      background: var(--green); border-color: var(--green); color: #ffffff;
+    }
+    .habit-name { font-size: 11px; font-weight: 700; color: var(--muted); padding-right: 22px; }
+    .habit-val { font-size: 15.5px; font-weight: 900; letter-spacing: -.3px; }
+    .habit-target { font-size: 10px; color: var(--muted); font-weight: 600; }
+    .habit-prog { height: 5px; border-radius: 99px; background: var(--card2); overflow: hidden; }
+    .habit-prog-fill {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      transition: width .25s ease;
+    }
+    .habit-tile.done .habit-prog-fill { background: var(--green); }
+    .habit-btns { display: flex; gap: 4px; }
+    .habit-mini-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--card2);
+      color: var(--text);
+      font-size: 10px; font-weight: 700;
+      padding: 5px 2px; border-radius: 8px;
+      cursor: pointer;
+    }
+    .habit-mini-btn:active { transform: scale(.94); }
+
+    /* Presets & Chips */
+    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip {
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card2); color: var(--muted);
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Exercise list */
+    .ex-item {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .ex-item:last-child { border-bottom: none; padding-bottom: 2px; }
+    .ex-name { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+    .ex-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Live workout UI */
+    .live-bar {
+      position: sticky; top: 8px; z-index: 25;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: linear-gradient(135deg, var(--card2), var(--card));
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+    .set-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .set-table th {
+      font-size: 10px; text-transform: uppercase; letter-spacing: .5px;
+      color: var(--muted); font-weight: 700; padding: 4px 3px; text-align: center;
+    }
+    .set-table td { padding: 4px 3px; text-align: center; }
+    .set-input {
+      width: 66px; padding: 7px 5px; text-align: center;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card2); color: var(--text);
+      font-size: 14px; font-weight: 700;
+    }
+    .set-input:focus { outline: none; border-color: var(--accent); }
+    .set-done-btn {
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card2); color: var(--muted);
+      font-size: 15px; font-weight: 900; cursor: pointer;
+    }
+    .set-done-btn.checked {
+      background: var(--green); border-color: var(--green); color: #ffffff;
+    }
+    tr.row-done td { opacity: .78; }
+
+    /* Subtabs */
+    .subtabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 4px; margin-bottom: 12px;
+    }
+    .subtab {
+      border: none; background: transparent; color: var(--muted);
+      padding: 8px 6px; border-radius: 10px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .subtab.active { background: var(--accent-soft); color: var(--accent); }
+
+    /* FIFA Radar */
+    .fifa-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .fifa-ovr-row {
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(135deg, var(--accent-soft), var(--card2));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 15px;
+    }
+    .ovr-num {
+      font-size: 38px; font-weight: 950; line-height: 1;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .radar-svg { width: 100%; max-width: 310px; height: auto; display: block; }
+
+    /* Balance & Progress bars */
+    .bal-track {
+      height: 14px; border-radius: 99px;
+      background: var(--card2); overflow: hidden;
+      display: flex; margin: 8px 0;
+      border: 1px solid var(--border);
+    }
+    .bal-left { background: linear-gradient(90deg, var(--accent), var(--accent-strong)); transition: width .3s; }
+    .bal-right { background: linear-gradient(90deg, #22c55e, #10b981); transition: width .3s; }
+
+    .pbar { height: 9px; border-radius: 99px; background: var(--card2); overflow: hidden; margin-top: 6px; }
+    .pbar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--green)); transition: width .3s; }
+
+    /* Weight stepper */
+    .stepper-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 10px 0; }
+    .step-btn {
+      padding: 9px 10px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--card2);
+      color: var(--text); font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .weight-main-input {
+      width: 92px; padding: 9px 6px; text-align: center;
+      border-radius: 12px; border: 1.5px solid var(--accent);
+      background: var(--bg); color: var(--text);
+      font-size: 20px; font-weight: 900;
+    }
+
+    /* Stats grid */
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-box {
+      background: var(--card2); border: 1px solid var(--border);
+      border-radius: 13px; padding: 10px 8px; text-align: center;
+    }
+    .stat-box-val { font-size: 17px; font-weight: 900; }
+    .stat-box-lbl { font-size: 10.5px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+    /* Bottom navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+      backdrop-filter: blur(14px);
+    }
+    .bottom-nav-inner {
+      max-width: 520px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 6px 4px; border-radius: 12px;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+      position: relative;
+    }
+    .nav-btn .nav-ico { font-size: 19px; line-height: 1; }
+    .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
+    .nav-dot {
+      position: absolute; top: 4px; right: 24%;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--partner);
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none; align-items: flex-end; justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 500px; max-height: 88vh; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.6);
+    }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .text-input, select {
+      width: 100%; padding: 10px 12px;
+      border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card2); color: var(--text);
+      font-size: 14px; font-weight: 600;
+    }
+    .text-input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    .toast {
+      position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      z-index: 80;
+      background: var(--card2); border: 1.5px solid var(--accent);
+      color: var(--text); padding: 11px 16px; border-radius: 14px;
+      font-size: 13px; font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0,0,0,.35);
+      transition: transform .28s cubic-bezier(.22,1,.36,1);
+      max-width: 92vw; text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .cheer-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 10px; }
+    .cheer-btn {
+      border: 1px solid var(--border); background: var(--card2); color: var(--text);
+      border-radius: 12px; padding: 9px 4px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .cheer-btn span:first-child { font-size: 18px; }
+    .cheer-btn:active { transform: scale(.93); border-color: var(--partner); }
+
+    .divider { height: 1px; background: var(--border); margin: 12px 0; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+    .energy-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .energy-btn {
+      border: 1px solid var(--border); background: var(--card2); color: var(--muted);
+      border-radius: 11px; padding: 8px 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .energy-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="app">
+    <!-- Top Header -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-logo">F</div>
+        <div>
+          <div class="brand-title">FormaPlan <span id="brandUserName" style="color:var(--accent)"></span></div>
+          <div class="brand-sub">
+            <span id="syncPill" class="sync-pill" onclick="manualSync()">
+              <span id="syncDot" class="sync-dot"></span>
+              <span id="syncText">Tryb lokalny</span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="preview-switch" id="previewSwitchBtn" style="display:none" onclick="togglePreviewProfile()">Podgląd: Łukasz</button>
+        <button class="icon-btn" id="themeToggleBtn" title="Zmień tryb jasny/ciemny" onclick="toggleTheme()">☀️</button>
+        <button class="icon-btn" title="Ustawienia i chmura" onclick="openSettings()">⚙</button>
+      </div>
+    </div>
+
+    <!-- Main dynamic container -->
+    <div id="mainView"></div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" id="nav-plan" onclick="setTab('plan')">
+        <span class="nav-ico">📅</span><span>Plan</span>
+      </button>
+      <button class="nav-btn" id="nav-progress" onclick="setTab('progress')">
+        <span class="nav-ico">📊</span><span>Postępy</span>
+      </button>
+      <button class="nav-btn" id="nav-couple" onclick="setTab('couple')">
+        <span class="nav-ico">💞</span><span>Para</span>
+        <span class="nav-dot" id="coupleNavDot" style="display:none"></span>
+      </button>
+      <button class="nav-btn" id="nav-history" onclick="setTab('history')">
+        <span class="nav-ico">🏆</span><span>Historia</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal Container -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div id="modalContent" class="modal"></div>
+  </div>
+
+  <canvas id="shareCanvas" width="1080" height="1350" style="display:none"></canvas>
+
+<script>
+const DB_URL = "https://formaplan-para-default-rtdb.europe-west1.firebasedatabase.app";
+
+const PROFILES = {
+  lukasz: {
+    userKey: "lukasz",
+    partnerKey: "ania",
+    userName: "Łukasz",
+    partnerName: "Ania",
+    appTitle: "FormaPlan — Łukasz",
+    storageKey: "formaplan_lukasz_v3",
+    legacyKeys: ["formaplan_v2", "formaplan_state", "formaplan_v5_data"],
+    accent: "#38bdf8",
+    partnerAccent: "#f472b6",
+    defaultLightMode: false,
+    themeColorDark: "#020617",
+    themeColorLight: "#f0f9ff",
+    bgDark: "#020617",
+    cardDark: "#0f172a",
+    weeklyPresets: [
+      { id: "lukasz_4g1h", label: "4× Siłownia + 1× Dom", schedule: ["push", "pull", "home_cal", "rest", "legs", "upper", "rest"] },
+      { id: "lukasz_3g1h", label: "3× Siłownia + 1× Dom", schedule: ["push", "rest", "pull", "home_cal", "legs", "rest", "rest"] }
+    ],
+    defaultSchedule: ["push", "pull", "home_cal", "rest", "legs", "upper", "rest"],
+    habits: [
+      { id: "protein", name: "Białko", unit: "g", target: 110, steps: [15, 25], icon: "🥩" },
+      { id: "creatine", name: "Kreatyna", unit: "g", target: 5, steps: [5], fixed: true, icon: "⚡" },
+      { id: "calories", name: "Kalorie", unit: "kcal", target: 3000, steps: [250, 500], icon: "🔥" }
+    ],
+    muscles: [
+      { id: "klatka", label: "Klatka", group: "push", weeklyTarget: 12 },
+      { id: "plecy", label: "Plecy", group: "pull", weeklyTarget: 14 },
+      { id: "barki", label: "Barki", group: "push", weeklyTarget: 10 },
+      { id: "nogi", label: "Nogi", group: "legs", weeklyTarget: 12 },
+      { id: "biceps", label: "Biceps", group: "pull", weeklyTarget: 8 },
+      { id: "triceps", label: "Triceps", group: "push", weeklyTarget: 8 }
+    ],
+    balanceConfig: {
+      title: "Równowaga Push vs. Pull",
+      leftLabel: "Push (Klatka, Barki, Triceps)",
+      rightLabel: "Pull (Plecy, Biceps)",
+      leftIds: ["klatka", "barki", "triceps"],
+      rightIds: ["plecy", "biceps"],
+      idealMin: 44,
+      idealMax: 56,
+      tipGood: "Świetny balans Push/Pull — zdrowe barki i równomierny rozwój góry ciała.",
+      tipLeft: "Przewaga Push — dorzuć 2–3 serie na plecy lub Face Pull dla równowagi postawy.",
+      tipRight: "Przewaga Pull — plecy pracują mocno, możesz lekko podbić objętość klatki lub barków."
+    },
+    defaultGoals: [
+      { id: "g1", name: "Wyciskanie leżąc", current: 80, target: 100, unit: "kg", match: "wyciskanie sztangi" },
+      { id: "g2", name: "Przysiad ze sztangą", current: 95, target: 120, unit: "kg", match: "przysiad ze sztangą" },
+      { id: "g3", name: "Podciągnięcia w serii", current: 10, target: 20, unit: "powt.", match: "podciąganie", byReps: true },
+      { id: "g4", name: "Pompki w serii", current: 45, target: 100, unit: "powt.", match: "pompki klasyczne", byReps: true }
+    ],
+    defaultWeight: 78.5,
+    templates: {
+      push: {
+        id: "push", name: "Push (Klatka, Barki, Triceps)", short: "Push", loc: "gym",
+        exercises: [
+          { id: "bp", name: "Wyciskanie sztangi na ławce płaskiej", muscle: "klatka", sec: "triceps", sets: 4, reps: "6-8", weight: 75 },
+          { id: "ibp", name: "Wyciskanie hantli na skosie górnym", muscle: "klatka", sec: "barki", sets: 3, reps: "8-10", weight: 26 },
+          { id: "ohp", name: "Wyciskanie żołnierskie (OHP)", muscle: "barki", sec: "triceps", sets: 3, reps: "8-10", weight: 45 },
+          { id: "lat", name: "Wznosy hantli bokiem", muscle: "barki", sets: 4, reps: "12-15", weight: 10 },
+          { id: "tri", name: "Prostowanie ramion na wyciągu (lina)", muscle: "triceps", sets: 3, reps: "10-12", weight: 25 }
+        ]
+      },
+      pull: {
+        id: "pull", name: "Pull (Plecy, Biceps)", short: "Pull", loc: "gym",
+        exercises: [
+          { id: "pullup", name: "Podciąganie na drążku nachwytem", muscle: "plecy", sec: "biceps", sets: 4, reps: "6-10", weight: 0 },
+          { id: "row", name: "Wiosłowanie sztangą w opadzie", muscle: "plecy", sec: "biceps", sets: 4, reps: "8-10", weight: 70 },
+          { id: "pulldown", name: "Ściąganie drążka wyciągu górnego", muscle: "plecy", sets: 3, reps: "10-12", weight: 55 },
+          { id: "fp", name: "Face Pull (wyciąg górny)", muscle: "barki", sec: "plecy", sets: 3, reps: "15", weight: 20 },
+          { id: "bic", name: "Uginanie ramion ze sztangą łamaną", muscle: "biceps", sets: 3, reps: "10-12", weight: 30 },
+          { id: "ham", name: "Uginanie młotkowe hantlami", muscle: "biceps", sets: 3, reps: "12", weight: 14 }
+        ]
+      },
+      legs: {
+        id: "legs", name: "Nogi & Barki", short: "Nogi", loc: "gym",
+        exercises: [
+          { id: "sq", name: "Przysiad ze sztangą (Back Squat)", muscle: "nogi", sets: 4, reps: "6-8", weight: 90 },
+          { id: "rdl", name: "Rumuński martwy ciąg (RDL)", muscle: "nogi", sec: "plecy", sets: 4, reps: "8-10", weight: 85 },
+          { id: "lp", name: "Wypychanie nóg na suwnicy", muscle: "nogi", sets: 3, reps: "10-12", weight: 140 },
+          { id: "lc", name: "Uginanie nóg leżąc (dwójki)", muscle: "nogi", sets: 3, reps: "12", weight: 45 },
+          { id: "lat2", name: "Wznosy bokiem na wyciągu", muscle: "barki", sets: 3, reps: "12-15", weight: 7.5 }
+        ]
+      },
+      upper: {
+        id: "upper", name: "Góra Full (Klatka, Plecy, Ramiona)", short: "Góra", loc: "gym",
+        exercises: [
+          { id: "dips", name: "Pompki na poręczach (Dips)", muscle: "klatka", sec: "triceps", sets: 4, reps: "8-12", weight: 10 },
+          { id: "crow", name: "Wiosłowanie na wyciągu dolnym", muscle: "plecy", sec: "biceps", sets: 4, reps: "10-12", weight: 60 },
+          { id: "fly", name: "Rozpiętki na maszynie Butterfly", muscle: "klatka", sets: 3, reps: "12-15", weight: 50 },
+          { id: "ohp2", name: "Wyciskanie hantli siedząc", muscle: "barki", sets: 3, reps: "10", weight: 20 },
+          { id: "sup_b", name: "Uginanie hantli z supinacją", muscle: "biceps", sets: 3, reps: "10-12", weight: 14 },
+          { id: "fr", name: "Wyciskanie francuskie hantlą", muscle: "triceps", sets: 3, reps: "10-12", weight: 24 }
+        ]
+      },
+      home_cal: {
+        id: "home_cal", name: "Dom: Kalistenika & Pompa", short: "Dom", loc: "home",
+        exercises: [
+          { id: "pushups", name: "Pompki klasyczne / diamentowe", muscle: "klatka", sec: "triceps", sets: 4, reps: "20", weight: 0 },
+          { id: "h_pull", name: "Podciąganie na drążku w domu", muscle: "plecy", sec: "biceps", sets: 4, reps: "8-10", weight: 0 },
+          { id: "pike", name: "Pompki Pike (barki)", muscle: "barki", sec: "triceps", sets: 3, reps: "12", weight: 0 },
+          { id: "bulg", name: "Przysiad bułgarski (masa ciała)", muscle: "nogi", sets: 3, reps: "15", weight: 0 }
+        ]
+      }
+    }
+  },
+  ania: {
+    userKey: "ania",
+    partnerKey: "lukasz",
+    userName: "Ania",
+    partnerName: "Łukasz",
+    appTitle: "FormaPlan — Ania",
+    storageKey: "formaplan_ania_v3",
+    legacyKeys: [],
+    accent: "#ec4899",
+    partnerAccent: "#38bdf8",
+    defaultLightMode: true,
+    themeColorDark: "#140717",
+    themeColorLight: "#fff5f9",
+    bgDark: "#140717",
+    cardDark: "#221028",
+    weeklyPresets: [
+      { id: "ania_2g1h", label: "2× Siłownia + 1× Dom", schedule: ["gym_a", "rest", "home_a", "rest", "gym_b", "rest", "rest"] },
+      { id: "ania_1g2h", label: "1× Siłownia + 2× Dom", schedule: ["home_a", "rest", "gym_a", "rest", "home_b", "rest", "rest"] }
+    ],
+    defaultSchedule: ["gym_a", "rest", "home_a", "rest", "gym_b", "rest", "rest"],
+    habits: [
+      { id: "protein", name: "Białko", unit: "g", target: 90, steps: [15, 25], icon: "🍓" },
+      { id: "creatine", name: "Kreatyna", unit: "g", target: 5, steps: [5], fixed: true, icon: "✨" },
+      { id: "sleep", name: "Sen", unit: "h", target: 7, steps: [0.5, 1], icon: "🌙" }
+    ],
+    muscles: [
+      { id: "posladki", label: "Pośladki", group: "lower", weeklyTarget: 12 },
+      { id: "uda", label: "Uda", group: "lower", weeklyTarget: 8 },
+      { id: "plecy", label: "Plecy", group: "upper", weeklyTarget: 8 },
+      { id: "ramiona", label: "Ramiona", group: "upper", weeklyTarget: 6 },
+      { id: "klatka", label: "Klatka", group: "upper", weeklyTarget: 4 },
+      { id: "mobilnosc", label: "Core & Mob.", group: "core", weeklyTarget: 8 }
+    ],
+    balanceConfig: {
+      title: "Balans: Pośladki & Dół vs. Góra & Plecy",
+      leftLabel: "Pośladki & Uda",
+      rightLabel: "Plecy, Ramiona, Klatka",
+      leftIds: ["posladki", "uda"],
+      rightIds: ["plecy", "ramiona", "klatka"],
+      idealMin: 48,
+      idealMax: 68,
+      tipGood: "Idealny rozkład z lekkim priorytetem na pośladki i silną, zdrową górą ciała!",
+      tipLeft: "Mocna praca dołu — pamiętaj o seriach na plecy i ramiona dla świetnej postawy.",
+      tipRight: "Góra pracuje świetnie — dorzuć 2 serie na pośladki (Hip Thrust lub Kickbacks)."
+    },
+    defaultGoals: [
+      { id: "g1", name: "Hip Thrust", current: 45, target: 80, unit: "kg", match: "hip thrust" },
+      { id: "g2", name: "Podciąganie na drążku", current: 1, target: 5, unit: "powt.", match: "podciąganie", byReps: true },
+      { id: "g3", name: "Deska (Plank)", current: 60, target: 120, unit: "sek.", match: "deska", byReps: true },
+      { id: "g4", name: "RDL z hantlami (łącznie)", current: 24, target: 40, unit: "kg", match: "rumuński" }
+    ],
+    defaultWeight: 58.0,
+    templates: {
+      gym_a: {
+        id: "gym_a", name: "Siłownia A: Pośladki, Plecy & Klatka", short: "Sił. A", loc: "gym",
+        exercises: [
+          { id: "ht", name: "Hip Thrust ze sztangą / na maszynie", muscle: "posladki", sec: "uda", sets: 4, reps: "8-12", weight: 45 },
+          { id: "rdl_a", name: "Rumuński martwy ciąg z hantlami (RDL)", muscle: "posladki", sec: "uda", sets: 3, reps: "10-12", weight: 24 },
+          { id: "lat_pd", name: "Ściąganie drążka wyciągu górnego (plecy)", muscle: "plecy", sec: "ramiona", sets: 3, reps: "10-12", weight: 30 },
+          { id: "inc_db", name: "Wyciskanie hantli na skosie (klatka)", muscle: "klatka", sec: "ramiona", sets: 3, reps: "10-12", weight: 14 },
+          { id: "abd", name: "Odwodzenie nóg na maszynie (pośladek śr.)", muscle: "posladki", sets: 3, reps: "15", weight: 35 },
+          { id: "fp_a", name: "Face Pull na wyciągu (zdrowe plecy/barki)", muscle: "plecy", sec: "ramiona", sets: 3, reps: "15", weight: 12.5 }
+        ]
+      },
+      gym_b: {
+        id: "gym_b", name: "Siłownia B: Pośladki, Uda & Ramiona", short: "Sił. B", loc: "gym",
+        exercises: [
+          { id: "bss", name: "Przysiad bułgarski z hantlami (lub Goblet)", muscle: "posladki", sec: "uda", sets: 3, reps: "10", weight: 16 },
+          { id: "kick", name: "Kickbacks na wyciągu / Step-Up (pośladki)", muscle: "posladki", sets: 3, reps: "12-15", weight: 10 },
+          { id: "row_a", name: "Wiosłowanie na wyciągu dolnym siedząc", muscle: "plecy", sec: "ramiona", sets: 3, reps: "10-12", weight: 30 },
+          { id: "sh_a", name: "Wznosy hantli bokiem + wyciskanie (ramiona)", muscle: "ramiona", sets: 3, reps: "12", weight: 8 },
+          { id: "tri_a", name: "Prostowanie ramion na wyciągu (triceps)", muscle: "ramiona", sets: 3, reps: "12", weight: 15 },
+          { id: "pec_a", name: "Rozpiętki na maszynie Butterfly (lekko klatka)", muscle: "klatka", sets: 2, reps: "12-15", weight: 20 }
+        ]
+      },
+      home_a: {
+        id: "home_a", name: "Dom A: Mobilność, Plecy & Wielostawowe", short: "Dom A", loc: "home",
+        exercises: [
+          { id: "mob90", name: "Mobilność bioder 90/90 + World's Greatest Stretch", muscle: "mobilnosc", sets: 3, reps: "8", weight: 0 },
+          { id: "bw_sq", name: "Przysiady bez ciężaru (wolne tempo 3s w dół)", muscle: "uda", sec: "posladki", sets: 4, reps: "15", weight: 0 },
+          { id: "pull_a", name: "Podciąganie na drążku (lub z gumą / negatywy)", muscle: "plecy", sec: "ramiona", sets: 4, reps: "5", weight: 0 },
+          { id: "lunge_tw", name: "Wykroki w tył z rotacją tułowia (wielostawowe)", muscle: "posladki", sec: "mobilnosc", sets: 3, reps: "10", weight: 0 },
+          { id: "ytw", name: "Superman & Y-T-W na zdrowe plecy", muscle: "plecy", sec: "mobilnosc", sets: 3, reps: "12", weight: 0 },
+          { id: "sl_gb", name: "Mostek biodrowy na jednej nodze (Glute Bridge)", muscle: "posladki", sets: 3, reps: "12", weight: 0 },
+          { id: "plank", name: "Deska (Plank) — wpisz sekundy w powt.", muscle: "mobilnosc", sets: 3, reps: "60", weight: 0 }
+        ]
+      },
+      home_b: {
+        id: "home_b", name: "Dom B: Zdrowe Plecy, Biodra & Core", short: "Dom B", loc: "home",
+        exercises: [
+          { id: "catcow", name: "Koci grzbiet + otwieranie klatki (Thread the Needle)", muscle: "mobilnosc", sec: "plecy", sets: 3, reps: "10", weight: 0 },
+          { id: "frog", name: "Pozycja żabki + krążenia bioder (Hip CARs)", muscle: "mobilnosc", sets: 3, reps: "8", weight: 0 },
+          { id: "bw_sq2", name: "Przysiady bez ciężaru z pauzą na dole (2s)", muscle: "uda", sec: "posladki", sets: 4, reps: "15", weight: 0 },
+          { id: "pull_b", name: "Podciąganie na drążku (podchwyt / z gumą)", muscle: "plecy", sec: "ramiona", sets: 4, reps: "5", weight: 0 },
+          { id: "sl_rdl", name: "RDL na jednej nodze bez ciężaru (równowaga)", muscle: "posladki", sec: "mobilnosc", sets: 3, reps: "10", weight: 0 },
+          { id: "birddog", name: "Bird-Dog + Dead Bug (zdrowy kręgosłup)", muscle: "mobilnosc", sec: "plecy", sets: 3, reps: "12", weight: 0 },
+          { id: "plank_b", name: "Deska klasyczna lub boczna (sekundy)", muscle: "mobilnosc", sets: 3, reps: "60", weight: 0 }
+        ]
+      }
+    }
+  }
+};
+
+// Automatic profile detection by URL path (/ona/ => Ania, root => Łukasz)
+const IS_GITHUB_PAGES = window.location.hostname.toLowerCase().endsWith("github.io");
+const DETECTED_KEY = /(^|\/)ona(\/|$)/i.test(window.location.pathname) ? "ania" : "lukasz";
+let activeProfileKey = IS_GITHUB_PAGES
+  ? DETECTED_KEY
+  : (localStorage.getItem("formaplan_preview_profile") || DETECTED_KEY);
+let APP_CONFIG = PROFILES[activeProfileKey] || PROFILES.lukasz;
+
+const DAYS_SHORT = ["Pn", "Wt", "Śr", "Cz", "Pt", "Sb", "Nd"];
+const DAYS_FULL = ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota", "Niedziela"];
+
+// ---- Date Helpers ----
+function todayStr(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function getMondayOfWeek(dateObj = new Date()) {
+  const d = new Date(dateObj);
+  d.setHours(0, 0, 0, 0);
+  const day = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - day);
+  return d;
+}
+function dateToYMD(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function getWeekDates(weekOffset = 0) {
+  const mon = getMondayOfWeek();
+  mon.setDate(mon.getDate() + weekOffset * 7);
+  return Array.from({ length: 7 }, (_, i) => {
+    const x = new Date(mon);
+    x.setDate(mon.getDate() + i);
+    return dateToYMD(x);
+  });
+}
+function getTodayWeekdayIdx() { return (new Date().getDay() + 6) % 7; }
+function fmtDatePL(ymd) {
+  if (!ymd) return "";
+  const [y, m, d] = ymd.split("-");
+  return `${d}.${m}.${y}`;
+}
+function fmtNum(n) {
+  if (n === null || n === undefined || isNaN(n)) return "0";
+  return String(Math.round(Number(n) * 10) / 10).replace(".", ",");
+}
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// ---- State Management ----
+function loadJSON(key, fallback) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+  catch { return fallback; }
+}
+
+function createDefaultState() {
+  return {
+    version: 3,
+    userName: APP_CONFIG.userName,
+    updatedAt: 0,
+    lightMode: APP_CONFIG.defaultLightMode,
+    schedule: [...APP_CONFIG.defaultSchedule],
+    templates: JSON.parse(JSON.stringify(APP_CONFIG.templates)),
+    habitsConfig: JSON.parse(JSON.stringify(APP_CONFIG.habits)),
+    habitsLog: {},
+    weights: [],
+    goals: JSON.parse(JSON.stringify(APP_CONFIG.defaultGoals)),
+    history: [],
+    liveStatus: { active: false },
+    activeWorkout: null
+  };
+}
+
+function loadState() {
+  const def = createDefaultState();
+  let saved = loadJSON(APP_CONFIG.storageKey, null);
+  if (!saved && APP_CONFIG.legacyKeys && APP_CONFIG.legacyKeys.length) {
+    for (const k of APP_CONFIG.legacyKeys) {
+      const leg = loadJSON(k, null);
+      if (leg && typeof leg === "object") { saved = leg; break; }
+    }
+  }
+  if (!saved) return def;
+  return {
+    ...def,
+    ...saved,
+    schedule: Array.isArray(saved.schedule) && saved.schedule.length === 7 ? saved.schedule : def.schedule,
+    templates: { ...def.templates, ...(saved.templates || {}) },
+    habitsConfig: Array.isArray(saved.habitsConfig) && saved.habitsConfig.length === 3 ? saved.habitsConfig : def.habitsConfig,
+    habitsLog: saved.habitsLog || {},
+    weights: Array.isArray(saved.weights) ? saved.weights : [],
+    goals: Array.isArray(saved.goals) && saved.goals.length ? saved.goals : def.goals,
+    history: Array.isArray(saved.history) ? saved.history : [],
+    liveStatus: saved.liveStatus || { active: false }
+  };
+}
+
+let state = loadState();
+let pairCode = localStorage.getItem("formaplan_pair_code") || "";
+let partnerState = loadJSON("formaplan_partner_cache_" + APP_CONFIG.userKey, null);
+let sharedData = loadJSON("formaplan_shared_cache", { reactions: [], challenges: { workouts: 28, habitDays: 40, prs: 10 } });
+let lastSeenReactionTs = Number(localStorage.getItem("formaplan_last_rx_" + APP_CONFIG.userKey) || "0");
+let syncStatus = pairCode ? "busy" : "local";
+let syncErrorMsg = "";
+let pendingPush = false;
+
+let ui = {
+  tab: "plan",
+  progressSub: "balance",
+  radarMode: "ovr",
+  selectedDayIdx: getTodayWeekdayIdx(),
+  habitDateOffset: 0,
+  weightInput: null,
+  expandedHistoryId: null,
+  restTimerEnd: 0,
+  restInterval: null
+};
+
+function switchProfile(newKey) {
+  if (!PROFILES[newKey]) return;
+  clearInterval(ui.restInterval);
+  ui.restTimerEnd = 0;
+  ui.weightInput = null;
+  ui.expandedHistoryId = null;
+  activeProfileKey = newKey;
+  if (!IS_GITHUB_PAGES) localStorage.setItem("formaplan_preview_profile", newKey);
+  APP_CONFIG = PROFILES[newKey];
+  state = loadState();
+  partnerState = loadJSON("formaplan_partner_cache_" + APP_CONFIG.userKey, null);
+  lastSeenReactionTs = Number(localStorage.getItem("formaplan_last_rx_" + APP_CONFIG.userKey) || "0");
+  applyTheme();
+  render();
+  if (pairCode) pullFromCloud(false);
+  showToast(`Przełączono podgląd: ${APP_CONFIG.userName}`);
+}
+
+function togglePreviewProfile() {
+  switchProfile(activeProfileKey === "lukasz" ? "ania" : "lukasz");
+}
+
+function saveLocal(touchTimestamp = true) {
+  if (touchTimestamp) state.updatedAt = Date.now();
+  try { localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(state)); }
+  catch (e) { console.warn("localStorage error", e); }
+}
+
+function saveAndSync() {
+  saveLocal(true);
+  if (pairCode) pushToCloud();
+}
+
+// ---- Theme & Profile Branding ----
+function applyTheme() {
+  document.title = APP_CONFIG.appTitle;
+  document.body.classList.remove("profile-lukasz", "profile-ania", "light");
+  document.body.classList.add("profile-" + APP_CONFIG.userKey);
+  if (state.lightMode) document.body.classList.add("light");
+
+  const brandName = document.getElementById("brandUserName");
+  if (brandName) brandName.textContent = "• " + APP_CONFIG.userName;
+
+  const btn = document.getElementById("themeToggleBtn");
+  if (btn) btn.textContent = state.lightMode ? "🌙" : "☀️";
+
+  const meta = document.getElementById("metaThemeColor");
+  if (meta) meta.setAttribute("content", state.lightMode ? APP_CONFIG.themeColorLight : APP_CONFIG.themeColorDark);
+
+  const prevBtn = document.getElementById("previewSwitchBtn");
+  if (prevBtn) {
+    if (!IS_GITHUB_PAGES) {
+      prevBtn.style.display = "inline-flex";
+      prevBtn.textContent = "Podgląd: " + APP_CONFIG.userName + " ⇄";
+    } else {
+      prevBtn.style.display = "none";
+    }
+  }
+}
+
+function toggleTheme() {
+  state.lightMode = !state.lightMode;
+  applyTheme();
+  saveLocal(false);
+  showToast(state.lightMode ? "☀️ Tryb jasny włączony" : "🌙 Tryb ciemny włączony");
+}
+
+// ---- Toast ----
+let toastTimer = null;
+function showToast(msg, ms = 2800) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), ms);
+}
+
+// ---- Firebase REST Sync ----
+function sanitizeCode(raw) {
+  return String(raw || "").trim().toUpperCase().replace(/\s+/g, "-").replace(/[^A-Z0-9_-]/g, "");
+}
+
+function updateSyncUI() {
+  const dot = document.getElementById("syncDot");
+  const txt = document.getElementById("syncText");
+  if (!dot || !txt) return;
+  dot.className = "sync-dot";
+  if (!pairCode) {
+    txt.textContent = "Tryb lokalny";
+  } else if (syncStatus === "ok") {
+    dot.classList.add("ok");
+    txt.textContent = `Chmura • ${pairCode}`;
+  } else if (syncStatus === "busy") {
+    dot.classList.add("busy");
+    txt.textContent = "Synchronizacja...";
+  } else if (syncStatus === "err") {
+    dot.classList.add("err");
+    txt.textContent = "Offline / Błąd";
+  } else {
+    txt.textContent = pairCode;
+  }
+}
+
+function buildCloudPayload() {
+  const copy = { ...state };
+  delete copy.activeWorkout;
+  return copy;
+}
+
+async function pushToCloud() {
+  if (!pairCode) return false;
+  if (!navigator.onLine) {
+    pendingPush = true;
+    syncStatus = "err";
+    syncErrorMsg = "Brak internetu — wyśle się automatycznie po powrocie zasięgu.";
+    updateSyncUI();
+    return false;
+  }
+  syncStatus = "busy";
+  updateSyncUI();
+  try {
+    const url = `${DB_URL}/pary/${encodeURIComponent(pairCode)}/${APP_CONFIG.userKey}.json`;
+    const res = await fetch(url, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(buildCloudPayload())
+    });
+    if (!res.ok) {
+      syncErrorMsg = (res.status === 401 || res.status === 403)
+        ? "Odmowa dostępu Firebase — sprawdź, czy kliknąłeś Publish w zakładce Rules."
+        : `Błąd chmury (${res.status})`;
+      syncStatus = "err";
+      pendingPush = true;
+      updateSyncUI();
+      return false;
+    }
+    pendingPush = false;
+    syncStatus = "ok";
+    syncErrorMsg = "";
+    updateSyncUI();
+    return true;
+  } catch {
+    pendingPush = true;
+    syncStatus = "err";
+    syncErrorMsg = "Brak połączenia z Firebase.";
+    updateSyncUI();
+    return false;
+  }
+}
+
+async function pullFromCloud(isInitialConnect = false) {
+  if (!pairCode) return null;
+  if (!navigator.onLine) { syncStatus = "err"; updateSyncUI(); return null; }
+  syncStatus = "busy";
+  updateSyncUI();
+  try {
+    const url = `${DB_URL}/pary/${encodeURIComponent(pairCode)}.json`;
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) {
+      syncErrorMsg = (res.status === 401 || res.status === 403)
+        ? "Odmowa dostępu Firebase — sprawdź reguły w zakładce Rules (kliknij Publish)."
+        : `Błąd połączenia (${res.status})`;
+      syncStatus = "err";
+      updateSyncUI();
+      return null;
+    }
+    const data = await res.json();
+    const remoteMine = data && data[APP_CONFIG.userKey] ? data[APP_CONFIG.userKey] : null;
+    const remotePartner = data && data[APP_CONFIG.partnerKey] ? data[APP_CONFIG.partnerKey] : null;
+    const remoteShared = data && data.shared ? data.shared : null;
+
+    if (remotePartner) {
+      partnerState = remotePartner;
+      localStorage.setItem("formaplan_partner_cache_" + APP_CONFIG.userKey, JSON.stringify(partnerState));
+    } else {
+      partnerState = null;
+    }
+
+    if (remoteShared) {
+      sharedData = {
+        reactions: Array.isArray(remoteShared.reactions) ? remoteShared.reactions : [],
+        challenges: { workouts: 28, habitDays: 40, prs: 10, ...(remoteShared.challenges || {}) }
+      };
+      localStorage.setItem("formaplan_shared_cache", JSON.stringify(sharedData));
+      checkIncomingReactions();
+    }
+
+    const localHasData = (state.history.length > 0) || (state.weights.length > 0) || Object.keys(state.habitsLog || {}).length > 0;
+    const remoteHasData = remoteMine && ((remoteMine.history && remoteMine.history.length > 0) || (remoteMine.weights && remoteMine.weights.length > 0) || Object.keys(remoteMine.habitsLog || {}).length > 0);
+
+    if (remoteMine && (!localHasData || (remoteMine.updatedAt || 0) > (state.updatedAt || 0))) {
+      const activeW = state.activeWorkout;
+      const lm = state.lightMode;
+      state = {
+        ...createDefaultState(),
+        ...remoteMine,
+        activeWorkout: activeW,
+        lightMode: isInitialConnect ? lm : (remoteMine.lightMode ?? lm)
+      };
+      saveLocal(false);
+    } else if (isInitialConnect && localHasData && !remoteHasData) {
+      await pushToCloud();
+    } else if (pendingPush) {
+      await pushToCloud();
+    }
+
+    syncStatus = "ok";
+    syncErrorMsg = "";
+    updateSyncUI();
+    render();
+    return data;
+  } catch {
+    syncStatus = "err";
+    syncErrorMsg = "Błąd sieci podczas synchronizacji.";
+    updateSyncUI();
+    return null;
+  }
+}
+
+async function manualSync() {
+  if (!pairCode) { openSettings(); return; }
+  showToast("🔄 Synchronizuję z chmurą...");
+  if (pendingPush) await pushToCloud();
+  await pullFromCloud(false);
+  if (syncStatus === "ok") showToast("✅ Zsynchronizowano z Firebase!");
+  else showToast("⚠️ " + (syncErrorMsg || "Nie udało się połączyć"));
+}
+
+function checkIncomingReactions() {
+  const rx = (sharedData.reactions || []).filter(r => r.to === APP_CONFIG.userKey);
+  if (!rx.length) return;
+  const newest = rx[rx.length - 1];
+  const dot = document.getElementById("coupleNavDot");
+  if (newest.ts > lastSeenReactionTs) {
+    if (dot && ui.tab !== "couple") dot.style.display = "block";
+    showToast(`${newest.emoji} ${newest.fromName}: ${newest.msg}`, 4200);
+    lastSeenReactionTs = newest.ts;
+    localStorage.setItem("formaplan_last_rx_" + APP_CONFIG.userKey, String(lastSeenReactionTs));
+  }
+}
+
+async function sendCheer(emoji, msg) {
+  if (!pairCode) { showToast("Najpierw wpisz wspólny Kod Pary!"); return; }
+  const list = Array.isArray(sharedData.reactions) ? [...sharedData.reactions] : [];
+  list.push({
+    id: Date.now(),
+    from: APP_CONFIG.userKey,
+    fromName: APP_CONFIG.userName,
+    to: APP_CONFIG.partnerKey,
+    emoji, msg, ts: Date.now()
+  });
+  sharedData.reactions = list.slice(-20);
+  localStorage.setItem("formaplan_shared_cache", JSON.stringify(sharedData));
+  render();
+  showToast(`Wysłano ${emoji} do ${APP_CONFIG.partnerName}!`);
+  try {
+    await fetch(`${DB_URL}/pary/${encodeURIComponent(pairCode)}/shared/reactions.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(sharedData.reactions)
+    });
+  } catch {}
+}
+
+async function updateSharedChallenges(workouts, habitDays, prs) {
+  sharedData.challenges = {
+    workouts: Math.max(4, Number(workouts) || 28),
+    habitDays: Math.max(5, Number(habitDays) || 40),
+    prs: Math.max(2, Number(prs) || 10)
+  };
+  localStorage.setItem("formaplan_shared_cache", JSON.stringify(sharedData));
+  if (pairCode) {
+    try {
+      await fetch(`${DB_URL}/pary/${encodeURIComponent(pairCode)}/shared/challenges.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(sharedData.challenges)
+      });
+    } catch {}
+  }
+  closeModal();
+  render();
+  showToast("✅ Zapisano wspólne cele miesiąca!");
+}
+
+// ---- Analytics ----
+function getHabitDay(ymd) { return (state.habitsLog && state.habitsLog[ymd]) ? state.habitsLog[ymd] : {}; }
+function isHabitMet(hConf, val) { return (Number(val) || 0) >= Number(hConf.target); }
+function countHabitsMetOnDate(st, ymd) {
+  if (!st || !st.habitsConfig) return { done: 0, total: 3 };
+  const day = (st.habitsLog && st.habitsLog[ymd]) || {};
+  let done = 0;
+  st.habitsConfig.forEach(h => { if ((Number(day[h.id]) || 0) >= Number(h.target)) done++; });
+  return { done, total: st.habitsConfig.length };
+}
+function getHabitStreak(st) {
+  let streak = 0;
+  for (let i = 0; i < 365; i++) {
+    const { done, total } = countHabitsMetOnDate(st, todayStr(-i));
+    if (done === total && total > 0) streak++;
+    else if (i === 0) continue;
+    else break;
+  }
+  return streak;
+}
+function getWeeklyHabitsPct(st) {
+  if (!st || !st.habitsConfig) return 0;
+  const dates = getWeekDates(0), today = todayStr(0);
+  let possible = 0, met = 0;
+  dates.forEach(d => {
+    if (d > today) return;
+    const { done, total } = countHabitsMetOnDate(st, d);
+    possible += total; met += done;
+  });
+  return possible ? Math.round((met / possible) * 100) : 0;
+}
+function getPlannedWorkoutsPerWeek(st) {
+  if (!st || !Array.isArray(st.schedule)) return 3;
+  return st.schedule.filter(x => x && x !== "rest").length || 3;
+}
+function getWorkoutsInWeek(st, weekOffset = 0) {
+  if (!st || !Array.isArray(st.history)) return [];
+  const dates = new Set(getWeekDates(weekOffset));
+  return st.history.filter(w => dates.has(w.date));
+}
+function getWorkoutsInCurrentMonth(st) {
+  if (!st || !Array.isArray(st.history)) return [];
+  const ym = todayStr(0).slice(0, 7);
+  return st.history.filter(w => (w.date || "").startsWith(ym));
+}
+function getHabitCompleteDaysInMonth(st) {
+  if (!st || !st.habitsLog) return 0;
+  const ym = todayStr(0).slice(0, 7);
+  let count = 0;
+  Object.keys(st.habitsLog).forEach(d => {
+    if (!d.startsWith(ym)) return;
+    const { done, total } = countHabitsMetOnDate(st, d);
+    if (done === total && total > 0) count++;
+  });
+  return count;
+}
+function calcDuoStreak() {
+  if (!partnerState) return 0;
+  let streak = 0;
+  const myT = getPlannedWorkoutsPerWeek(state);
+  const pT = getPlannedWorkoutsPerWeek(partnerState);
+  for (let w = 0; w >= -52; w--) {
+    const myOk = getWorkoutsInWeek(state, w).length >= myT;
+    const pOk = getWorkoutsInWeek(partnerState, w).length >= pT;
+    if (myOk && pOk) streak++;
+    else if (w === 0) continue;
+    else break;
+  }
+  return streak;
+}
+function getPartnerGymDays() {
+  const set = new Set();
+  if (!partnerState || !Array.isArray(partnerState.schedule)) return set;
+  partnerState.schedule.forEach((tplId, idx) => {
+    if (!tplId || tplId === "rest") return;
+    const tpl = partnerState.templates && partnerState.templates[tplId];
+    if (tpl && tpl.loc === "gym") set.add(idx);
+  });
+  return set;
+}
+
+function calcMuscleStats() {
+  const weekDates = new Set(getWeekDates(0));
+  const last28 = new Set(Array.from({ length: 28 }, (_, i) => todayStr(-i)));
+  const weeklyGym = {}, weeklyHome = {}, totalSets = {}, recent28Sets = {};
+  APP_CONFIG.muscles.forEach(m => { weeklyGym[m.id] = 0; weeklyHome[m.id] = 0; totalSets[m.id] = 0; recent28Sets[m.id] = 0; });
+
+  (state.history || []).forEach(w => {
+    const isThisWeek = weekDates.has(w.date);
+    const isRecent = last28.has(w.date);
+    const isHome = w.loc === "home";
+    (w.exercises || []).forEach(ex => {
+      const doneSets = (ex.sets || []).filter(s => s.done).length;
+      if (!doneSets) return;
+      if (ex.muscle && Object.prototype.hasOwnProperty.call(totalSets, ex.muscle)) {
+        totalSets[ex.muscle] += doneSets;
+        if (isRecent) recent28Sets[ex.muscle] += doneSets;
+        if (isThisWeek) { if (isHome) weeklyHome[ex.muscle] += doneSets; else weeklyGym[ex.muscle] += doneSets; }
+      }
+      if (ex.sec && Object.prototype.hasOwnProperty.call(totalSets, ex.sec)) {
+        const half = doneSets * 0.5;
+        totalSets[ex.sec] += half;
+        if (isRecent) recent28Sets[ex.sec] += half;
+        if (isThisWeek) { if (isHome) weeklyHome[ex.sec] += half; else weeklyGym[ex.sec] += half; }
+      }
+    });
+  });
+
+  const items = APP_CONFIG.muscles.map(m => {
+    const wkGym = Math.round(weeklyGym[m.id] * 10) / 10;
+    const wkHome = Math.round(weeklyHome[m.id] * 10) / 10;
+    const wkTotal = Math.round((wkGym + wkHome) * 10) / 10;
+    const recentScore = Math.min(32, (recent28Sets[m.id] / Math.max(1, m.weeklyTarget * 4)) * 32);
+    const lifetimeScore = Math.min(15, Math.sqrt(totalSets[m.id]) * 1.15);
+    const ovr = Math.min(99, Math.max(45, Math.round(52 + recentScore + lifetimeScore)));
+    const weekPct = Math.min(100, Math.round((wkTotal / Math.max(1, m.weeklyTarget)) * 100));
+    return { ...m, wkGym, wkHome, wkTotal, ovr, weekPct };
+  });
+
+  return { items, overallOvr: Math.round(items.reduce((a, b) => a + b.ovr, 0) / items.length) };
+}
+
+function getLastExerciseLog(exName) {
+  const target = (exName || "").toLowerCase().trim();
+  for (const w of state.history) {
+    for (const ex of (w.exercises || [])) {
+      if ((ex.name || "").toLowerCase().trim() === target) {
+        const done = (ex.sets || []).filter(s => s.done);
+        if (done.length) return done;
+      }
+    }
+  }
+  return null;
+}
+
+function getBestExerciseScore(exName) {
+  const target = (exName || "").toLowerCase().trim();
+  let best = 0;
+  for (const w of state.history) {
+    for (const ex of (w.exercises || [])) {
+      if ((ex.name || "").toLowerCase().trim() === target) {
+        (ex.sets || []).forEach(s => {
+          if (!s.done) return;
+          const wt = Number(s.weight) || 0, rp = Number(s.reps) || 0;
+          const score = wt > 0 ? wt * (1 + rp / 30) : rp;
+          if (score > best) best = score;
+        });
+      }
+    }
+  }
+  return best;
+}
+
+// ---- Actions ----
+function adjustHabit(habitId, delta) {
+  const ymd = todayStr(ui.habitDateOffset);
+  if (!state.habitsLog[ymd]) state.habitsLog[ymd] = {};
+  state.habitsLog[ymd][habitId] = Math.max(0, Math.round(((Number(state.habitsLog[ymd][habitId]) || 0) + delta) * 10) / 10);
+  saveAndSync(); render();
+}
+
+function toggleHabitComplete(habitId) {
+  const ymd = todayStr(ui.habitDateOffset);
+  if (!state.habitsLog[ymd]) state.habitsLog[ymd] = {};
+  const conf = state.habitsConfig.find(h => h.id === habitId);
+  if (!conf) return;
+  if ((Number(state.habitsLog[ymd][habitId]) || 0) >= conf.target) {
+    state.habitsLog[ymd][habitId] = 0;
+  } else {
+    state.habitsLog[ymd][habitId] = conf.target;
+    showToast(`${conf.icon} ${conf.name}: cel zaliczony!`);
+  }
+  saveAndSync(); render();
+}
+
+function applyWeeklyPreset(presetId) {
+  const p = APP_CONFIG.weeklyPresets.find(x => x.id === presetId);
+  if (!p) return;
+  state.schedule = [...p.schedule];
+  saveAndSync(); render();
+  showToast(`📅 Ustawiono układ: ${p.label}`);
+}
+
+function changeDayTemplate(dayIdx, tplId) {
+  state.schedule[dayIdx] = tplId;
+  saveAndSync(); render();
+}
+
+function startWorkout(tplId) {
+  const tpl = state.templates[tplId];
+  if (!tpl) return;
+  const exercises = tpl.exercises.map(ex => {
+    const prev = getLastExerciseLog(ex.name);
+    const prevBest = getBestExerciseScore(ex.name);
+    const defaultReps = parseInt(String(ex.reps), 10) || 10;
+    const sets = Array.from({ length: ex.sets || 3 }, (_, idx) => {
+      const pSet = prev && prev[Math.min(idx, prev.length - 1)];
+      return { weight: pSet ? pSet.weight : (ex.weight || 0), reps: pSet ? pSet.reps : defaultReps, done: false };
+    });
+    return {
+      id: ex.id, name: ex.name, muscle: ex.muscle, sec: ex.sec || "",
+      prevBest, prevText: prev ? `${fmtNum(prev[0].weight)} kg × ${prev[0].reps}` : "", sets
+    };
+  });
+
+  state.activeWorkout = { templateId: tplId, name: tpl.name, loc: tpl.loc, startedAt: Date.now(), energy: "normal", note: "", exercises };
+  state.liveStatus = { active: true, workoutName: tpl.name, loc: tpl.loc, startedAt: Date.now() };
+  saveAndSync(); render();
+  showToast(`🔥 Rozpoczęto: ${tpl.short}`);
+}
+
+function updateActiveSet(exIdx, setIdx, field, val) {
+  if (!state.activeWorkout) return;
+  state.activeWorkout.exercises[exIdx].sets[setIdx][field] = val === "" ? "" : Number(val);
+  saveLocal(false);
+}
+
+function toggleActiveSetDone(exIdx, setIdx) {
+  if (!state.activeWorkout) return;
+  const ex = state.activeWorkout.exercises[exIdx];
+  const s = ex.sets[setIdx];
+  s.done = !s.done;
+  if (s.done) {
+    startRestTimer(75);
+    const wt = Number(s.weight) || 0, rp = Number(s.reps) || 0;
+    const score = wt > 0 ? wt * (1 + rp / 30) : rp;
+    if (ex.prevBest > 0 && score > ex.prevBest) showToast(`🏆 Nowy PR w ${ex.name}!`);
+  }
+  saveLocal(false); render();
+}
+
+function addSetToActive(exIdx) {
+  if (!state.activeWorkout) return;
+  const sets = state.activeWorkout.exercises[exIdx].sets;
+  const last = sets[sets.length - 1] || { weight: 0, reps: 10 };
+  sets.push({ weight: last.weight, reps: last.reps, done: false });
+  saveLocal(false); render();
+}
+
+function removeSetFromActive(exIdx) {
+  if (!state.activeWorkout) return;
+  const sets = state.activeWorkout.exercises[exIdx].sets;
+  if (sets.length > 1) { sets.pop(); saveLocal(false); render(); }
+}
+
+function setActiveEnergy(lvl) {
+  if (!state.activeWorkout) return;
+  state.activeWorkout.energy = lvl;
+  saveLocal(false); render();
+}
+
+function openAddExerciseModal(targetType, tplId) {
+  const muscleOpts = APP_CONFIG.muscles.map(m => `<option value="${m.id}">${esc(m.label)}</option>`).join("");
+  openModal(`
+    <div class="card-header">
+      <div class="card-title">➕ Dodaj ćwiczenie</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="field"><label>Nazwa ćwiczenia</label><input class="text-input" id="newExName" placeholder="np. Wykroki z hantlami" /></div>
+    <div class="field"><label>Główna partia mięśniowa</label><select id="newExMuscle">${muscleOpts}</select></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div class="field"><label>Serie</label><input type="number" class="text-input" id="newExSets" value="3" min="1" max="10" /></div>
+      <div class="field"><label>Powt.</label><input type="number" class="text-input" id="newExReps" value="12" min="1" /></div>
+      <div class="field"><label>Ciężar (kg)</label><input type="number" step="0.5" class="text-input" id="newExWt" value="0" min="0" /></div>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="confirmAddExercise('${targetType}', '${tplId || ""}')">Dodaj ćwiczenie</button>
+  `);
+}
+
+function confirmAddExercise(targetType, tplId) {
+  const name = (document.getElementById("newExName").value || "").trim();
+  if (!name) return showToast("Wpisz nazwę ćwiczenia");
+  const muscle = document.getElementById("newExMuscle").value;
+  const setsN = Math.max(1, Number(document.getElementById("newExSets").value) || 3);
+  const repsN = Math.max(1, Number(document.getElementById("newExReps").value) || 10);
+  const wtN = Math.max(0, Number(document.getElementById("newExWt").value) || 0);
+
+  if (targetType === "active" && state.activeWorkout) {
+    state.activeWorkout.exercises.push({
+      id: "ex_" + Date.now(), name, muscle, sec: "", prevBest: getBestExerciseScore(name), prevText: "",
+      sets: Array.from({ length: setsN }, () => ({ weight: wtN, reps: repsN, done: false }))
+    });
+    saveLocal(false);
+  } else if (targetType === "template" && state.templates[tplId]) {
+    state.templates[tplId].exercises.push({ id: "ex_" + Date.now(), name, muscle, sets: setsN, reps: String(repsN), weight: wtN });
+    saveAndSync();
+  }
+  closeModal(); render();
+}
+
+function deleteTemplateExercise(tplId, exIdx) {
+  const tpl = state.templates[tplId];
+  if (!tpl || tpl.exercises.length <= 1) return;
+  tpl.exercises.splice(exIdx, 1);
+  saveAndSync(); render();
+}
+
+function startRestTimer(sec) {
+  ui.restTimerEnd = Date.now() + sec * 1000;
+  clearInterval(ui.restInterval);
+  ui.restInterval = setInterval(() => {
+    const rem = Math.ceil((ui.restTimerEnd - Date.now()) / 1000);
+    const el = document.getElementById("restTimerLabel");
+    if (rem <= 0) {
+      clearInterval(ui.restInterval);
+      ui.restTimerEnd = 0;
+      if (el) el.textContent = "Przerwa 0s";
+      try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch {}
+      showToast("⏱ Koniec przerwy — kolejna seria!");
+    } else if (el) el.textContent = `⏱ ${rem}s`;
+  }, 250);
+}
+
+function askConfirm(title, message, onConfirmCode) {
+  openModal(`
+    <div class="card-header">
+      <div class="card-title">${esc(title)}</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="small muted" style="margin-bottom:14px">${esc(message)}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="btn btn-ghost" onclick="closeModal()">Anuluj</button>
+      <button class="btn btn-danger" onclick="closeModal();${onConfirmCode}">Potwierdź</button>
+    </div>
+  `);
+}
+
+function cancelActiveWorkoutConfirmed() {
+  clearInterval(ui.restInterval);
+  ui.restTimerEnd = 0;
+  state.activeWorkout = null;
+  state.liveStatus = { active: false };
+  saveAndSync(); render();
+}
+
+function finishActiveWorkout() {
+  const aw = state.activeWorkout;
+  if (!aw) return;
+  let setsDone = 0, tonnage = 0, prCount = 0;
+  aw.exercises.forEach(ex => {
+    let exHitPr = false;
+    ex.sets.forEach(s => {
+      if (!s.done) return;
+      setsDone++;
+      const wt = Number(s.weight) || 0, rp = Number(s.reps) || 0;
+      tonnage += wt * rp;
+      const score = wt > 0 ? wt * (1 + rp / 30) : rp;
+      if (ex.prevBest > 0 && score > ex.prevBest) exHitPr = true;
+    });
+    if (exHitPr) prCount++;
+  });
+  if (setsDone === 0) return showToast("Zaznacz przynajmniej jedną wykonaną serię ✓");
+
+  const entry = {
+    id: "w_" + Date.now(),
+    date: todayStr(0),
+    ts: Date.now(),
+    templateId: aw.templateId,
+    name: aw.name,
+    loc: aw.loc,
+    durationMin: Math.max(1, Math.round((Date.now() - aw.startedAt) / 60000)),
+    setsDone,
+    tonnage: Math.round(tonnage),
+    prCount,
+    energy: aw.energy || "normal",
+    note: aw.note || "",
+    exercises: aw.exercises.map(ex => ({
+      name: ex.name, muscle: ex.muscle, sec: ex.sec || "",
+      sets: ex.sets.map(s => ({ weight: Number(s.weight) || 0, reps: Number(s.reps) || 0, done: !!s.done }))
+    }))
+  };
+
+  state.goals.forEach(g => {
+    if (!g.match) return;
+    const kw = g.match.toLowerCase();
+    entry.exercises.forEach(ex => {
+      if ((ex.name || "").toLowerCase().includes(kw)) {
+        ex.sets.forEach(s => {
+          if (!s.done) return;
+          const val = g.byReps ? s.reps : s.weight;
+          if (val > g.current) g.current = val;
+        });
+      }
+    });
+  });
+
+  state.history.unshift(entry);
+  clearInterval(ui.restInterval);
+  ui.restTimerEnd = 0;
+  state.activeWorkout = null;
+  state.liveStatus = { active: false };
+  saveAndSync(); render();
+  openWorkoutSummaryModal(entry);
+}
+
+function openWorkoutSummaryModal(entry) {
+  openModal(`
+    <div style="text-align:center;padding:6px 0 12px">
+      <div style="font-size:40px;margin-bottom:4px">🎉</div>
+      <div class="card-title" style="font-size:19px">Trening ukończony!</div>
+      <div class="muted small" style="margin-top:3px">${esc(entry.name)} • ${fmtDatePL(entry.date)}</div>
+    </div>
+    <div class="stat-grid" style="margin-bottom:14px">
+      <div class="stat-box"><div class="stat-box-val">${entry.setsDone}</div><div class="stat-box-lbl">Serie</div></div>
+      <div class="stat-box"><div class="stat-box-val">${entry.tonnage > 0 ? entry.tonnage + " kg" : entry.durationMin + " min"}</div><div class="stat-box-lbl">${entry.tonnage > 0 ? "Tonaż" : "Czas"}</div></div>
+      <div class="stat-box"><div class="stat-box-val" style="color:var(--green)">${entry.prCount}</div><div class="stat-box-lbl">Nowe PR 🏆</div></div>
+    </div>
+    <button class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="exportWorkoutPNG('${entry.id}')">📸 Pobierz / Udostępnij Kartę PNG (1080×1350)</button>
+    <button class="btn btn-ghost btn-full" onclick="closeModal()">Zamknij</button>
+  `);
+}
+
+// ---- Weight ----
+function getLatestWeightVal() {
+  if (ui.weightInput !== null) return ui.weightInput;
+  if (state.weights.length) return state.weights[state.weights.length - 1].kg;
+  return APP_CONFIG.defaultWeight;
+}
+function stepWeight(delta) {
+  ui.weightInput = Math.max(30, Math.round((getLatestWeightVal() + delta) * 10) / 10);
+  render();
+}
+function setWeightDirect(val) {
+  const n = Number(val);
+  if (!isNaN(n) && n > 0) ui.weightInput = Math.round(n * 10) / 10;
+}
+function saveWeightEntry() {
+  const kg = getLatestWeightVal(), d = todayStr(0);
+  const idx = state.weights.findIndex(w => w.date === d);
+  if (idx >= 0) state.weights[idx].kg = kg;
+  else state.weights.push({ date: d, kg });
+  state.weights.sort((a, b) => a.date.localeCompare(b.date));
+  ui.weightInput = kg;
+  saveAndSync(); render();
+  showToast(`⚖️ Zapisano wagę: ${fmtNum(kg)} kg`);
+}
+function deleteWeightEntry(dateStr) {
+  state.weights = state.weights.filter(w => w.date !== dateStr);
+  saveAndSync(); render();
+}
+
+// ---- Goals ----
+function openEditGoalModal(goalId) {
+  const g = state.goals.find(x => x.id === goalId);
+  if (!g) return;
+  openModal(`
+    <div class="card-header">
+      <div class="card-title">🎯 Edytuj cel</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="field"><label>Nazwa celu</label><input class="text-input" id="egName" value="${esc(g.name)}" /></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div class="field"><label>Obecnie</label><input type="number" step="0.5" class="text-input" id="egCur" value="${g.current}" /></div>
+      <div class="field"><label>Cel</label><input type="number" step="0.5" class="text-input" id="egTar" value="${g.target}" /></div>
+      <div class="field"><label>Jednostka</label><input class="text-input" id="egUnit" value="${esc(g.unit)}" /></div>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="saveGoalEdit('${g.id}')">Zapisz cel</button>
+  `);
+}
+function saveGoalEdit(goalId) {
+  const g = state.goals.find(x => x.id === goalId);
+  if (!g) return;
+  g.name = (document.getElementById("egName").value || g.name).trim();
+  g.current = Number(document.getElementById("egCur").value) || 0;
+  g.target = Math.max(1, Number(document.getElementById("egTar").value) || 1);
+  g.unit = (document.getElementById("egUnit").value || g.unit).trim();
+  saveAndSync(); closeModal(); render();
+}
+
+// ---- SVG Charts ----
+function renderFifaRadarSVG(items, mode) {
+  const cx = 160, cy = 152, R = 104, n = items.length;
+  const angles = items.map((_, i) => (-Math.PI / 2) + (i * 2 * Math.PI / n));
+  const pt = (r, a) => `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+
+  const rings = [0.25, 0.5, 0.75, 1].map(f =>
+    `<polygon points="${angles.map(a => pt(R * f, a)).join(" ")}" fill="none" stroke="var(--border)" stroke-width="${f === 1 ? 1.5 : 1}" stroke-dasharray="${f === 1 ? "" : "3,3"}" />`
+  ).join("");
+  const axes = angles.map(a =>
+    `<line x1="${cx}" y1="${cy}" x2="${(cx + R * Math.cos(a)).toFixed(1)}" y2="${(cy + R * Math.sin(a)).toFixed(1)}" stroke="var(--border)" stroke-width="1" />`
+  ).join("");
+
+  const vals = items.map(it => mode === "ovr" ? (it.ovr / 99) : Math.max(0.08, it.weekPct / 100));
+  const polyPts = vals.map((v, i) => pt(R * v, angles[i])).join(" ");
+  const dots = vals.map((v, i) =>
+    `<circle cx="${(cx + R * v * Math.cos(angles[i])).toFixed(1)}" cy="${(cy + R * v * Math.sin(angles[i])).toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--bg)" stroke-width="2" />`
+  ).join("");
+
+  const labels = items.map((it, i) => {
+    const a = angles[i];
+    const lx = cx + (R + 28) * Math.cos(a), ly = cy + (R + 22) * Math.sin(a);
+    const scoreTxt = mode === "ovr" ? it.ovr : `${fmtNum(it.wkTotal)}s`;
+    const anchor = Math.abs(Math.cos(a)) < 0.2 ? "middle" : (Math.cos(a) > 0 ? "start" : "end");
+    return `
+      <text x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" text-anchor="${anchor}" fill="var(--muted)" font-size="11" font-weight="700">${esc(it.label)}</text>
+      <text x="${lx.toFixed(1)}" y="${(ly + 12).toFixed(1)}" text-anchor="${anchor}" fill="var(--accent)" font-size="12.5" font-weight="900">${scoreTxt}</text>
+    `;
+  }).join("");
+
+  return `
+    <svg viewBox="0 0 320 306" class="radar-svg">
+      <defs>
+        <linearGradient id="radFill" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="var(--green)" stop-opacity="0.25" />
+        </linearGradient>
+      </defs>
+      ${rings}${axes}
+      <polygon points="${polyPts}" fill="url(#radFill)" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" />
+      ${dots}${labels}
+    </svg>
+  `;
+}
+
+function renderWeightChartSVG(weights) {
+  if (weights.length < 2) {
+    return `<div class="muted small" style="text-align:center;padding:24px 8px">Dodaj co najmniej 2 wpisy wagi, aby zobaczyć wykres i 7-dniową średnią kroczącą.</div>`;
+  }
+  const data = weights.slice(-30);
+  const ma = data.map((w, idx) => {
+    const curMs = new Date(w.date).getTime();
+    const win = data.filter((x, j) => j <= idx && (curMs - new Date(x.date).getTime()) <= 6 * 86400000);
+    return Math.round((win.reduce((s, x) => s + x.kg, 0) / win.length) * 100) / 100;
+  });
+  const allVals = [...data.map(d => d.kg), ...ma];
+  const minV = Math.min(...allVals) - 0.6, maxV = Math.max(...allVals) + 0.6;
+  const span = Math.max(0.5, maxV - minV);
+  const W = 340, H = 175, padL = 36, padR = 14, padT = 14, padB = 26;
+  const xAt = i => padL + (i / (data.length - 1)) * (W - padL - padR);
+  const yAt = v => padT + (1 - (v - minV) / span) * (H - padT - padB);
+
+  const grids = [minV + span * 0.15, minV + span * 0.5, minV + span * 0.85].map(v => {
+    const y = yAt(v).toFixed(1);
+    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3" />
+            <text x="${padL - 5}" y="${Number(y) + 3}" text-anchor="end" fill="var(--muted)" font-size="9.5">${fmtNum(v)}</text>`;
+  }).join("");
+
+  return `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+      ${grids}
+      <polyline points="${data.map((d, i) => `${xAt(i).toFixed(1)},${yAt(d.kg).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-opacity="0.55" />
+      <polyline points="${ma.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--green)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+      ${data.map((d, i) => `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(d.kg).toFixed(1)}" r="3.4" fill="var(--accent)" />`).join("")}
+      <text x="${padL}" y="${H - 6}" fill="var(--muted)" font-size="10">${data[0].date.slice(5).split("-").reverse().join(".")}</text>
+      <text x="${W - padR}" y="${H - 6}" text-anchor="end" fill="var(--muted)" font-size="10">${data[data.length - 1].date.slice(5).split("-").reverse().join(".")}</text>
+    </svg>
+    <div class="row-between small muted" style="margin-top:4px;padding:0 4px">
+      <span>• Wpisy dzienne</span>
+      <span style="color:var(--green);font-weight:700">— 7-dniowa średnia krocząca</span>
+    </div>
+  `;
+}
+
+// ---- PNG Canvas Exporters (1080 x 1350) ----
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+
+async function shareOrDownloadCanvas(filename, titleText) {
+  const canvas = document.getElementById("shareCanvas");
+  return new Promise(resolve => {
+    canvas.toBlob(async blob => {
+      if (!blob) return resolve();
+      const file = new File([blob], filename, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: titleText }); return resolve(); } catch {}
+      }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      showToast("📸 Karta PNG zapisana!");
+      resolve();
+    }, "image/png");
+  });
+}
+
+async function exportWorkoutPNG(workoutId) {
+  const entry = state.history.find(w => w.id === workoutId);
+  if (!entry) return;
+  const c = document.getElementById("shareCanvas"), ctx = c.getContext("2d");
+  const W = 1080, H = 1350;
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, APP_CONFIG.bgDark); bg.addColorStop(0.55, APP_CONFIG.cardDark); bg.addColorStop(1, "#040812");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  const glow = ctx.createRadialGradient(W * 0.8, H * 0.16, 40, W * 0.8, H * 0.16, 520);
+  glow.addColorStop(0, APP_CONFIG.accent + "44"); glow.addColorStop(1, "transparent");
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = APP_CONFIG.accent;
+  ctx.font = "900 44px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillText("FORMAPLAN", 76, 118);
+
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "700 30px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillText(`${APP_CONFIG.userName.toUpperCase()}  •  ${fmtDatePL(entry.date)}  •  ${entry.loc === "home" ? "DOM" : "SIŁOWNIA"}`, 76, 168);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "900 58px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  const lines = entry.name.length > 26 ? [entry.name.slice(0, 26), entry.name.slice(26, 54)] : [entry.name];
+  lines.forEach((ln, i) => ctx.fillText(ln.trim(), 76, 265 + i * 68));
+
+  const stats = [
+    { lbl: "WYKONANE SERIE", val: String(entry.setsDone), col: APP_CONFIG.accent },
+    { lbl: entry.tonnage > 0 ? "TONAŻ CAŁKOWITY" : "CZAS TRENINGU", val: entry.tonnage > 0 ? `${entry.tonnage} kg` : `${entry.durationMin} min`, col: "#ffffff" },
+    { lbl: "NOWE REKORDY PR", val: `${entry.prCount} 🏆`, col: "#22c55e" }
+  ];
+  stats.forEach((st, i) => {
+    const x = 76 + i * 316, y = 415;
+    drawRoundedRect(ctx, x, y, 296, 170, 26);
+    ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = st.col; ctx.font = "900 54px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText(st.val, x + 28, y + 86);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "700 21px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText(st.lbl, x + 28, y + 135);
+  });
+
+  drawRoundedRect(ctx, 76, 625, 928, 560, 30);
+  ctx.fillStyle = "rgba(255,255,255,0.045)"; ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.1)"; ctx.stroke();
+  ctx.fillStyle = "#94a3b8"; ctx.font = "800 24px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillText("PODSUMOWANIE ĆWICZEŃ", 112, 682);
+
+  (entry.exercises || []).slice(0, 6).forEach((ex, i) => {
+    const y = 746 + i * 74;
+    const done = (ex.sets || []).filter(s => s.done);
+    const maxWt = Math.max(0, ...done.map(s => Number(s.weight) || 0));
+    const maxRp = Math.max(0, ...done.map(s => Number(s.reps) || 0));
+    const summary = maxWt > 0 ? `${done.length} serie • max ${fmtNum(maxWt)} kg` : `${done.length} serie • max ${maxRp} powt.`;
+    ctx.fillStyle = "#f8fafc"; ctx.font = "700 30px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText(ex.name.length > 34 ? ex.name.slice(0, 33) + "…" : ex.name, 112, y);
+    ctx.fillStyle = APP_CONFIG.accent; ctx.font = "800 26px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.textAlign = "right"; ctx.fillText(summary, 968, y); ctx.textAlign = "left";
+  });
+
+  const { overallOvr } = calcMuscleStats();
+  ctx.fillStyle = "#22c55e"; ctx.font = "800 28px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillText(`OVR ${overallOvr}  •  Seria nawyków: ${getHabitStreak(state)} dni`, 76, 1265);
+  ctx.fillStyle = "#64748b"; ctx.font = "700 24px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.textAlign = "right"; ctx.fillText("FormaPlan Duo", 1004, 1265); ctx.textAlign = "left";
+
+  await shareOrDownloadCanvas(`FormaPlan_${APP_CONFIG.userName}_${entry.date}.png`, `Trening ${APP_CONFIG.userName}`);
+}
+
+async function exportDuoPNG() {
+  const c = document.getElementById("shareCanvas"), ctx = c.getContext("2d");
+  const W = 1080, H = 1350;
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#090d1f"); bg.addColorStop(0.5, "#190c24"); bg.addColorStop(1, "#070b18");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  const g1 = ctx.createRadialGradient(220, 260, 40, 220, 260, 460);
+  g1.addColorStop(0, "rgba(56,189,248,0.28)"); g1.addColorStop(1, "transparent");
+  ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+
+  const g2 = ctx.createRadialGradient(860, 320, 40, 860, 320, 460);
+  g2.addColorStop(0, "rgba(244,114,182,0.28)"); g2.addColorStop(1, "transparent");
+  ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = "#f8fafc"; ctx.font = "900 44px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillText("FORMAPLAN DUO", 76, 120);
+  ctx.fillStyle = "#cbd5e1"; ctx.font = "700 32px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillText(`ŁUKASZ & ANIA  •  TYDZIEŃ ${fmtDatePL(todayStr(0))}`, 76, 175);
+
+  const myWk = getWorkoutsInWeek(state, 0).length, myTgt = getPlannedWorkoutsPerWeek(state);
+  const pWk = partnerState ? getWorkoutsInWeek(partnerState, 0).length : 0;
+  const pTgt = partnerState ? getPlannedWorkoutsPerWeek(partnerState) : 3;
+  const duoStreak = calcDuoStreak();
+
+  drawRoundedRect(ctx, 76, 235, 928, 220, 32);
+  ctx.fillStyle = "rgba(255,255,255,0.07)"; ctx.fill();
+  ctx.strokeStyle = "rgba(244,114,182,0.4)"; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = "#f9a8d4"; ctx.font = "800 28px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillText("WSPÓLNY STREAK & TRENINGI W TYGODNIU", 120, 305);
+  ctx.fillStyle = "#ffffff"; ctx.font = "900 72px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillText(`🔥 ${duoStreak} tyg.   •   ${myWk + pWk}/${myTgt + pTgt} treningów`, 120, 405);
+
+  [
+    { name: APP_CONFIG.userName, col: APP_CONFIG.accent, wk: `${myWk}/${myTgt}`, hab: `${getWeeklyHabitsPct(state)}%`, prs: getWorkoutsInCurrentMonth(state).reduce((s, w) => s + (w.prCount || 0), 0) },
+    { name: APP_CONFIG.partnerName, col: APP_CONFIG.partnerAccent, wk: `${pWk}/${pTgt}`, hab: partnerState ? `${getWeeklyHabitsPct(partnerState)}%` : "—", prs: partnerState ? getWorkoutsInCurrentMonth(partnerState).reduce((s, w) => s + (w.prCount || 0), 0) : 0 }
+  ].forEach((pr, i) => {
+    const x = 76 + i * 484, y = 505;
+    drawRoundedRect(ctx, x, y, 444, 460, 30);
+    ctx.fillStyle = "rgba(255,255,255,0.05)"; ctx.fill();
+    ctx.strokeStyle = pr.col + "88"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = pr.col; ctx.font = "900 48px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText(pr.name, x + 36, y + 86);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "700 24px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText("TRENINGI W TYGODNIU", x + 36, y + 165);
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 54px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText(pr.wk, x + 36, y + 225);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "700 24px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText("NAWYKI (7 DNI)", x + 36, y + 295);
+    ctx.fillStyle = "#22c55e"; ctx.font = "900 48px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText(pr.hab, x + 36, y + 350);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 24px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText(`Nowe PR w miesiącu: ${pr.prs} 🏆`, x + 36, y + 415);
+  });
+
+  const mWorkouts = getWorkoutsInCurrentMonth(state).length + (partnerState ? getWorkoutsInCurrentMonth(partnerState).length : 0);
+  const tgtW = (sharedData.challenges && sharedData.challenges.workouts) || 28;
+  drawRoundedRect(ctx, 76, 1015, 928, 180, 28);
+  ctx.fillStyle = "rgba(34,197,94,0.12)"; ctx.fill();
+  ctx.strokeStyle = "rgba(34,197,94,0.35)"; ctx.stroke();
+  ctx.fillStyle = "#86efac"; ctx.font = "800 26px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillText("WSPÓLNE WYZWANIE MIESIĄCA", 116, 1082);
+  ctx.fillStyle = "#ffffff"; ctx.font = "900 50px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillText(`${mWorkouts} / ${tgtW} wspólnych treningów 💪`, 116, 1152);
+  ctx.fillStyle = "#94a3b8"; ctx.font = "700 24px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillText("FormaPlan • Wspólna forma razem", 76, 1275);
+
+  await shareOrDownloadCanvas(`FormaPlan_Para_${todayStr(0)}.png`, "Podsumowanie Pary — FormaPlan");
+}
+
+// ---- Settings, Backup & Demo ----
+function openSettings() {
+  const habitsFields = state.habitsConfig.map((h, i) => `
+    <div style="display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center;margin-bottom:7px">
+      <div class="small" style="font-weight:700">${h.icon} ${esc(h.name)} (${esc(h.unit)})</div>
+      <input type="number" step="${h.unit === "h" ? "0.5" : "1"}" class="text-input" id="habTar_${i}" value="${h.target}" style="padding:7px 10px" />
+    </div>
+  `).join("");
+
+  const previewCard = !IS_GITHUB_PAGES ? `
+    <div class="card" style="background:var(--card2);margin-bottom:12px">
+      <div class="card-title" style="margin-bottom:6px">👀 Podgląd profilu (tylko w Preview)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+        <button class="btn ${activeProfileKey === "lukasz" ? "btn-primary" : "btn-ghost"} btn-sm" onclick="closeModal();switchProfile('lukasz')">Łukasz (główny)</button>
+        <button class="btn ${activeProfileKey === "ania" ? "btn-primary" : "btn-ghost"} btn-sm" onclick="closeModal();switchProfile('ania')">Ania (/ona/)</button>
+      </div>
+    </div>
+  ` : "";
+
+  openModal(`
+    <div class="card-header">
+      <div class="card-title">⚙ Ustawienia — ${esc(APP_CONFIG.userName)}</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    ${previewCard}
+    <div class="card" style="background:var(--card2);margin-bottom:12px">
+      <div class="card-title" style="margin-bottom:4px">☁️ Chmura Firebase & Kod Pary</div>
+      <div class="muted small" style="margin-bottom:9px">Wpisz ten sam kod na telefonie Łukasza i Ani, aby włączyć synchronizację na żywo.</div>
+      <div style="display:flex;gap:7px">
+        <input class="text-input" id="pairCodeInput" placeholder="np. LUKASZ-ANIA-2026" value="${esc(pairCode)}" style="text-transform:uppercase" />
+        <button class="btn btn-primary btn-sm" onclick="savePairCode()">Połącz</button>
+      </div>
+      ${syncErrorMsg ? `<div class="small" style="color:#ef4444;margin-top:7px">⚠️ ${esc(syncErrorMsg)}</div>` : ""}
+      ${pairCode ? `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px">
+          <button class="btn btn-ghost btn-sm" onclick="forcePushCloud()">⬆ Wyślij moje</button>
+          <button class="btn btn-ghost btn-sm" onclick="forcePullCloud()">⬇ Pobierz z chmury</button>
+        </div>
+      ` : ""}
+    </div>
+
+    <div class="card" style="background:var(--card2);margin-bottom:12px">
+      <div class="card-title" style="margin-bottom:8px">🎯 Cele 3 codziennych nawyków</div>
+      ${habitsFields}
+      <button class="btn btn-ghost btn-sm btn-full" style="margin-top:4px" onclick="saveHabitsTargets()">Zapisz cele nawyków</button>
+    </div>
+
+    <div class="card" style="background:var(--card2);margin-bottom:12px">
+      <div class="card-title" style="margin-bottom:8px">💾 Kopia zapasowa & Demo</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px">
+        <button class="btn btn-ghost btn-sm" onclick="exportBackupJSON()">⬇ Pobierz kopię (.json)</button>
+        <label class="btn btn-ghost btn-sm" style="cursor:pointer">⬆ Wczytaj kopię
+          <input type="file" accept=".json" style="display:none" onchange="importBackupJSON(event)" />
+        </label>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+        <button class="btn btn-ghost btn-sm" onclick="loadDemoData()">✨ Wczytaj dane Demo</button>
+        <button class="btn btn-danger btn-sm" onclick="askConfirm('Wyczyścić dane?','Usunie to lokalne treningi, wagę i nawyki tego profilu.','resetAllDataConfirmed()')">🗑 Wyczyść dane</button>
+      </div>
+    </div>
+
+    <button class="btn btn-ghost btn-full" onclick="closeModal()">Zamknij</button>
+  `);
+}
+
+async function savePairCode() {
+  const code = sanitizeCode(document.getElementById("pairCodeInput").value);
+  if (!code) {
+    pairCode = "";
+    localStorage.removeItem("formaplan_pair_code");
+    partnerState = null; syncStatus = "local"; syncErrorMsg = "";
+    updateSyncUI(); closeModal(); render();
+    showToast("Odłączono chmurę (tryb lokalny)");
+    return;
+  }
+  pairCode = code;
+  localStorage.setItem("formaplan_pair_code", pairCode);
+  showToast(`🔗 Łączę z kodem ${pairCode}...`);
+  await pullFromCloud(true);
+  if (syncStatus === "ok") {
+    await pushToCloud();
+    closeModal(); render();
+    showToast(`✅ Połączono w chmurze (${pairCode})!`);
+  } else {
+    openSettings();
+  }
+}
+
+async function forcePushCloud() {
+  const ok = await pushToCloud();
+  showToast(ok ? "✅ Wysłano dane do Firebase!" : "⚠️ " + (syncErrorMsg || "Błąd wysyłania"));
+}
+
+async function forcePullCloud() {
+  if (!pairCode) return;
+  try {
+    const res = await fetch(`${DB_URL}/pary/${encodeURIComponent(pairCode)}/${APP_CONFIG.userKey}.json`, { cache: "no-store" });
+    const remote = await res.json();
+    if (!remote) return showToast("W chmurze nie ma jeszcze zapisu dla tego profilu.");
+    state = { ...createDefaultState(), ...remote, activeWorkout: null };
+    saveLocal(false); applyTheme(); closeModal(); render();
+    showToast("✅ Pobrano dane z chmury!");
+  } catch { showToast("⚠️ Błąd pobierania z chmury"); }
+}
+
+function saveHabitsTargets() {
+  state.habitsConfig.forEach((h, i) => {
+    const el = document.getElementById("habTar_" + i);
+    if (el) h.target = Math.max(1, Number(el.value) || h.target);
+  });
+  saveAndSync(); closeModal(); render();
+  showToast("✅ Zaktualizowano cele nawyków");
+}
+
+function exportBackupJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `FormaPlan_${APP_CONFIG.userName}_${todayStr(0)}.json`;
+  a.click();
+  showToast("💾 Zapisano kopię zapasową JSON");
+}
+
+function importBackupJSON(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed || typeof parsed !== "object") throw new Error();
+      state = { ...createDefaultState(), ...parsed, activeWorkout: null };
+      saveAndSync(); applyTheme(); closeModal(); render();
+      showToast("✅ Wczytano kopię zapasową!");
+    } catch { showToast("⚠️ Nieprawidłowy plik JSON"); }
+  };
+  reader.readAsText(file);
+}
+
+function loadDemoData() {
+  const tplIds = Object.keys(state.templates);
+  const demoHistory = [];
+  [-1, -3, -5, -8, -10, -12, -15, -18].forEach((off, idx) => {
+    const tpl = state.templates[tplIds[idx % tplIds.length]];
+    let setsDone = 0, tonnage = 0;
+    const exercises = tpl.exercises.map(ex => {
+      const w = ex.weight ? ex.weight + (idx < 3 ? 2.5 : 0) : 0;
+      const r = parseInt(String(ex.reps), 10) || 10;
+      const sets = Array.from({ length: ex.sets }, () => { setsDone++; tonnage += w * r; return { weight: w, reps: r, done: true }; });
+      return { name: ex.name, muscle: ex.muscle, sec: ex.sec || "", sets };
+    });
+    demoHistory.push({
+      id: "demo_" + idx, date: todayStr(off), ts: Date.now() + off * 86400000,
+      templateId: tpl.id, name: tpl.name, loc: tpl.loc,
+      durationMin: tpl.loc === "home" ? 35 : 55, setsDone, tonnage: Math.round(tonnage),
+      prCount: idx < 2 ? 2 : (idx % 2), energy: idx % 3 === 0 ? "high" : "normal",
+      note: "Świetny trening demo!", exercises
+    });
+  });
+
+  const demoWeights = [];
+  for (let i = 14; i >= 0; i -= 2) {
+    const drift = APP_CONFIG.userKey === "lukasz" ? (14 - i) * 0.05 : -(14 - i) * 0.03;
+    const jitter = ((i % 3) - 1) * 0.15;
+    demoWeights.push({ date: todayStr(-i), kg: Math.round((APP_CONFIG.defaultWeight + drift + jitter) * 10) / 10 });
+  }
+
+  const demoHabits = {};
+  for (let i = 6; i >= 0; i--) {
+    const d = todayStr(-i);
+    demoHabits[d] = {};
+    state.habitsConfig.forEach(h => {
+      demoHabits[d][h.id] = (i === 2 && h.id === state.habitsConfig[0].id) ? Math.round(h.target * 0.7) : h.target;
+    });
+  }
+
+  state.history = demoHistory;
+  state.weights = demoWeights;
+  state.habitsLog = demoHabits;
+  ui.weightInput = demoWeights[demoWeights.length - 1].kg;
+  saveAndSync(); closeModal(); render();
+  showToast("✨ Wczytano dane przykładowe!");
+}
+
+function resetAllDataConfirmed() {
+  const lm = state.lightMode;
+  state = createDefaultState();
+  state.lightMode = lm;
+  ui.weightInput = null;
+  saveAndSync(); render();
+  showToast("🗑 Wyczyszczono dane");
+}
+
+// ---- Navigation & Modals ----
+function setTab(t) {
+  ui.tab = t;
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  const el = document.getElementById("nav-" + t);
+  if (el) el.classList.add("active");
+  if (t === "couple") {
+    const dot = document.getElementById("coupleNavDot");
+    if (dot) dot.style.display = "none";
+    if (pairCode) pullFromCloud(false);
+  }
+  render();
+}
+function openModal(html) {
+  document.getElementById("modalContent").innerHTML = html;
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.remove("open");
+}
+
+// ---- Renderers ----
+function renderPlanView() {
+  if (state.activeWorkout) return renderActiveWorkoutView();
+  const weekDates = getWeekDates(0), today = todayStr(0);
+  const doneDates = new Set(state.history.map(w => w.date));
+  const partnerGymDays = getPartnerGymDays();
+
+  let partnerStrip = "";
+  if (!pairCode) {
+    partnerStrip = `
+      <div class="partner-strip" onclick="openSettings()">
+        <div class="partner-strip-left">
+          <div class="partner-avatar">💞</div>
+          <div class="partner-strip-text">
+            <div class="partner-strip-title">Połącz się z: ${esc(APP_CONFIG.partnerName)}</div>
+            <div class="partner-strip-sub">Kliknij, aby wpisać wspólny Kod Pary (Firebase)</div>
+          </div>
+        </div>
+        <span class="badge">Połącz →</span>
+      </div>
+    `;
+  } else {
+    const pLive = partnerState && partnerState.liveStatus && partnerState.liveStatus.active;
+    const pLast = partnerState && partnerState.history && partnerState.history[0];
+    const pWk = partnerState ? getWorkoutsInWeek(partnerState, 0).length : 0;
+    const pTgt = partnerState ? getPlannedWorkoutsPerWeek(partnerState) : 3;
+    const pHab = partnerState ? countHabitsMetOnDate(partnerState, today) : null;
+    let subLine = `Oczekiwanie na pierwsze dane (${APP_CONFIG.partnerName})...`;
+    if (pLive) subLine = `🏋️ Właśnie na treningu: ${partnerState.liveStatus.workoutName}`;
+    else if (partnerState) subLine = `${pWk}/${pTgt} w tyg. • Nawyki ${pHab.done}/${pHab.total} • ${pLast ? (pLast.date === today ? "Dziś" : fmtDatePL(pLast.date)) : "Brak treningu"}`;
+
+    partnerStrip = `
+      <div class="partner-strip" onclick="setTab('couple')">
+        <div class="partner-strip-left">
+          <div class="partner-avatar">${esc(APP_CONFIG.partnerName[0])}${pLive ? '<span class="live-dot"></span>' : ""}</div>
+          <div class="partner-strip-text">
+            <div class="partner-strip-title">${esc(APP_CONFIG.partnerName)} ${pLive ? '<span class="badge green" style="margin-left:4px">LIVE</span>' : ""}</div>
+            <div class="partner-strip-sub">${esc(subLine)}</div>
+          </div>
+        </div>
+        <span class="badge partner">🔥 ${calcDuoStreak()} tyg.</span>
+      </div>
+    `;
+  }
+
+  const weekHtml = weekDates.map((d, idx) => {
+    const tplId = state.schedule[idx];
+    const tpl = tplId !== "rest" ? state.templates[tplId] : null;
+    const isDone = doneDates.has(d);
+    const bothGym = tpl && tpl.loc === "gym" && partnerGymDays.has(idx);
+    return `
+      <div class="day-pill ${idx === ui.selectedDayIdx ? "selected" : ""} ${isDone ? "done" : ""} ${d === today ? "today" : ""}" onclick="ui.selectedDayIdx=${idx};render()">
+        ${bothGym ? '<span class="couple-gym-badge" title="Wspólny dzień na siłowni!">💞</span>' : ""}
+        <div class="day-name">${DAYS_SHORT[idx]}</div>
+        <div class="day-ico">${isDone ? "✅" : (!tpl ? "💤" : (tpl.loc === "home" ? "🏠" : "🏋️"))}</div>
+        <div class="day-tag">${esc(tpl ? tpl.short : "Luz")}</div>
+      </div>
+    `;
+  }).join("");
+
+  const hDay = getHabitDay(todayStr(ui.habitDateOffset));
+  const habitsHtml = state.habitsConfig.map(h => {
+    const val = Number(hDay[h.id]) || 0, met = isHabitMet(h, val);
+    const pct = Math.min(100, Math.round((val / Math.max(1, h.target)) * 100));
+    const btns = h.fixed
+      ? `<button class="habit-mini-btn" onclick="toggleHabitComplete('${h.id}')">${met ? "Zaliczono ✓" : `+${h.target}${h.unit}`}</button>`
+      : h.steps.map(st => `<button class="habit-mini-btn" onclick="adjustHabit('${h.id}', ${st})">+${fmtNum(st)}</button>`).join("");
+    return `
+      <div class="habit-tile ${met ? "done" : ""}">
+        <button class="habit-check" onclick="toggleHabitComplete('${h.id}')" title="Zalicz 1 kliknięciem">${met ? "✓" : ""}</button>
+        <div class="habit-name">${h.icon} ${esc(h.name)}</div>
+        <div>
+          <div class="habit-val">${fmtNum(val)} <span class="habit-target">/ ${fmtNum(h.target)} ${esc(h.unit)}</span></div>
+          <div class="habit-prog" style="margin-top:5px"><div class="habit-prog-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="habit-btns">${btns}</div>
+      </div>
+    `;
+  }).join("");
+
+  const selTplId = state.schedule[ui.selectedDayIdx];
+  const selTpl = selTplId !== "rest" ? state.templates[selTplId] : null;
+  const selDate = weekDates[ui.selectedDayIdx];
+  const bothGymToday = selTpl && selTpl.loc === "gym" && partnerGymDays.has(ui.selectedDayIdx);
+
+  const tplOptions = `<option value="rest" ${selTplId === "rest" ? "selected" : ""}>💤 Dzień odpoczynku</option>` +
+    Object.values(state.templates).map(t => `<option value="${t.id}" ${t.id === selTplId ? "selected" : ""}>${t.loc === "home" ? "🏠" : "🏋️"} ${esc(t.name)}</option>`).join("");
+
+  const presetsHtml = APP_CONFIG.weeklyPresets.map(p =>
+    `<button class="chip ${JSON.stringify(p.schedule) === JSON.stringify(state.schedule) ? "active" : ""}" onclick="applyWeeklyPreset('${p.id}')">${esc(p.label)}</button>`
+  ).join("");
+
+  const dayCardBody = !selTpl ? `
+    <div style="text-align:center;padding:18px 8px">
+      <div style="font-size:32px;margin-bottom:6px">🧘</div>
+      <div style="font-weight:800;margin-bottom:4px">Dzień regeneracji</div>
+      <div class="muted small">Odpoczynek, spacer, mobilność lub wybierz trening z listy powyżej, jeśli dziś jednak ćwiczysz.</div>
+    </div>
+  ` : `
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+      <span class="badge">${selTpl.loc === "home" ? "🏠 Trening w domu" : "🏋️ Siłownia"}</span>
+      ${doneDates.has(selDate) ? '<span class="badge green">✓ Wykonany w tym tygodniu</span>' : ""}
+      ${bothGymToday ? `<span class="badge partner">💞 Wspólna siłownia z: ${esc(APP_CONFIG.partnerName)}</span>` : ""}
+    </div>
+    <div style="margin-bottom:12px">
+      ${selTpl.exercises.map((ex, i) => `
+        <div class="ex-item">
+          <div style="min-width:0">
+            <div class="ex-name">${esc(ex.name)}</div>
+            <div class="ex-meta">${ex.sets} serie × ${esc(ex.reps)} ${ex.weight ? `• ${fmtNum(ex.weight)} kg` : "• masa ciała / czas"}</div>
+          </div>
+          <button class="icon-btn" style="width:30px;height:30px;font-size:13px" onclick="deleteTemplateExercise('${selTpl.id}', ${i})">✕</button>
+        </div>
+      `).join("")}
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary" style="flex:1" onclick="startWorkout('${selTpl.id}')">▶ Rozpocznij trening</button>
+      <button class="btn btn-ghost" onclick="openAddExerciseModal('template','${selTpl.id}')">➕</button>
+    </div>
+  `;
+
+  return `
+    ${partnerStrip}
+    <div class="week-grid">${weekHtml}</div>
+    <div class="habits-bar-head">
+      <div style="display:flex;align-items:center;gap:6px">
+        <span style="font-size:13px;font-weight:800">Codzienne nawyki</span>
+        <span class="badge green">🔥 ${getHabitStreak(state)} dni</span>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="chip ${ui.habitDateOffset === 0 ? "active" : ""}" style="padding:3px 9px;font-size:11px" onclick="ui.habitDateOffset=0;render()">Dziś</button>
+        <button class="chip ${ui.habitDateOffset === -1 ? "active" : ""}" style="padding:3px 9px;font-size:11px" onclick="ui.habitDateOffset=-1;render()">Wczoraj</button>
+      </div>
+    </div>
+    <div class="habits-grid">${habitsHtml}</div>
+    <div class="card">
+      <div class="card-header">
+        <div><div class="card-title">${DAYS_FULL[ui.selectedDayIdx]}</div><div class="card-sub">${fmtDatePL(selDate)}</div></div>
+        <span class="badge">${getWorkoutsInWeek(state, 0).length}/${getPlannedWorkoutsPerWeek(state)} w tym tyg.</span>
+      </div>
+      <div class="preset-row">${presetsHtml}</div>
+      <div class="field" style="margin-bottom:10px"><select onchange="changeDayTemplate(${ui.selectedDayIdx}, this.value)">${tplOptions}</select></div>
+      ${dayCardBody}
+    </div>
+  `;
+}
+
+function renderActiveWorkoutView() {
+  const aw = state.activeWorkout;
+  const doneCount = aw.exercises.reduce((acc, ex) => acc + ex.sets.filter(s => s.done).length, 0);
+  const totalCount = aw.exercises.reduce((acc, ex) => acc + ex.sets.length, 0);
+  const remSec = ui.restTimerEnd > Date.now() ? Math.ceil((ui.restTimerEnd - Date.now()) / 1000) : 0;
+
+  return `
+    <div class="live-bar">
+      <div style="min-width:0">
+        <div style="font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(aw.name)}</div>
+        <div class="small muted">Serie: ${doneCount}/${totalCount} • <span id="restTimerLabel" style="color:var(--accent);font-weight:800">${remSec ? `⏱ ${remSec}s` : "Przerwa gotowa"}</span></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button class="btn btn-ghost btn-sm" onclick="startRestTimer(60)">60s</button>
+        <button class="btn btn-ghost btn-sm" onclick="startRestTimer(90)">90s</button>
+        <button class="btn btn-green btn-sm" onclick="finishActiveWorkout()">Zakończ</button>
+      </div>
+    </div>
+    ${aw.exercises.map((ex, exIdx) => `
+      <div class="card">
+        <div class="row-between" style="margin-bottom:4px">
+          <div class="ex-name" style="font-size:14.5px">${esc(ex.name)}</div>
+          <div style="display:flex;gap:5px">
+            <button class="btn btn-ghost btn-sm" onclick="addSetToActive(${exIdx})">+ seria</button>
+            <button class="btn btn-ghost btn-sm" onclick="removeSetFromActive(${exIdx})">−</button>
+          </div>
+        </div>
+        ${ex.prevText ? `<div class="muted small">Ostatnio: ${esc(ex.prevText)}</div>` : ""}
+        <table class="set-table">
+          <thead><tr><th>#</th><th>Ciężar (kg)</th><th>Powt./Sek.</th><th>OK</th></tr></thead>
+          <tbody>
+            ${ex.sets.map((s, sIdx) => `
+              <tr class="${s.done ? "row-done" : ""}">
+                <td style="font-weight:800;color:var(--muted);font-size:12px">${sIdx + 1}</td>
+                <td><input type="number" step="0.5" class="set-input" value="${s.weight}" onchange="updateActiveSet(${exIdx},${sIdx},'weight',this.value)" /></td>
+                <td><input type="number" class="set-input" value="${s.reps}" onchange="updateActiveSet(${exIdx},${sIdx},'reps',this.value)" /></td>
+                <td><button class="set-done-btn ${s.done ? "checked" : ""}" onclick="toggleActiveSetDone(${exIdx},${sIdx})">✓</button></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `).join("")}
+    <div class="card">
+      <div class="card-title" style="font-size:13.5px;margin-bottom:4px">Jak dzisiejsza energia?</div>
+      <div class="energy-row">
+        <button class="energy-btn ${aw.energy === "high" ? "active" : ""}" onclick="setActiveEnergy('high')">⚡ Wysoka</button>
+        <button class="energy-btn ${aw.energy === "normal" ? "active" : ""}" onclick="setActiveEnergy('normal')">✨ Norma</button>
+        <button class="energy-btn ${aw.energy === "low" ? "active" : ""}" onclick="setActiveEnergy('low')">🌙 Słabszy</button>
+      </div>
+      <div class="field" style="margin-top:10px;margin-bottom:0">
+        <label>Notatka z treningu (opcjonalnie)</label>
+        <input class="text-input" value="${esc(aw.note)}" placeholder="np. świetne czucie, zwiększyć ciężar za tydzień" oninput="state.activeWorkout.note=this.value;saveLocal(false)" />
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <button class="btn btn-ghost" style="flex:1" onclick="openAddExerciseModal('active')">➕ Dodaj ćwiczenie</button>
+      <button class="btn btn-danger" onclick="askConfirm('Anulować trening?','Bieżący trening nie zostanie zapisany.','cancelActiveWorkoutConfirmed()')">Anuluj</button>
+    </div>
+    <button class="btn btn-green btn-full" onclick="finishActiveWorkout()">✅ Zakończ i zapisz trening</button>
+  `;
+}
+
+function renderProgressView() {
+  const subBar = `
+    <div class="subtabs">
+      <button class="subtab ${ui.progressSub === "balance" ? "active" : ""}" onclick="ui.progressSub='balance';render()">⚡ Bilans</button>
+      <button class="subtab ${ui.progressSub === "weight" ? "active" : ""}" onclick="ui.progressSub='weight';render()">⚖️ Waga</button>
+      <button class="subtab ${ui.progressSub === "goals" ? "active" : ""}" onclick="ui.progressSub='goals';render()">🎯 Cele</button>
+    </div>
+  `;
+
+  if (ui.progressSub === "balance") {
+    const { items, overallOvr } = calcMuscleStats();
+    const bc = APP_CONFIG.balanceConfig;
+    const leftSum = items.filter(i => bc.leftIds.includes(i.id)).reduce((s, x) => s + x.wkTotal, 0);
+    const rightSum = items.filter(i => bc.rightIds.includes(i.id)).reduce((s, x) => s + x.wkTotal, 0);
+    const totBal = leftSum + rightSum;
+    const leftPct = totBal ? Math.round((leftSum / totBal) * 100) : 50;
+    const rightPct = 100 - leftPct;
+    const balTip = !totBal ? "Wykonaj pierwszy trening w tym tygodniu, aby obliczyć balans partii."
+      : (leftPct >= bc.idealMin && leftPct <= bc.idealMax ? bc.tipGood : (leftPct > bc.idealMax ? bc.tipLeft : bc.tipRight));
+
+    const weekDates = getWeekDates(0);
+    const habitSumRows = state.habitsConfig.map(h => {
+      let daysMet = 0;
+      weekDates.forEach(d => { if ((Number(getHabitDay(d)[h.id]) || 0) >= h.target) daysMet++; });
+      return `<div class="stat-box"><div class="stat-box-val" style="color:${daysMet >= 5 ? "var(--green)" : "var(--accent)"}">${daysMet}/7</div><div class="stat-box-lbl">${h.icon} ${esc(h.name)}</div></div>`;
+    }).join("");
+
+    return `
+      ${subBar}
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">Karta Rozwinięcia (FIFA Radar)</div><div class="card-sub">6 kluczowych partii • skala 0–99</div></div>
+          <div style="display:flex;gap:4px">
+            <button class="chip ${ui.radarMode === "ovr" ? "active" : ""}" style="padding:4px 9px;font-size:11px" onclick="ui.radarMode='ovr';render()">OVR</button>
+            <button class="chip ${ui.radarMode === "week" ? "active" : ""}" style="padding:4px 9px;font-size:11px" onclick="ui.radarMode='week';render()">Tydzień</button>
+          </div>
+        </div>
+        <div class="fifa-wrap">
+          <div class="fifa-ovr-row">
+            <div><div class="muted small" style="font-weight:800;letter-spacing:.6px">OCENA OGÓLNA</div><div style="font-size:18px;font-weight:900;margin-top:2px">${esc(APP_CONFIG.userName)}</div></div>
+            <div class="ovr-num">${overallOvr}</div>
+          </div>
+          ${renderFifaRadarSVG(items, ui.radarMode)}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:4px">${esc(bc.title)}</div>
+        <div class="row-between small muted"><span>${esc(bc.leftLabel)}: <b>${leftPct}%</b> (${fmtNum(leftSum)}s)</span><span>${esc(bc.rightLabel)}: <b>${rightPct}%</b> (${fmtNum(rightSum)}s)</span></div>
+        <div class="bal-track"><div class="bal-left" style="width:${leftPct}%"></div><div class="bal-right" style="width:${rightPct}%"></div></div>
+        <div class="small muted">${esc(balTip)}</div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px">Tygodniowy bilans serii (Siłownia vs. Dom)</div>
+        ${items.map(it => `
+          <div style="margin-bottom:10px">
+            <div class="row-between small" style="margin-bottom:3px">
+              <span style="font-weight:700">${esc(it.label)} <span class="muted">• OVR ${it.ovr}</span></span>
+              <span style="font-weight:800">${fmtNum(it.wkTotal)} / ${it.weeklyTarget} s <span class="muted" style="font-weight:600">(🏋️${fmtNum(it.wkGym)} • 🏠${fmtNum(it.wkHome)})</span></span>
+            </div>
+            <div class="pbar"><div class="pbar-fill" style="width:${Math.min(100, Math.round((it.wkTotal / Math.max(1, it.weeklyTarget)) * 100))}%"></div></div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Podsumowanie nawyków (ten tydzień)</div><span class="badge green">🔥 ${getHabitStreak(state)} dni</span></div>
+        <div class="stat-grid">${habitSumRows}</div>
+      </div>
+    `;
+  }
+
+  if (ui.progressSub === "weight") {
+    const curVal = getLatestWeightVal(), wList = state.weights || [];
+    const latest = wList.length ? wList[wList.length - 1] : null;
+    const recent7 = wList.filter(w => (Date.now() - new Date(w.date).getTime()) <= 7 * 86400000);
+    const avg7 = recent7.length ? recent7.reduce((s, x) => s + x.kg, 0) / recent7.length : (latest ? latest.kg : 0);
+
+    let weeklyRate = "—";
+    if (wList.length >= 2) {
+      const days = Math.max(1, (new Date(wList[wList.length - 1].date) - new Date(wList[0].date)) / 86400000);
+      const rate = ((wList[wList.length - 1].kg - wList[0].kg) / days) * 7;
+      weeklyRate = (rate >= 0 ? "+" : "") + fmtNum(rate) + " kg/t";
+    }
+
+    return `
+      ${subBar}
+      <div class="card">
+        <div class="card-title">Dodaj dzisiejszą wagę</div>
+        <div class="stepper-row">
+          <button class="step-btn" onclick="stepWeight(-0.5)">−0,5</button>
+          <button class="step-btn" onclick="stepWeight(-0.1)">−0,1</button>
+          <input type="number" step="0.1" class="weight-main-input" value="${curVal}" onchange="setWeightDirect(this.value)" />
+          <button class="step-btn" onclick="stepWeight(0.1)">+0,1</button>
+          <button class="step-btn" onclick="stepWeight(0.5)">+0,5</button>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="saveWeightEntry()">⚖️ Zapisz wagę (${fmtNum(curVal)} kg)</button>
+      </div>
+      <div class="stat-grid" style="margin-bottom:12px">
+        <div class="stat-box"><div class="stat-box-val">${latest ? fmtNum(latest.kg) : "—"}</div><div class="stat-box-lbl">Aktualna (kg)</div></div>
+        <div class="stat-box"><div class="stat-box-val" style="color:var(--green)">${avg7 ? fmtNum(avg7) : "—"}</div><div class="stat-box-lbl">Średnia 7d</div></div>
+        <div class="stat-box"><div class="stat-box-val" style="color:var(--accent)">${weeklyRate}</div><div class="stat-box-lbl">Tempo</div></div>
+      </div>
+      <div class="card"><div class="card-title" style="margin-bottom:8px">Wykres wagi na przestrzeni czasu</div>${renderWeightChartSVG(wList)}</div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:6px">Ostatnie wpisy wagi</div>
+        ${[...wList].reverse().slice(0, 14).map(w => `
+          <div class="ex-item">
+            <div><div style="font-weight:800;font-size:14px">${fmtNum(w.kg)} kg</div><div class="muted small">${fmtDatePL(w.date)}</div></div>
+            <button class="icon-btn" style="width:30px;height:30px;font-size:13px" onclick="deleteWeightEntry('${w.date}')">✕</button>
+          </div>
+        `).join("") || '<div class="muted small" style="text-align:center;padding:12px">Brak zapisanych wpisów wagi.</div>'}
+      </div>
+    `;
+  }
+
+  return `${subBar}${state.goals.map(g => {
+    const pct = Math.min(100, Math.round((g.current / Math.max(1, g.target)) * 100));
+    return `
+      <div class="card">
+        <div class="row-between">
+          <div><div class="card-title">${esc(g.name)}</div><div class="small muted">${fmtNum(g.current)} / ${fmtNum(g.target)} ${esc(g.unit)} (${pct}%)</div></div>
+          <button class="btn btn-ghost btn-sm" onclick="openEditGoalModal('${g.id}')">Edytuj</button>
+        </div>
+        <div class="pbar" style="margin-top:10px"><div class="pbar-fill" style="width:${pct}%"></div></div>
+      </div>
+    `;
+  }).join("")}`;
+}
+
+function renderCoupleView() {
+  if (!pairCode) {
+    return `
+      <div class="card" style="text-align:center;padding:24px 16px">
+        <div style="font-size:44px;margin-bottom:8px">💞</div>
+        <div class="card-title" style="font-size:18px;margin-bottom:6px">Połącz FormaPlan dla Pary</div>
+        <div class="muted small" style="margin-bottom:16px">Wpisz ten sam wymyślony <b>Kod Pary</b> u Łukasza i u Ani (np. <code>LUKASZ-ANIA-2026</code>), aby synchronizować wspólny streak, podgląd treningów i wyzwania przez Firebase.</div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <input class="text-input" id="quickPairInput" placeholder="Wpisz Kod Pary..." style="text-transform:uppercase" />
+          <button class="btn btn-primary" onclick="connectQuickPair()">Połącz</button>
+        </div>
+        <div class="muted small">Dane zapisują się bezpiecznie w bazie <b>formaplan-para</b>.</div>
+      </div>
+    `;
+  }
+
+  const today = todayStr(0), duoStreak = calcDuoStreak();
+  const myWk = getWorkoutsInWeek(state, 0).length, myTgt = getPlannedWorkoutsPerWeek(state);
+  const myPct = Math.min(100, Math.round((myWk / myTgt) * 100));
+  const myHabPct = getWeeklyHabitsPct(state);
+  const myMonthPrs = getWorkoutsInCurrentMonth(state).reduce((s, w) => s + (w.prCount || 0), 0);
+
+  const pLive = partnerState && partnerState.liveStatus && partnerState.liveStatus.active;
+  const pLast = partnerState && partnerState.history && partnerState.history[0];
+  const pWk = partnerState ? getWorkoutsInWeek(partnerState, 0).length : 0;
+  const pTgt = partnerState ? getPlannedWorkoutsPerWeek(partnerState) : 3;
+  const pPct = partnerState ? Math.min(100, Math.round((pWk / pTgt) * 100)) : 0;
+  const pHabToday = partnerState ? countHabitsMetOnDate(partnerState, today) : { done: 0, total: 3 };
+  const pHabPct = partnerState ? getWeeklyHabitsPct(partnerState) : 0;
+  const pMonthPrs = partnerState ? getWorkoutsInCurrentMonth(partnerState).reduce((s, w) => s + (w.prCount || 0), 0) : 0;
+
+  const partnerGymDays = getPartnerGymDays();
+  const sharedGymNames = [];
+  state.schedule.forEach((tplId, idx) => {
+    const tpl = tplId !== "rest" ? state.templates[tplId] : null;
+    if (tpl && tpl.loc === "gym" && partnerGymDays.has(idx)) sharedGymNames.push(DAYS_FULL[idx]);
+  });
+
+  const ch = sharedData.challenges || { workouts: 28, habitDays: 40, prs: 10 };
+  const coWorkouts = getWorkoutsInCurrentMonth(state).length + (partnerState ? getWorkoutsInCurrentMonth(partnerState).length : 0);
+  const coHabDays = getHabitCompleteDaysInMonth(state) + (partnerState ? getHabitCompleteDaysInMonth(partnerState) : 0);
+  const coPrs = myMonthPrs + pMonthPrs;
+
+  const recentRx = (sharedData.reactions || []).slice(-5).reverse().map(r => `
+    <div class="row-between small" style="padding:6px 0;border-bottom:1px solid var(--border)">
+      <span>${r.emoji} <b>${esc(r.fromName)}</b>: ${esc(r.msg)}</span>
+      <span class="muted">${new Date(r.ts).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" })}</span>
+    </div>
+  `).join("") || `<div class="muted small">Wyślij pierwszą reakcję, żeby zmotywować partnera!</div>`;
+
+  return `
+    <div class="card">
+      <div class="row-between" style="margin-bottom:8px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="partner-avatar" style="width:42px;height:42px;font-size:17px">${esc(APP_CONFIG.partnerName[0])}${pLive ? '<span class="live-dot"></span>' : ""}</div>
+          <div>
+            <div class="card-title">${esc(APP_CONFIG.partnerName)} ${pLive ? '<span class="badge green">NA TRENINGU</span>' : ""}</div>
+            <div class="muted small">${pLive ? `🏋️ ${esc(partnerState.liveStatus.workoutName)}` : (pLast ? `Ostatni trening: ${esc(pLast.name)} (${fmtDatePL(pLast.date)})` : `Czeka na pierwszy trening w chmurze (${esc(pairCode)})`)}</div>
+          </div>
+        </div>
+        <button class="icon-btn" title="Odśwież teraz" onclick="manualSync()">🔄</button>
+      </div>
+      <div class="stat-grid" style="margin-top:10px">
+        <div class="stat-box"><div class="stat-box-val" style="color:var(--partner)">${pWk}/${pTgt}</div><div class="stat-box-lbl">Ten tydzień</div></div>
+        <div class="stat-box"><div class="stat-box-val" style="color:var(--green)">${pHabToday.done}/${pHabToday.total}</div><div class="stat-box-lbl">Nawyki dziś</div></div>
+        <div class="stat-box"><div class="stat-box-val">${pMonthPrs} 🏆</div><div class="stat-box-lbl">PR (mies.)</div></div>
+      </div>
+      <div class="cheer-row">
+        <button class="cheer-btn" onclick="sendCheer('🔥','Ogień na treningu!')"><span>🔥</span><span>Ogień</span></button>
+        <button class="cheer-btn" onclick="sendCheer('💪','Super robota!')"><span>💪</span><span>Brawo</span></button>
+        <button class="cheer-btn" onclick="sendCheer('❤️','Duma z Ciebie!')"><span>❤️</span><span>Duma</span></button>
+        <button class="cheer-btn" onclick="sendCheer('👏','Nowy rekord!')"><span>👏</span><span>PR!</span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div><div class="card-title">🔥 Wspólny Streak & Tydzień</div><div class="card-sub">Rośnie za każdy tydzień, gdy oboje zrobicie 100% planu</div></div>
+        <span class="badge partner" style="font-size:13px">🔥 ${duoStreak} tyg.</span>
+      </div>
+      <div class="small" style="margin-bottom:4px"><b>% Planu tygodnia:</b> ${esc(APP_CONFIG.userName)} ${myPct}% vs. ${esc(APP_CONFIG.partnerName)} ${pPct}%</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+        <div class="pbar"><div class="pbar-fill" style="width:${myPct}%;background:var(--accent)"></div></div>
+        <div class="pbar"><div class="pbar-fill" style="width:${pPct}%;background:var(--partner)"></div></div>
+      </div>
+      <div class="small" style="margin-bottom:4px"><b>% Nawyków (7 dni):</b> ${esc(APP_CONFIG.userName)} ${myHabPct}% vs. ${esc(APP_CONFIG.partnerName)} ${pHabPct}%</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+        <div class="pbar"><div class="pbar-fill" style="width:${myHabPct}%;background:var(--accent)"></div></div>
+        <div class="pbar"><div class="pbar-fill" style="width:${pHabPct}%;background:var(--partner)"></div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="small"><b>🏋️ Wspólne dni na siłowni:</b> ${sharedGymNames.length ? `<span style="color:var(--green);font-weight:700">${sharedGymNames.join(", ")}</span>` : `<span class="muted">Brak pokrywających się dni siłowni w tym układzie</span>`}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🤝 Wyzwania Co-op (ten miesiąc)</div>
+        <button class="btn btn-ghost btn-sm" onclick="openEditChallengesModal()">Edytuj cele</button>
+      </div>
+      <div style="margin-bottom:11px"><div class="row-between small"><span>🏋️ Wspólne treningi</span><b>${coWorkouts} / ${ch.workouts}</b></div><div class="pbar"><div class="pbar-fill" style="width:${Math.min(100, Math.round(coWorkouts / ch.workouts * 100))}%"></div></div></div>
+      <div style="margin-bottom:11px"><div class="row-between small"><span>✅ Dni z 100% nawyków (razem)</span><b>${coHabDays} / ${ch.habitDays}</b></div><div class="pbar"><div class="pbar-fill" style="width:${Math.min(100, Math.round(coHabDays / ch.habitDays * 100))}%"></div></div></div>
+      <div><div class="row-between small"><span>🏆 Wspólne nowe rekordy (PR)</span><b>${coPrs} / ${ch.prs}</b></div><div class="pbar"><div class="pbar-fill" style="width:${Math.min(100, Math.round(coPrs / ch.prs * 100))}%"></div></div></div>
+    </div>
+
+    <div class="card"><div class="card-title" style="margin-bottom:6px">💬 Ostatnie reakcje</div>${recentRx}</div>
+    <button class="btn btn-primary btn-full" onclick="exportDuoPNG()">📸 Pobierz Wspólną Kartę Pary PNG</button>
+  `;
+}
+
+async function connectQuickPair() {
+  const val = sanitizeCode(document.getElementById("quickPairInput").value);
+  if (!val) return showToast("Wpisz Kod Pary (np. LUKASZ-ANIA-2026)");
+  pairCode = val;
+  localStorage.setItem("formaplan_pair_code", pairCode);
+  showToast(`🔗 Łączę z kodem ${pairCode}...`);
+  await pullFromCloud(true);
+  if (syncStatus === "ok") { await pushToCloud(); showToast("✅ Połączono z Firebase!"); }
+  else showToast("⚠️ " + (syncErrorMsg || "Błąd połączenia"));
+  render();
+}
+
+function openEditChallengesModal() {
+  const ch = sharedData.challenges || { workouts: 28, habitDays: 40, prs: 10 };
+  openModal(`
+    <div class="card-header"><div class="card-title">🤝 Wspólne cele miesiąca</div><button class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div class="field"><label>Wspólne treningi w miesiącu</label><input type="number" class="text-input" id="chW" value="${ch.workouts}" /></div>
+    <div class="field"><label>Wspólne dni z 100% nawyków</label><input type="number" class="text-input" id="chH" value="${ch.habitDays}" /></div>
+    <div class="field"><label>Wspólne nowe rekordy (PR)</label><input type="number" class="text-input" id="chP" value="${ch.prs}" /></div>
+    <button class="btn btn-primary btn-full" onclick="updateSharedChallenges(document.getElementById('chW').value, document.getElementById('chH').value, document.getElementById('chP').value)">Zapisz dla obojga</button>
+  `);
+}
+
+function renderHistoryView() {
+  if (!state.history.length) {
+    return `<div class="card" style="text-align:center;padding:28px 14px"><div style="font-size:38px;margin-bottom:6px">🏆</div><div class="card-title">Brak ukończonych treningów</div><div class="muted small" style="margin-top:4px">Rozpocznij pierwszy trening w zakładce <b>Plan</b> albo wczytaj dane Demo w Ustawieniach (⚙).</div></div>`;
+  }
+  return state.history.map(w => {
+    const exp = ui.expandedHistoryId === w.id;
+    const energyIco = w.energy === "high" ? "⚡" : (w.energy === "low" ? "🌙" : "✨");
+    return `
+      <div class="card">
+        <div class="row-between" style="cursor:pointer" onclick="ui.expandedHistoryId = ui.expandedHistoryId === '${w.id}' ? null : '${w.id}'; render()">
+          <div style="min-width:0">
+            <div class="card-title" style="font-size:14.5px">${esc(w.name)}</div>
+            <div class="muted small">${fmtDatePL(w.date)} • ${w.loc === "home" ? "🏠 Dom" : "🏋️ Siłownia"} • ${energyIco} • ${w.setsDone} serii ${w.tonnage > 0 ? `• ${w.tonnage} kg` : ""}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+            ${w.prCount > 0 ? `<span class="badge green">${w.prCount} PR</span>` : ""}
+            <span class="muted">${exp ? "▲" : "▼"}</span>
+          </div>
+        </div>
+        ${exp ? `
+          <div class="divider"></div>
+          ${(w.exercises || []).map(ex => `<div class="small" style="margin-bottom:5px"><b>${esc(ex.name)}:</b> <span class="muted">${(ex.sets || []).filter(s => s.done).map(s => s.weight > 0 ? `${fmtNum(s.weight)}kg×${s.reps}` : `${s.reps}`).join(", ") || "—"}</span></div>`).join("")}
+          ${w.note ? `<div class="small muted" style="margin-top:6px">📝 ${esc(w.note)}</div>` : ""}
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn btn-primary btn-sm" style="flex:1" onclick="exportWorkoutPNG('${w.id}')">📸 Karta PNG (1080×1350)</button>
+            <button class="btn btn-danger btn-sm" onclick="askConfirm('Usunąć trening?','Ten wpis zniknie z historii.','deleteHistoryConfirmed(\\'${w.id}\\')')">Usuń</button>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+function deleteHistoryConfirmed(id) {
+  state.history = state.history.filter(w => w.id !== id);
+  saveAndSync(); render();
+}
+
+function render() {
+  const main = document.getElementById("mainView");
+  if (!main) return;
+  if (ui.tab === "plan") main.innerHTML = renderPlanView();
+  else if (ui.tab === "progress") main.innerHTML = renderProgressView();
+  else if (ui.tab === "couple") main.innerHTML = renderCoupleView();
+  else if (ui.tab === "history") main.innerHTML = renderHistoryView();
+  updateSyncUI();
+}
+
+// ---- Init ----
+applyTheme();
+render();
+
+if (pairCode) pullFromCloud(false);
+setInterval(() => { if (pairCode && document.visibilityState === "visible") pullFromCloud(false); }, 25000);
+window.addEventListener("online", () => { if (pairCode) { if (pendingPush) pushToCloud(); pullFromCloud(false); } });
+document.addEventListener("visibilitychange", () => { if (pairCode && document.visibilityState === "visible") pullFromCloud(false); });
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
