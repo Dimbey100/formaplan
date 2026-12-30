@@ -643,10 +643,10 @@ const PROFILES = {
     bgDark: "#020617",
     cardDark: "#0f172a",
     weeklyPresets: [
-      { id: "lukasz_4g1h", label: "4× Siłownia + 1× Dom", schedule: ["push", "pull", "home_cal", "rest", "legs", "upper", "rest"] },
-      { id: "lukasz_3g1h", label: "3× Siłownia + 1× Dom", schedule: ["push", "rest", "pull", "home_cal", "legs", "rest", "rest"] }
+      { id: "lukasz_2g3h", label: "2× Siłownia + 3× Dom", schedule: ["gym_a", "home_1", "rest", "gym_b", "home_2", "home_3", "rest"] },
+      { id: "lukasz_3g2h", label: "3× Siłownia + 2× Dom", schedule: ["gym_a", "home_1", "rest", "gym_b", "home_2", "gym_a", "rest"] }
     ],
-    defaultSchedule: ["push", "pull", "home_cal", "rest", "legs", "upper", "rest"],
+    defaultSchedule: ["gym_a", "home_1", "rest", "gym_b", "home_2", "home_3", "rest"],
     habits: [
       { id: "protein", name: "Białko", unit: "g", target: 110, steps: [15, 25], icon: "🥩" },
       { id: "creatine", name: "Kreatyna", unit: "g", target: 5, steps: [5], fixed: true, icon: "⚡" },
@@ -680,55 +680,56 @@ const PROFILES = {
     ],
     defaultWeight: 78.5,
     templates: {
-      push: {
-        id: "push", name: "Push (Klatka, Barki, Triceps)", short: "Push", loc: "gym",
+      gym_a: {
+        id: "gym_a", name: "Siłownia A: Góra & Siła", short: "Sił. A", loc: "gym",
         exercises: [
           { id: "bp", name: "Wyciskanie sztangi na ławce płaskiej", muscle: "klatka", sec: "triceps", sets: 4, reps: "6-8", weight: 75 },
-          { id: "ibp", name: "Wyciskanie hantli na skosie górnym", muscle: "klatka", sec: "barki", sets: 3, reps: "8-10", weight: 26 },
-          { id: "ohp", name: "Wyciskanie żołnierskie (OHP)", muscle: "barki", sec: "triceps", sets: 3, reps: "8-10", weight: 45 },
-          { id: "lat", name: "Wznosy hantli bokiem", muscle: "barki", sets: 4, reps: "12-15", weight: 10 },
-          { id: "tri", name: "Prostowanie ramion na wyciągu (lina)", muscle: "triceps", sets: 3, reps: "10-12", weight: 25 }
-        ]
-      },
-      pull: {
-        id: "pull", name: "Pull (Plecy, Biceps)", short: "Pull", loc: "gym",
-        exercises: [
-          { id: "pullup", name: "Podciąganie na drążku nachwytem", muscle: "plecy", sec: "biceps", sets: 4, reps: "6-10", weight: 0 },
           { id: "row", name: "Wiosłowanie sztangą w opadzie", muscle: "plecy", sec: "biceps", sets: 4, reps: "8-10", weight: 70 },
-          { id: "pulldown", name: "Ściąganie drążka wyciągu górnego", muscle: "plecy", sets: 3, reps: "10-12", weight: 55 },
-          { id: "fp", name: "Face Pull (wyciąg górny)", muscle: "barki", sec: "plecy", sets: 3, reps: "15", weight: 20 },
-          { id: "bic", name: "Uginanie ramion ze sztangą łamaną", muscle: "biceps", sets: 3, reps: "10-12", weight: 30 },
-          { id: "ham", name: "Uginanie młotkowe hantlami", muscle: "biceps", sets: 3, reps: "12", weight: 14 }
+          { id: "ohp", name: "Wyciskanie żołnierskie (OHP)", muscle: "barki", sec: "triceps", sets: 3, reps: "8-10", weight: 45 },
+          { id: "pulldown", name: "Ściąganie drążka wyciągu górnego", muscle: "plecy", sec: "biceps", sets: 3, reps: "10-12", weight: 55 },
+          { id: "bic", name: "Uginanie ramion ze sztangą", muscle: "biceps", sets: 3, reps: "10-12", weight: 30 },
+          { id: "tri", name: "Prostowanie ramion na wyciągu", muscle: "triceps", sets: 3, reps: "10-12", weight: 25 }
         ]
       },
-      legs: {
-        id: "legs", name: "Nogi & Barki", short: "Nogi", loc: "gym",
+      gym_b: {
+        id: "gym_b", name: "Siłownia B: Nogi, Plecy & Barki", short: "Sił. B", loc: "gym",
         exercises: [
-          { id: "sq", name: "Przysiad ze sztangą (Back Squat)", muscle: "nogi", sets: 4, reps: "6-8", weight: 90 },
+          { id: "sq", name: "Przysiad ze sztangą", muscle: "nogi", sets: 4, reps: "6-8", weight: 90 },
           { id: "rdl", name: "Rumuński martwy ciąg (RDL)", muscle: "nogi", sec: "plecy", sets: 4, reps: "8-10", weight: 85 },
           { id: "lp", name: "Wypychanie nóg na suwnicy", muscle: "nogi", sets: 3, reps: "10-12", weight: 140 },
-          { id: "lc", name: "Uginanie nóg leżąc (dwójki)", muscle: "nogi", sets: 3, reps: "12", weight: 45 },
-          { id: "lat2", name: "Wznosy bokiem na wyciągu", muscle: "barki", sets: 3, reps: "12-15", weight: 7.5 }
-        ]
-      },
-      upper: {
-        id: "upper", name: "Góra Full (Klatka, Plecy, Ramiona)", short: "Góra", loc: "gym",
-        exercises: [
-          { id: "dips", name: "Pompki na poręczach (Dips)", muscle: "klatka", sec: "triceps", sets: 4, reps: "8-12", weight: 10 },
           { id: "crow", name: "Wiosłowanie na wyciągu dolnym", muscle: "plecy", sec: "biceps", sets: 4, reps: "10-12", weight: 60 },
-          { id: "fly", name: "Rozpiętki na maszynie Butterfly", muscle: "klatka", sets: 3, reps: "12-15", weight: 50 },
-          { id: "ohp2", name: "Wyciskanie hantli siedząc", muscle: "barki", sets: 3, reps: "10", weight: 20 },
-          { id: "sup_b", name: "Uginanie hantli z supinacją", muscle: "biceps", sets: 3, reps: "10-12", weight: 14 },
-          { id: "fr", name: "Wyciskanie francuskie hantlą", muscle: "triceps", sets: 3, reps: "10-12", weight: 24 }
+          { id: "lat", name: "Wznosy hantli bokiem", muscle: "barki", sets: 4, reps: "12-15", weight: 10 },
+          { id: "fp", name: "Face Pull (wyciąg górny)", muscle: "barki", sec: "plecy", sets: 3, reps: "15", weight: 20 }
         ]
       },
-      home_cal: {
-        id: "home_cal", name: "Dom: Kalistenika & Pompa", short: "Dom", loc: "home",
+      home_1: {
+        id: "home_1", name: "Dom 1: Kalistenika Push", short: "Dom 1", loc: "home",
         exercises: [
           { id: "pushups", name: "Pompki klasyczne / diamentowe", muscle: "klatka", sec: "triceps", sets: 4, reps: "20", weight: 0 },
-          { id: "h_pull", name: "Podciąganie na drążku w domu", muscle: "plecy", sec: "biceps", sets: 4, reps: "8-10", weight: 0 },
-          { id: "pike", name: "Pompki Pike (barki)", muscle: "barki", sec: "triceps", sets: 3, reps: "12", weight: 0 },
-          { id: "bulg", name: "Przysiad bułgarski (masa ciała)", muscle: "nogi", sets: 3, reps: "15", weight: 0 }
+          { id: "pike", name: "Pompki Pike na barki", muscle: "barki", sec: "triceps", sets: 3, reps: "12", weight: 0 },
+          { id: "dips_h", name: "Pompki na poręczach / krzesłach (Dips)", muscle: "klatka", sec: "triceps", sets: 3, reps: "12", weight: 0 },
+          { id: "fly_h", name: "Rozpiętki / wyciskanie z gumą lub hantlami", muscle: "klatka", sec: "barki", sets: 3, reps: "15", weight: 0 },
+          { id: "plank_l", name: "Deska (Plank) — sekundy", muscle: "barki", sets: 3, reps: "60", weight: 0 }
+        ]
+      },
+      home_2: {
+        id: "home_2", name: "Dom 2: Drążek & Pull", short: "Dom 2", loc: "home",
+        exercises: [
+          { id: "pull_o", name: "Podciąganie na drążku nachwytem", muscle: "plecy", sec: "biceps", sets: 4, reps: "8-10", weight: 0 },
+          { id: "pull_u", name: "Podciąganie podchwytem na biceps", muscle: "biceps", sec: "plecy", sets: 3, reps: "8-10", weight: 0 },
+          { id: "aus_row", name: "Wiosłowanie australijskie / z gumą", muscle: "plecy", sec: "biceps", sets: 4, reps: "12", weight: 0 },
+          { id: "curl_h", name: "Uginanie ramion z gumą / hantlami", muscle: "biceps", sets: 3, reps: "12-15", weight: 0 },
+          { id: "sup_h", name: "Superman na plecy", muscle: "plecy", sets: 3, reps: "15", weight: 0 }
+        ]
+      },
+      home_3: {
+        id: "home_3", name: "Dom 3: Full Body & Nogi", short: "Dom 3", loc: "home",
+        exercises: [
+          { id: "bulg", name: "Przysiad bułgarski", muscle: "nogi", sets: 4, reps: "12", weight: 0 },
+          { id: "lunges", name: "Wykroki chodzone", muscle: "nogi", sets: 3, reps: "14", weight: 0 },
+          { id: "wide_pu", name: "Pompki szerokie", muscle: "klatka", sec: "triceps", sets: 3, reps: "18", weight: 0 },
+          { id: "pull_fb", name: "Podciąganie na drążku", muscle: "plecy", sec: "biceps", sets: 3, reps: "8", weight: 0 },
+          { id: "calves_tri", name: "Wznosy na łydki / prostowanie tricepsa", muscle: "nogi", sec: "triceps", sets: 3, reps: "15", weight: 0 }
         ]
       }
     }
@@ -892,12 +893,54 @@ function loadJSON(key, fallback) {
   catch { return fallback; }
 }
 
+function normalizeGoals(goalsArr, defaultGoals) {
+  let repaired = false;
+  if (!Array.isArray(goalsArr) || !goalsArr.length) {
+    return { goals: JSON.parse(JSON.stringify(defaultGoals)), repaired: true };
+  }
+  const normalized = goalsArr.map((g, idx) => {
+    if (!g || typeof g !== "object") {
+      repaired = true;
+      return { id: "g_" + (idx + 1), name: "Cel " + (idx + 1), current: 0, target: 100, unit: "", match: "", byReps: false };
+    }
+    const rawName = String(g.name || g.title || g.label || "").trim();
+    const name = rawName || ("Cel " + (idx + 1));
+    if (!g.name || !rawName) repaired = true;
+
+    const rawCur = g.current !== undefined ? g.current : (g.value !== undefined ? g.value : (g.val !== undefined ? g.val : (g.done !== undefined ? g.done : (g.progress !== undefined ? g.progress : 0))));
+    const parsedCur = Number(rawCur);
+    const current = (!isNaN(parsedCur) && parsedCur >= 0) ? parsedCur : 0;
+    if (g.current === undefined || isNaN(Number(g.current)) || Number(g.current) < 0) repaired = true;
+
+    const rawTar = g.target !== undefined ? g.target : (g.goal !== undefined ? g.goal : (g.max !== undefined ? g.max : 100));
+    const parsedTar = Number(rawTar);
+    const target = (!isNaN(parsedTar) && parsedTar > 0) ? parsedTar : 100;
+    if (g.target === undefined || isNaN(Number(g.target)) || Number(g.target) <= 0) repaired = true;
+
+    const unit = String(g.unit ?? "").trim();
+    const id = String(g.id || ("g_" + (idx + 1)));
+    if (!g.id || typeof g.id !== "string") repaired = true;
+
+    return {
+      id,
+      name,
+      current,
+      target,
+      unit,
+      match: String(g.match || ""),
+      byReps: Boolean(g.byReps)
+    };
+  });
+  return { goals: normalized, repaired };
+}
+
 function createDefaultState() {
   return {
     version: 3,
     userName: APP_CONFIG.userName,
     updatedAt: 0,
     lightMode: APP_CONFIG.defaultLightMode,
+    planMode: "preset",
     schedule: [...APP_CONFIG.defaultSchedule],
     templates: JSON.parse(JSON.stringify(APP_CONFIG.templates)),
     habitsConfig: JSON.parse(JSON.stringify(APP_CONFIG.habits)),
@@ -920,18 +963,24 @@ function loadState() {
     }
   }
   if (!saved) return def;
-  return {
+  const { goals, repaired } = normalizeGoals(saved.goals, def.goals);
+  const merged = {
     ...def,
     ...saved,
+    planMode: saved.planMode || "preset",
     schedule: Array.isArray(saved.schedule) && saved.schedule.length === 7 ? saved.schedule : def.schedule,
     templates: { ...def.templates, ...(saved.templates || {}) },
     habitsConfig: Array.isArray(saved.habitsConfig) && saved.habitsConfig.length === 3 ? saved.habitsConfig : def.habitsConfig,
     habitsLog: saved.habitsLog || {},
     weights: Array.isArray(saved.weights) ? saved.weights : [],
-    goals: Array.isArray(saved.goals) && saved.goals.length ? saved.goals : def.goals,
+    goals,
     history: Array.isArray(saved.history) ? saved.history : [],
     liveStatus: saved.liveStatus || { active: false }
   };
+  if (repaired) {
+    try { localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(merged)); } catch {}
+  }
+  return merged;
 }
 
 let state = loadState();
@@ -1149,13 +1198,17 @@ async function pullFromCloud(isInitialConnect = false) {
     if (remoteMine && (!localHasData || (remoteMine.updatedAt || 0) > (state.updatedAt || 0))) {
       const activeW = state.activeWorkout;
       const lm = state.lightMode;
+      const def = createDefaultState();
+      const { goals, repaired } = normalizeGoals(remoteMine.goals, def.goals);
       state = {
-        ...createDefaultState(),
+        ...def,
         ...remoteMine,
+        goals,
         activeWorkout: activeW,
         lightMode: isInitialConnect ? lm : (remoteMine.lightMode ?? lm)
       };
-      saveLocal(false);
+      saveLocal(repaired);
+      if (repaired) await pushToCloud();
     } else if (isInitialConnect && localHasData && !remoteHasData) {
       await pushToCloud();
     } else if (pendingPush) {
@@ -1419,9 +1472,207 @@ function toggleHabitComplete(habitId) {
 function applyWeeklyPreset(presetId) {
   const p = APP_CONFIG.weeklyPresets.find(x => x.id === presetId);
   if (!p) return;
+  const defTpls = JSON.parse(JSON.stringify(APP_CONFIG.templates));
+  state.templates = { ...defTpls, ...(state.templates || {}) };
   state.schedule = [...p.schedule];
+  state.planMode = "preset";
   saveAndSync(); render();
-  showToast(`📅 Ustawiono układ: ${p.label}`);
+  showToast(`📅 Ustawiono plan: ${p.label}`);
+}
+
+function startCustomPlanFromScratch() {
+  state.schedule = ["rest", "rest", "rest", "rest", "rest", "rest", "rest"];
+  state.planMode = "custom";
+  saveAndSync();
+  closeModal();
+  render();
+  showToast("✨ Własny plan wyczyszczony — przypisz lub utwórz treningi!");
+}
+
+function getActivePlanLabel() {
+  const matched = APP_CONFIG.weeklyPresets.find(p => JSON.stringify(p.schedule) === JSON.stringify(state.schedule));
+  if (matched) return matched.label;
+  return "Własny plan";
+}
+
+function openPlanManagerModal() {
+  const presetsHtml = APP_CONFIG.weeklyPresets.map(p => {
+    const isAct = JSON.stringify(p.schedule) === JSON.stringify(state.schedule);
+    return `
+      <div class="ex-item" style="cursor:pointer;padding:10px;border:1px solid ${isAct ? "var(--accent)" : "var(--border)"};border-radius:12px;margin-bottom:7px;background:${isAct ? "var(--accent-soft)" : "var(--card2)"}" onclick="applyWeeklyPreset('${p.id}');closeModal()">
+        <div>
+          <div style="font-weight:800;font-size:13.5px">${esc(p.label)}</div>
+          <div class="muted small">${p.schedule.filter(x => x !== "rest").length} treningi w tygodniu</div>
+        </div>
+        <span class="badge ${isAct ? "green" : ""}">${isAct ? "Aktywny ✓" : "Wybierz"}</span>
+      </div>
+    `;
+  }).join("");
+
+  const tplsList = Object.values(state.templates || {}).map(t => `
+    <div class="ex-item">
+      <div style="min-width:0">
+        <div class="ex-name">${t.loc === "home" ? "🏠" : "🏋️"} ${esc(t.name)}</div>
+        <div class="ex-meta">Skrót: ${esc(t.short)} • ${t.exercises ? t.exercises.length : 0} ćwiczeń</div>
+      </div>
+      <div style="display:flex;gap:5px;flex-shrink:0">
+        <button class="btn btn-ghost btn-sm" onclick="openTemplateEditorModal('${t.id}')">✏️ Edytuj</button>
+        <button class="btn btn-danger btn-sm" onclick="askConfirm('Usunąć trening?','Trening zniknie z listy szablonów i zostanie zamieniony na odpoczynek w harmonogramie.','deleteTemplateConfirmed(\\'${t.id}\\')')">🗑</button>
+      </div>
+    </div>
+  `).join("") || `<div class="muted small" style="padding:8px 0">Brak zapisanych treningów.</div>`;
+
+  openModal(`
+    <div class="card-header">
+      <div class="card-title">📋 Zmień / Utwórz plan</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="small muted" style="font-weight:800;margin-bottom:6px;text-transform:uppercase">1. Gotowe plany</div>
+    ${presetsHtml}
+
+    <div class="divider"></div>
+    <div class="small muted" style="font-weight:800;margin-bottom:6px;text-transform:uppercase">2. Własny plan od podstaw</div>
+    <button class="btn btn-ghost btn-full" style="margin-bottom:6px" onclick="askConfirm('Ustawić własny plan od zera?','Wyczyści to harmonogram Pn–Nd (historia, waga i nawyki pozostaną nienaruszone).','startCustomPlanFromScratch()')">✨ Ustaw własny plan od zera</button>
+
+    <div class="divider"></div>
+    <div class="row-between" style="margin-bottom:8px">
+      <div class="small muted" style="font-weight:800;text-transform:uppercase">3. Twoje treningi (szablony)</div>
+      <button class="btn btn-primary btn-sm" onclick="openTemplateEditorModal(null)">➕ Nowy trening</button>
+    </div>
+    <div>${tplsList}</div>
+  `);
+}
+
+let draftTemplate = null;
+let draftAssignDayIdx = null;
+
+function openTemplateEditorModal(tplId, assignToDayIdx = null) {
+  draftAssignDayIdx = assignToDayIdx;
+  if (tplId && state.templates[tplId]) {
+    draftTemplate = JSON.parse(JSON.stringify(state.templates[tplId]));
+  } else {
+    draftTemplate = {
+      id: "tpl_" + Date.now(),
+      name: "Mój trening",
+      short: "Mój",
+      loc: "gym",
+      exercises: [
+        { id: "ex_" + Date.now(), name: "Ćwiczenie 1", muscle: APP_CONFIG.muscles[0].id, sets: 3, reps: "10-12", weight: 0 }
+      ]
+    };
+  }
+  renderTemplateEditorModal();
+}
+
+function renderTemplateEditorModal() {
+  if (!draftTemplate) return;
+  const muscleOpts = mId => APP_CONFIG.muscles.map(m => `<option value="${m.id}" ${m.id === mId ? "selected" : ""}>${esc(m.label)}</option>`).join("");
+
+  const exRows = draftTemplate.exercises.map((ex, i) => `
+    <div style="background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:8px">
+      <div class="row-between" style="margin-bottom:6px">
+        <span class="small muted" style="font-weight:800">Ćwiczenie #${i + 1}</span>
+        <button class="btn btn-danger btn-sm" style="padding:3px 8px" onclick="removeDraftExercise(${i})">✕</button>
+      </div>
+      <div class="field" style="margin-bottom:6px">
+        <input class="text-input" value="${esc(ex.name)}" placeholder="Nazwa ćwiczenia" oninput="draftTemplate.exercises[${i}].name=this.value" />
+      </div>
+      <div class="field" style="margin-bottom:6px">
+        <select onchange="draftTemplate.exercises[${i}].muscle=this.value">${muscleOpts(ex.muscle)}</select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+        <div><label class="small muted">Serie</label><input type="number" min="1" max="15" class="text-input" style="padding:7px" value="${ex.sets}" oninput="draftTemplate.exercises[${i}].sets=Math.max(1,Number(this.value)||1)" /></div>
+        <div><label class="small muted">Powt./Sek.</label><input class="text-input" style="padding:7px" value="${esc(ex.reps)}" oninput="draftTemplate.exercises[${i}].reps=this.value" /></div>
+        <div><label class="small muted">Ciężar (kg)</label><input type="number" step="0.5" min="0" class="text-input" style="padding:7px" value="${ex.weight || 0}" oninput="draftTemplate.exercises[${i}].weight=Math.max(0,Number(this.value)||0)" /></div>
+      </div>
+    </div>
+  `).join("");
+
+  openModal(`
+    <div class="card-header">
+      <div class="card-title">✏️ Edytuj trening</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="field">
+      <label>Nazwa treningu</label>
+      <input class="text-input" value="${esc(draftTemplate.name)}" oninput="draftTemplate.name=this.value" placeholder="np. Siłownia A: Góra" />
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="field">
+        <label>Skrót na pasek (Pn–Nd)</label>
+        <input class="text-input" value="${esc(draftTemplate.short)}" maxlength="8" oninput="draftTemplate.short=this.value" placeholder="np. Sił. A" />
+      </div>
+      <div class="field">
+        <label>Miejsce</label>
+        <select onchange="draftTemplate.loc=this.value">
+          <option value="gym" ${draftTemplate.loc === "gym" ? "selected" : ""}>🏋️ Siłownia</option>
+          <option value="home" ${draftTemplate.loc === "home" ? "selected" : ""}>🏠 Dom</option>
+        </select>
+      </div>
+    </div>
+    <div class="row-between" style="margin:6px 0 8px">
+      <span class="small muted" style="font-weight:800">ĆWICZENIA (${draftTemplate.exercises.length})</span>
+      <button class="btn btn-ghost btn-sm" onclick="addDraftExercise()">➕ Dodaj ćwiczenie</button>
+    </div>
+    ${exRows}
+    <button class="btn btn-primary btn-full" style="margin-top:6px" onclick="saveDraftTemplate()">💾 Zapisz trening</button>
+  `);
+}
+
+function addDraftExercise() {
+  if (!draftTemplate) return;
+  draftTemplate.exercises.push({
+    id: "ex_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+    name: "",
+    muscle: APP_CONFIG.muscles[0].id,
+    sets: 3,
+    reps: "10-12",
+    weight: 0
+  });
+  renderTemplateEditorModal();
+}
+
+function removeDraftExercise(idx) {
+  if (!draftTemplate || draftTemplate.exercises.length <= 1) {
+    showToast("Trening musi zawierać przynajmniej 1 ćwiczenie");
+    return;
+  }
+  draftTemplate.exercises.splice(idx, 1);
+  renderTemplateEditorModal();
+}
+
+function saveDraftTemplate() {
+  if (!draftTemplate) return;
+  draftTemplate.name = (draftTemplate.name || "").trim() || "Mój trening";
+  draftTemplate.short = (draftTemplate.short || "").trim() || draftTemplate.name.slice(0, 6);
+  draftTemplate.exercises = draftTemplate.exercises
+    .map((ex, i) => ({
+      ...ex,
+      name: (ex.name || "").trim() || ("Ćwiczenie " + (i + 1)),
+      sets: Math.max(1, Number(ex.sets) || 3),
+      reps: String(ex.reps || "10").trim() || "10",
+      weight: Math.max(0, Number(ex.weight) || 0)
+    }));
+
+  state.templates[draftTemplate.id] = draftTemplate;
+  if (draftAssignDayIdx !== null && draftAssignDayIdx >= 0 && draftAssignDayIdx < 7) {
+    state.schedule[draftAssignDayIdx] = draftTemplate.id;
+  }
+  draftTemplate = null;
+  draftAssignDayIdx = null;
+  saveAndSync();
+  closeModal();
+  render();
+  showToast("✅ Zapisano trening!");
+}
+
+function deleteTemplateConfirmed(tplId) {
+  delete state.templates[tplId];
+  state.schedule = state.schedule.map(id => (id === tplId ? "rest" : id));
+  saveAndSync();
+  render();
+  showToast("🗑 Usunięto szablon treningu");
 }
 
 function changeDayTemplate(dayIdx, tplId) {
@@ -1683,31 +1934,87 @@ function deleteWeightEntry(dateStr) {
 }
 
 // ---- Goals ----
-function openEditGoalModal(goalId) {
-  const g = state.goals.find(x => x.id === goalId);
+function openEditGoalModal(idx) {
+  const g = state.goals[idx];
   if (!g) return;
   openModal(`
     <div class="card-header">
       <div class="card-title">🎯 Edytuj cel</div>
       <button class="icon-btn" onclick="closeModal()">✕</button>
     </div>
-    <div class="field"><label>Nazwa celu</label><input class="text-input" id="egName" value="${esc(g.name)}" /></div>
+    <div class="field"><label>Nazwa celu</label><input class="text-input" id="egName" value="${esc(g.name)}" placeholder="np. Wyciskanie leżąc" /></div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
-      <div class="field"><label>Obecnie</label><input type="number" step="0.5" class="text-input" id="egCur" value="${g.current}" /></div>
-      <div class="field"><label>Cel</label><input type="number" step="0.5" class="text-input" id="egTar" value="${g.target}" /></div>
-      <div class="field"><label>Jednostka</label><input class="text-input" id="egUnit" value="${esc(g.unit)}" /></div>
+      <div class="field"><label>Obecnie</label><input type="number" step="0.5" min="0" class="text-input" id="egCur" value="${Number(g.current) || 0}" /></div>
+      <div class="field"><label>Cel</label><input type="number" step="0.5" min="1" class="text-input" id="egTar" value="${Number(g.target) || 100}" /></div>
+      <div class="field"><label>Jednostka</label><input class="text-input" id="egUnit" value="${esc(g.unit || "")}" placeholder="kg / powt." /></div>
     </div>
-    <button class="btn btn-primary btn-full" onclick="saveGoalEdit('${g.id}')">Zapisz cel</button>
+    <button class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="saveGoalEdit(${idx})">💾 Zapisz cel</button>
+    <button class="btn btn-danger btn-full" onclick="deleteGoal(${idx})">🗑 Usuń cel</button>
   `);
 }
-function saveGoalEdit(goalId) {
-  const g = state.goals.find(x => x.id === goalId);
+
+function saveGoalEdit(idx) {
+  const g = state.goals[idx];
   if (!g) return;
-  g.name = (document.getElementById("egName").value || g.name).trim();
-  g.current = Number(document.getElementById("egCur").value) || 0;
-  g.target = Math.max(1, Number(document.getElementById("egTar").value) || 1);
-  g.unit = (document.getElementById("egUnit").value || g.unit).trim();
-  saveAndSync(); closeModal(); render();
+  const newName = (document.getElementById("egName").value || "").trim();
+  const newCur = Number(document.getElementById("egCur").value);
+  const newTar = Number(document.getElementById("egTar").value);
+  const newUnit = (document.getElementById("egUnit").value || "").trim();
+
+  g.name = newName || ("Cel " + (idx + 1));
+  g.current = (!isNaN(newCur) && newCur >= 0) ? newCur : 0;
+  g.target = (!isNaN(newTar) && newTar > 0) ? newTar : 100;
+  g.unit = newUnit;
+  saveAndSync();
+  closeModal();
+  render();
+  showToast("✅ Zapisano cel!");
+}
+
+function deleteGoal(idx) {
+  if (idx < 0 || idx >= state.goals.length) return;
+  state.goals.splice(idx, 1);
+  saveAndSync();
+  closeModal();
+  render();
+  showToast("🗑 Usunięto cel");
+}
+
+function openAddGoalModal() {
+  openModal(`
+    <div class="card-header">
+      <div class="card-title">➕ Dodaj nowy cel</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="field"><label>Nazwa celu</label><input class="text-input" id="agName" placeholder="np. Martwy ciąg" /></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div class="field"><label>Obecnie</label><input type="number" step="0.5" min="0" class="text-input" id="agCur" value="0" /></div>
+      <div class="field"><label>Cel</label><input type="number" step="0.5" min="1" class="text-input" id="agTar" value="100" /></div>
+      <div class="field"><label>Jednostka</label><input class="text-input" id="agUnit" value="kg" placeholder="kg / powt." /></div>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="confirmAddGoal()">Dodaj cel</button>
+  `);
+}
+
+function confirmAddGoal() {
+  const name = (document.getElementById("agName").value || "").trim();
+  if (!name) return showToast("Wpisz nazwę celu");
+  const cur = Number(document.getElementById("agCur").value);
+  const tar = Number(document.getElementById("agTar").value);
+  const unit = (document.getElementById("agUnit").value || "").trim();
+  state.goals.push({
+    id: "g_" + Date.now(),
+    name,
+    current: (!isNaN(cur) && cur >= 0) ? cur : 0,
+    target: (!isNaN(tar) && tar > 0) ? tar : 100,
+    unit,
+    match: "",
+    byReps: false
+  });
+  saveAndSync();
+  closeModal();
+  render();
+  showToast("🎯 Dodano nowy cel!");
 }
 
 // ---- SVG Charts ----
@@ -2061,7 +2368,9 @@ async function forcePullCloud() {
     const res = await fetch(`${DB_URL}/pary/${encodeURIComponent(pairCode)}/${APP_CONFIG.userKey}.json`, { cache: "no-store" });
     const remote = await res.json();
     if (!remote) return showToast("W chmurze nie ma jeszcze zapisu dla tego profilu.");
-    state = { ...createDefaultState(), ...remote, activeWorkout: null };
+    const def = createDefaultState();
+    const { goals } = normalizeGoals(remote.goals, def.goals);
+    state = { ...def, ...remote, goals, activeWorkout: null };
     saveLocal(false); applyTheme(); closeModal(); render();
     showToast("✅ Pobrano dane z chmury!");
   } catch { showToast("⚠️ Błąd pobierania z chmury"); }
@@ -2093,7 +2402,9 @@ function importBackupJSON(e) {
     try {
       const parsed = JSON.parse(reader.result);
       if (!parsed || typeof parsed !== "object") throw new Error();
-      state = { ...createDefaultState(), ...parsed, activeWorkout: null };
+      const def = createDefaultState();
+      const { goals } = normalizeGoals(parsed.goals, def.goals);
+      state = { ...def, ...parsed, goals, activeWorkout: null };
       saveAndSync(); applyTheme(); closeModal(); render();
       showToast("✅ Wczytano kopię zapasową!");
     } catch { showToast("⚠️ Nieprawidłowy plik JSON"); }
@@ -2272,7 +2583,8 @@ function renderPlanView() {
     <div style="text-align:center;padding:18px 8px">
       <div style="font-size:32px;margin-bottom:6px">🧘</div>
       <div style="font-weight:800;margin-bottom:4px">Dzień regeneracji</div>
-      <div class="muted small">Odpoczynek, spacer, mobilność lub wybierz trening z listy powyżej, jeśli dziś jednak ćwiczysz.</div>
+      <div class="muted small" style="margin-bottom:12px">Odpoczynek, spacer, mobilność lub wybierz trening z listy powyżej.</div>
+      <button class="btn btn-ghost btn-sm" onclick="openTemplateEditorModal(null, ${ui.selectedDayIdx})">➕ Utwórz nowy trening na ten dzień</button>
     </div>
   ` : `
     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px">
@@ -2293,7 +2605,8 @@ function renderPlanView() {
     </div>
     <div style="display:flex;gap:8px">
       <button class="btn btn-primary" style="flex:1" onclick="startWorkout('${selTpl.id}')">▶ Rozpocznij trening</button>
-      <button class="btn btn-ghost" onclick="openAddExerciseModal('template','${selTpl.id}')">➕</button>
+      <button class="btn btn-ghost" title="Edytuj trening" onclick="openTemplateEditorModal('${selTpl.id}')">✏️ Edytuj</button>
+      <button class="btn btn-ghost" title="Dodaj ćwiczenie" onclick="openAddExerciseModal('template','${selTpl.id}')">➕</button>
     </div>
   `;
 
@@ -2313,10 +2626,13 @@ function renderPlanView() {
     <div class="habits-grid">${habitsHtml}</div>
     <div class="card">
       <div class="card-header">
-        <div><div class="card-title">${DAYS_FULL[ui.selectedDayIdx]}</div><div class="card-sub">${fmtDatePL(selDate)}</div></div>
+        <div><div class="card-title">${DAYS_FULL[ui.selectedDayIdx]}</div><div class="card-sub">${fmtDatePL(selDate)} • ${esc(getActivePlanLabel())}</div></div>
         <span class="badge">${getWorkoutsInWeek(state, 0).length}/${getPlannedWorkoutsPerWeek(state)} w tym tyg.</span>
       </div>
-      <div class="preset-row">${presetsHtml}</div>
+      <div class="preset-row">
+        ${presetsHtml}
+        <button class="chip" style="border-color:var(--accent);color:var(--accent)" onclick="openPlanManagerModal()">📋 Zmień / Utwórz plan</button>
+      </div>
       <div class="field" style="margin-bottom:10px"><select onchange="changeDayTemplate(${ui.selectedDayIdx}, this.value)">${tplOptions}</select></div>
       ${dayCardBody}
     </div>
@@ -2500,18 +2816,20 @@ function renderProgressView() {
     `;
   }
 
-  return `${subBar}${state.goals.map(g => {
-    const pct = Math.min(100, Math.round((g.current / Math.max(1, g.target)) * 100));
+  return `${subBar}${state.goals.map((g, idx) => {
+    const cur = Number(g.current) || 0;
+    const tar = Math.max(1, Number(g.target) || 100);
+    const pct = Math.min(100, Math.max(0, Math.round((cur / tar) * 100)));
     return `
       <div class="card">
         <div class="row-between">
-          <div><div class="card-title">${esc(g.name)}</div><div class="small muted">${fmtNum(g.current)} / ${fmtNum(g.target)} ${esc(g.unit)} (${pct}%)</div></div>
-          <button class="btn btn-ghost btn-sm" onclick="openEditGoalModal('${g.id}')">Edytuj</button>
+          <div><div class="card-title">${esc(g.name || ("Cel " + (idx + 1)))}</div><div class="small muted">${fmtNum(cur)} / ${fmtNum(tar)} ${esc(g.unit || "")} (${pct}%)</div></div>
+          <button class="btn btn-ghost btn-sm" onclick="openEditGoalModal(${idx})">Edytuj</button>
         </div>
         <div class="pbar" style="margin-top:10px"><div class="pbar-fill" style="width:${pct}%"></div></div>
       </div>
     `;
-  }).join("")}`;
+  }).join("")}<button class="btn btn-primary btn-full" onclick="openAddGoalModal()">➕ Dodaj nowy cel</button>`;
 }
 
 function renderCoupleView() {
