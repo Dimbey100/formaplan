@@ -566,6 +566,97 @@
       border-radius: 11px; padding: 8px 6px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .energy-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+
+    /* Exercise Detail Modal, Vector Animator & Muscle Map */
+    .ex-name-tap {
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .ex-name-tap:active { opacity: .75; }
+    .ex-info-btn {
+      width: 30px; height: 30px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px; font-weight: 900;
+      display: grid; place-items: center;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .ex-info-btn:active { transform: scale(.92); }
+    .ex-stage-box {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 35%, var(--accent-soft), var(--bg) 78%);
+      padding: 10px 10px 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .ex-stage-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; margin-bottom: 4px;
+    }
+    .ex-stage-tabs {
+      display: inline-flex; gap: 4px;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 3px; border-radius: 10px;
+    }
+    .ex-stage-tab {
+      border: none; background: transparent; color: var(--muted);
+      padding: 4px 9px; border-radius: 7px;
+      font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .ex-stage-tab.active { background: var(--accent-soft); color: var(--accent); }
+    .ex-phase-pill {
+      font-size: 10.5px; font-weight: 800;
+      padding: 4px 9px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .ex-stage-svg {
+      width: 100%; max-height: 196px; display: block; margin: 0 auto;
+    }
+    .ex-stage-controls {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; margin-top: 6px; padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .ex-guide-step {
+      display: flex; gap: 9px; align-items: flex-start;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
+    }
+    .ex-step-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 11px; font-weight: 900;
+      display: grid; place-items: center; flex-shrink: 0; margin-top: 1px;
+    }
+    .ex-step-lbl { font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: .3px; }
+    .ex-step-txt { font-size: 12.5px; line-height: 1.4; margin-top: 2px; }
+    .ex-mistake-box {
+      padding: 9px 11px; border-radius: 12px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 12px; line-height: 1.4; margin: 9px 0 12px;
+    }
+    .ex-tip-box {
+      padding: 9px 11px; border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      font-size: 12px; line-height: 1.4; margin-bottom: 10px;
+    }
+    .muscle-legend {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin-top: 4px; font-size: 11px; font-weight: 700; color: var(--muted);
+    }
+    .muscle-dot {
+      display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle;
+    }
   </style>
 </head>
 <body>
@@ -847,6 +938,1009 @@ let APP_CONFIG = PROFILES[activeProfileKey] || PROFILES.lukasz;
 
 const DAYS_SHORT = ["Pn", "Wt", "Śr", "Cz", "Pt", "Sb", "Nd"];
 const DAYS_FULL = ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota", "Niedziela"];
+
+// ---- Exercise Technique Guides & Offline Vector Animations ----
+const EXERCISE_GUIDES = {
+  bp: {
+    anim: "bench_press",
+    start: "Połóż się na ławce, ściągnij łopatki do siebie i w dół, stopy stabilnie wbij w podłogę.",
+    move: "Opuść sztangę pod kontrolą do dolnej części klatki (łokcie ok. 45° od tułowia), a następnie wypchnij dynamicznie w górę.",
+    breath: "Wdech przy opuszczaniu, mocny wydech przy wypychaniu ciężaru.",
+    mistake: "Odrywanie pośladków od ławki i prowadzenie łokci pod kątem 90° (przeciąża barki)."
+  },
+  inc_db: {
+    anim: "bench_press",
+    start: "Ustaw oparcie ławki na 30–45°, ściągnij łopatki i oprzyj hantle nad górną częścią klatki.",
+    move: "Opuść hantle szeroko i kontrolowanie w okolice obojczyka, po czym wypchnij je w górę po lekkim łuku do siebie.",
+    breath: "Wdech schodząc w dół, wydech wyciskając hantle nad klatkę.",
+    mistake: "Zbyt stromy kąt ławki (przejmuje pracę barków zamiast górnej części klatki)."
+  },
+  row: {
+    anim: "bent_row",
+    start: "Pochyl tułów do ok. 45° z prostymi plecami, lekko ugnij kolana i chwyć sztangę nieco szerzej niż barki.",
+    move: "Przyciągnij sztangę w stronę pępka/dolnych żeber, prowadząc łokcie blisko ciała i mocno ściskając łopatki.",
+    breath: "Wydech w momencie przyciągnięcia sztangi, wdech przy kontrolowanym opuszczaniu.",
+    mistake: "Zaokrąglanie odcinka lędźwiowego i szarpanie ciężaru całym tułowiem."
+  },
+  ohp: {
+    anim: "overhead_press",
+    start: "Stań na szerokość bioder, napnij mocno brzuch i pośladki, oprzyj sztangę na przednich barkach.",
+    move: "Wypchnij sztangę pionowo w górę (delikatnie cofając brodę), na górze zablokuj łokcie nad linią uszu.",
+    breath: "Nabierz powietrza przed ruchem, wypuść po przejściu najtrudniejszego punktu.",
+    mistake: "Mocne wyginanie dolnych pleców w łuk przez brak napięcia pośladków i brzucha."
+  },
+  pulldown: {
+    anim: "lat_pulldown",
+    start: "Usiądź stabilnie z udami pod wałkiem, chwyć drążek szerzej niż barki i delikatnie odchyl tułów (ok. 15°).",
+    move: "Zainicjuj ruch opuszczeniem barków w dół, a następnie przyciągnij drążek do górnej części klatki, prowadząc łokcie w dół.",
+    breath: "Wydech przy ściąganiu drążka do klatki, wdech podczas powolnego powrotu w górę.",
+    mistake: "Ciągnięcie drążka za kark lub mocne bujanie plecami do tyłu."
+  },
+  lat_pd: {
+    anim: "lat_pulldown",
+    start: "Usiądź stabilnie z udami pod blokadą, chwyć drążek nieco szerzej niż barki, klatka otwarta.",
+    move: "Ściągnij najpierw łopatki w dół, potem przyciągnij drążek do obojczyków, czując pracę mięśni pleców.",
+    breath: "Wydech przy ściąganiu drążka, spokojny wdech w fazie rozciągania pleców.",
+    mistake: "Unoszenie barków do uszu i ciągnięcie ciężaru głównie samymi rękami."
+  },
+  bic: {
+    anim: "bicep_curl",
+    start: "Stań prosto ze sztangą w chwycie na szerokość barków, łokcie przyklej blisko tułowia.",
+    move: "Ugnij ramiona, unosząc sztangę do wysokości klatki, zatrzymaj na sekundę w spięciu i powoli opuść.",
+    breath: "Wydech przy podnoszeniu ciężaru, wdech przy opuszczaniu.",
+    mistake: "Bujanie tułowiem i wypychanie łokci mocno do przodu."
+  },
+  curl_h: {
+    anim: "bicep_curl",
+    start: "Stań prosto z hantlami lub gumą pod stopami, łokcie ustawione stabilnie przy żebrach.",
+    move: "Zegnij przedramiona bez ruszania łokciami, dopnij biceps na górze i kontroluj opuszczanie (2–3 s).",
+    breath: "Wydech podczas uginania, wdech przy prostowaniu rąk.",
+    mistake: "Skracanie zakresu ruchu i puszczanie ciężaru bez kontroli w dół."
+  },
+  tri: {
+    anim: "tricep_pushdown",
+    start: "Stań przodem do wyciągu górnego, lekko pochyl tułów i przyklej łokcie do boków ciała.",
+    move: "Wyprostuj przedramiona w dół do pełnego napięcia tricepsa (rozchylając linę na końcu), a następnie powoli wróć.",
+    breath: "Wydech przy prostowaniu ramion w dół, wdech przy powrocie.",
+    mistake: "Odrywanie łokci od tułowia i dobijanie ciężaru masą całego ciała."
+  },
+  tri_a: {
+    anim: "tricep_pushdown",
+    start: "Chwyć uchwyt lub linę wyciągu górnego, ściągnij łopatki i zablokuj łokcie przy bokach.",
+    move: "Prostuj przedramiona w dół aż do pełnego wyprostu i wyraźnego spięcia tyłu ramion.",
+    breath: "Wydech w dół, kontrolowany wdech przy powrocie do kąta 90°.",
+    mistake: "Ruszanie całymi barkami zamiast samej pracy w stawie łokciowym."
+  },
+  sq: {
+    anim: "squat",
+    start: "Ustaw stopy na szerokość barków (palce lekko na zewnątrz), sztangę oprzyj na górnej części pleców, napnij brzuch.",
+    move: "Zejdź biodrami w tył i w dół, prowadząc kolana w linii palców stóp, po czym mocno wstań, wciskając stopy w ziemię.",
+    breath: "Głęboki wdech do brzucha przed zejściem, wydech w górnej fazie wstawania.",
+    mistake: "Zapadanie się kolan do środka i odrywanie pięt od podłoża."
+  },
+  bw_sq: {
+    anim: "squat",
+    start: "Stań na szerokość bioder/barków, palce lekko na zewnątrz, klatka dumna, ciężar równomiernie na całej stopie.",
+    move: "Opuszczaj biodra powoli (3 sekundy w dół) aż uda będą co najmniej równolegle do podłogi, po czym płynnie wstań.",
+    breath: "Spokojny wdech przy zejściu w dół, wydech podczas wstawania i spięcia pośladków.",
+    mistake: "Pośpiech w fazie opuszczania oraz zaokrąglanie dolnych pleców na samym dole."
+  },
+  bw_sq2: {
+    anim: "squat",
+    start: "Stopy stabilnie na szerokość barków, kolana skierowane na zewnątrz, brzuch aktywny.",
+    move: "Zejdź do pełnego przysiadu, zatrzymaj ruch na 2 sekundy bez rozluźniania mięśni i dynamicznie wstań.",
+    breath: "Wdech w dół, utrzymanie napięcia w pauzie, wydech w górę.",
+    mistake: "„Zapadanie się” biernie w pauzie zamiast utrzymania aktywnych ud i pośladków."
+  },
+  rdl: {
+    anim: "rdl",
+    start: "Stań ze sztangą lub hantlami przy udach, lekko ugnij kolana (ok. 15°) i wyprostuj plecy.",
+    move: "Wypychaj biodra mocno w tył, prowadząc ciężar tuż przy nogach do uczucia rozciągnięcia tyłu ud, potem wróć spięciem pośladków.",
+    breath: "Wdech podczas cofania bioder, wydech przy powrocie do wyprostu.",
+    mistake: "Garbienie pleców lub robienie przysiadu zamiast ruchu zawiasowego w biodrach."
+  },
+  rdl_a: {
+    anim: "rdl",
+    start: "Trzymaj hantle blisko ud, łopatki ściągnięte, kolana delikatnie ugięte i nieruchome.",
+    move: "Cofaj biodra daleko w tył (jakbyś chciała zamknąć drzwi pośladkami) do połowy łydek, następnie wypchnij biodra w przód.",
+    breath: "Wdech w dół, wydech przy powrocie w górę bez przeprostu w lędźwiach.",
+    mistake: "Oddalanie hantli od nóg i schodzenie zbyt nisko kosztem zaokrąglenia pleców."
+  },
+  sl_rdl: {
+    anim: "rdl",
+    start: "Stań na jednej nodze z lekko ugiętym kolanem, drugą stopę lekko unieś, biodra ustaw równolegle do podłogi.",
+    move: "Pochylaj tułów w przód, jednocześnie unosząc tylną nogę w jednej linii z plecami, następnie wróć siłą pośladka.",
+    breath: "Wdech przy pochyleniu, wydech przy powrocie do stania.",
+    mistake: "Otwieranie (rotowanie) biodra uniesionej nogi na bok zamiast trzymania miednicy równo."
+  },
+  lp: {
+    anim: "leg_press",
+    start: "Usiądź głęboko w fotelu suwnicy, dociśnij dolne plecy i pośladki do oparcia, stopy ustaw na środku platformy.",
+    move: "Ugnij kolana, opuszczając platformę pod pełną kontrolą, a następnie wypychaj ją bez pełnego przeprostu w kolanach.",
+    breath: "Wdech przy opuszczaniu ciężaru, wydech przy wypychaniu.",
+    mistake: "Odrywanie pośladków i dolnych pleców od oparcia oraz blokowanie kolan na „sztywno”."
+  },
+  crow: {
+    anim: "seated_row",
+    start: "Usiądź prosto na ławce wyciągu dolnego, stopy oprzyj na podestach, kolana lekko ugięte.",
+    move: "Przyciągnij uchwyt do dolnej części brzucha, mocno ściągając łopatki, po czym powoli wypuść ręce w przód.",
+    breath: "Wydech przy przyciąganiu, wdech przy kontrolowanym rozciągnięciu pleców.",
+    mistake: "Mocne bujanie tułowiem w przód i w tył zamiast stabilnej sylwetki."
+  },
+  row_a: {
+    anim: "seated_row",
+    start: "Usiądź z wyprostowanym kręgosłupem, barki opuszczone daleko od uszu, brzuch lekko napięty.",
+    move: "Przyciągaj uchwyt nisko w kierunku pępka, zbliżając łopatki do siebie na 1 sekundę.",
+    breath: "Wydech przy ciągnięciu, spokojny wdech przy prostowaniu rąk.",
+    mistake: "Podnoszenie ramion w stronę uszu i garbienie górnej części pleców."
+  },
+  aus_row: {
+    anim: "seated_row",
+    start: "Chwyć niski drążek (lub taśmy/gumę), ustaw ciało w jednej prostej linii od pięt do głowy.",
+    move: "Przyciągnij klatkę piersiową do drążka, ściskając łopatki, a następnie powoli opuść się do pełnego wyprostu rąk.",
+    breath: "Wydech w górę, wdech podczas opuszczania.",
+    mistake: "Opadanie bioder w dół i ciągnięcie głową do przodu zamiast klatką."
+  },
+  lat: {
+    anim: "lateral_raise",
+    start: "Stań prosto z hantlami przy bokach, łokcie delikatnie ugięte, barki opuszczone.",
+    move: "Unieś ramiona na boki (lekko w przód, w płaszczyźnie łopatki) do wysokości barków, po czym wolno opuść.",
+    breath: "Wydech przy unoszeniu, wdech przy kontrolowanym opuszczaniu.",
+    mistake: "Wzruszanie barkami (praca kapturów) i zarzucanie ciężaru zamachem."
+  },
+  sh_a: {
+    anim: "lateral_raise",
+    start: "Stań stabilnie z lekkimi hantlami, brzuch napięty, barki nisko i swobodnie.",
+    move: "Wykonaj płynny wznos ramion w bok do linii barków, kontrolując ruch w obu kierunkach bez bujania.",
+    breath: "Wydech w górę, spokojny wdech przy opuszczaniu.",
+    mistake: "Zbyt duży ciężar wymuszający odchylanie tułowia w tył."
+  },
+  fp: {
+    anim: "face_pull",
+    start: "Ustaw linkę wyciągu na wysokości twarzy, chwyć sznur tak, aby kciuki wskazywały do tyłu.",
+    move: "Przyciągnij sznur w stronę czoła, rozchylając dłonie na zewnątrz i utrzymując łokcie wysoko; przytrzymaj 1 s.",
+    breath: "Wydech przy ściąganiu do twarzy, wdech przy powrocie.",
+    mistake: "Opuszczanie łokci w dół i cofanie całego tułowia przy dużym ciężarze."
+  },
+  fp_a: {
+    anim: "face_pull",
+    start: "Ustaw wyciąg na wysokości czoła, złap linę neutralnie i cofnij się krok do lekkiego napięcia.",
+    move: "Ciągnij linę ku twarzy, rotując dłonie na zewnątrz (jak w pozycji podwójnego bicepsa) i mocno otwierając klatkę.",
+    breath: "Wydech przy przyciąganiu, wdech w fazie powrotu.",
+    mistake: "Wyginanie lędźwi w tył zamiast trzymania stabilnego brzucha."
+  },
+  pushups: {
+    anim: "pushup",
+    start: "Ustaw dłonie nieco szerzej niż barki, ciało w sztywnej linii od głowy do pięt, pośladki i brzuch napięte.",
+    move: "Opuść klatkę blisko podłogi (łokcie ok. 45°), a następnie dynamicznie odepchnij się do pełnego wyprostu.",
+    breath: "Wdech schodząc w dół, wydech wypychając ciało w górę.",
+    mistake: "Zapadanie się bioder w dół i rozkładanie łokci szeroko w literę T."
+  },
+  wide_pu: {
+    anim: "pushup",
+    start: "Rozstaw dłonie wyraźnie szerzej niż barki, utrzymuj napięty brzuch i prostą linię pleców.",
+    move: "Opuść klatkę pod kontrolą między dłonie, rozciągając mięśnie piersiowe, i mocno wróć w górę.",
+    breath: "Wdech w dół, wydech w górę.",
+    mistake: "Płytki zakres ruchu i zadzieranie głowy do przodu."
+  },
+  pike: {
+    anim: "pike_pushup",
+    start: "Ustaw się w odwróconym V (biodra wysoko w górze), dłonie nieco szerzej niż barki.",
+    move: "Opuść czubek głowy lekko przed linię dłoni (tworząc trójkąt), po czym wypchnij ciało mocno w górę i w tył.",
+    breath: "Wdech przy schodzeniu głową do maty, wydech przy wypychaniu.",
+    mistake: "Schodzenie głową prosto między dłonie zamiast lekko przed nie (traci pracę barków)."
+  },
+  dips_h: {
+    anim: "dips",
+    start: "Oprzyj dłonie stabilnie na poręczach lub dwóch krzesłach, barki opuść w dół z dala od uszu.",
+    move: "Ugnij łokcie, schodząc kontrolowanie w dół (lekki pochyl tułowia angażuje klatkę), potem wypchnij się w górę.",
+    breath: "Wdech w dół, wydech przy wyproście ramion.",
+    mistake: "Zapadanie się w barkach i schodzenie zbyt głęboko przy uczuciu ciągnięcia z przodu stawu."
+  },
+  fly_h: {
+    anim: "fly",
+    start: "Ustaw ramiona szeroko z lekko ugiętymi łokciami, klatka otwarta, łopatki ściągnięte.",
+    move: "Złącz ramiona przed klatką po szerokim łuku (jakbyś obejmował drzewo), zatrzymaj na sekundę i wolno otwórz.",
+    breath: "Wydech przy złączaniu dłoni, wdech przy otwieraniu ramion.",
+    mistake: "Zbyt mocne zginanie łokci (zamienia rozpiętki w wyciskanie)."
+  },
+  pec_a: {
+    anim: "fly",
+    start: "Ustaw siedzisko tak, by uchwyty były na linii środka klatki; plecy i łopatki przylegają do oparcia.",
+    move: "Przyciągnij ramiona maszyny do siebie łukiem z lekko ugiętymi łokciami i płynnie wróć do lekkiego rozciągnięcia.",
+    breath: "Wydech złączając ramiona, wdech przy otwieraniu.",
+    mistake: "Wypychanie barków do przodu i odrywanie łopatek od oparcia."
+  },
+  plank_l: {
+    anim: "plank",
+    start: "Oprzyj przedramiona na macie dokładnie pod barkami, wyprostuj nogi i podwiń lekko miednicę.",
+    move: "Utrzymuj ciało nieruchomo w prostej linii, aktywnie napinając brzuch, pośladki i lekko odpychając się od łokci.",
+    breath: "Spokojny, równy oddech przez nos i usta — nie wstrzymuj powietrza!",
+    mistake: "Opuszczanie bioder w dół (ból lędźwi) albo unoszenie ich zbyt wysoko jak namiot."
+  },
+  plank: {
+    anim: "plank",
+    start: "Łokcie ustaw prosto pod barkami, stopy razem lub na szerokość bioder, delikatnie podwiń kość ogonową.",
+    move: "Trzymaj napięty brzuch i pośladki w jednej linii (wpisz liczbę utrzymanych sekund w polu powtórzeń).",
+    breath: "Równy, płynny oddech przeponowy przez cały czas trwania serii.",
+    mistake: "Zapadanie się odcinka lędźwiowego i puszczanie napięcia brzucha pod koniec serii."
+  },
+  plank_b: {
+    anim: "plank",
+    start: "Przyjmij stabilną pozycję deski na przedramionach (lub boku — łokieć dokładnie pod barkiem).",
+    move: "Utrzymuj prostą linię tułowia i aktywne mięśnie głębokie brzucha przez założony czas.",
+    breath: "Oddychaj spokojnie i rytmicznie bez wstrzymywania oddechu.",
+    mistake: "Zapadanie się w barku podporowym i opadanie bioder."
+  },
+  pull_o: {
+    anim: "pullup",
+    start: "Zawiśnij na drążku nachwytem nieco szerzej niż barki, aktywnie opuść łopatki w dół (aktywny zwis).",
+    move: "Przyciągnij klatkę w stronę drążka aż broda znajdzie się nad nim, po czym opuść się powoli w dół.",
+    breath: "Wydech podczas podciągania, wdech w fazie opuszczania.",
+    mistake: "Kipping (bujanie nogami) i skracanie zakresu ruchu na dole."
+  },
+  pull_u: {
+    anim: "pullup",
+    start: "Chwyć drążek podchwytem na szerokość barków, napnij lekko brzuch i złącz stopy.",
+    move: "Pociągnij łokcie w dół w stronę bioder aż broda minie drążek, następnie wolno zejdź w dół.",
+    breath: "Wydech w górę, kontrolowany wdech przy opuszczaniu.",
+    mistake: "Zwijanie barków do przodu w górnej pozycji zamiast otwarcia klatki."
+  },
+  pull_fb: {
+    anim: "pullup",
+    start: "Złap drążek pewnie, ściągnij łopatki w dół i usztywnij tułów bez huśtania.",
+    move: "Podciągnij ciało płynnie ponad drążek i opuść się do pełnego, kontrolowanego wyprostu ramion.",
+    breath: "Wydech przy ciągnięciu w górę, wdech schodząc w dół.",
+    mistake: "Rzucanie ciała w dół bez kontroli po osiągnięciu góry."
+  },
+  pull_a: {
+    anim: "pullup",
+    start: "Złap drążek (możesz użyć gumy pod kolano/stopę lub wejść na górę i robić powolne negatywy 4–5 s).",
+    move: "Zacznij od ściągnięcia łopatek w dół, potem płynnie podciągnij klatkę ku drążkowi i powoli się opuść.",
+    breath: "Wydech przy pracy w górę, wdech przy kontrolowanym opuszczaniu.",
+    mistake: "Zaciąganie brody w górę z garbieniem szyi zamiast ciągnięcia łokci w dół."
+  },
+  pull_b: {
+    anim: "pullup",
+    start: "Złap drążek podchwytem (dłonie do siebie) na szerokość barków — świetnie wspiera naukę pełnego podciągania.",
+    move: "Płynnie podciągnij ciało ponad drążek lub opuszczaj się maksymalnie powoli (negatywy), kontrolując plecy.",
+    breath: "Wydech w fazie wysiłku, wdech w fazie opuszczania.",
+    mistake: "Bujanie nogami i puszczanie napięcia łopatek na dole."
+  },
+  sup_h: {
+    anim: "superman",
+    start: "Połóż się na brzuchu na macie, ramiona wyciągnięte przed siebie, wzrok skierowany w podłogę.",
+    move: "Unieś jednocześnie klatkę piersiową, ręce i nogi kilka centymetrów nad matę, zatrzymaj na 2 s i opuść.",
+    breath: "Wydech przy uniesieniu i spięciu pleców/pośladków, wdech przy opuszczaniu.",
+    mistake: "Mocne zadzieranie głowy do góry (napina odcinek szyjny)."
+  },
+  ytw: {
+    anim: "superman",
+    start: "Leżąc na brzuchu, oprzyj czoło lekko nad matą (szyja długa), brzuch delikatnie wciągnięty.",
+    move: "Unieś lekko klatkę i ramiona, układając ręce kolejno w litery Y, T oraz W (kciuki w górę), mocno ściągając łopatki.",
+    breath: "Spokojny wydech przy uniesieniu ramion, wdech przy opuszczaniu.",
+    mistake: "Zbyt wysokie wyginanie dolnych pleców zamiast skupienia na łopatkach i górnych plecach."
+  },
+  bulg: {
+    anim: "lunge",
+    start: "Oprzyj podbicie tylnej stopy na ławce/kanapie, przednią stopę wysuń stabilnie do przodu.",
+    move: "Zejdź biodrami w dół i lekko w tył, utrzymując kolano nad stopą, po czym mocno odepchnij się z pięty.",
+    breath: "Wdech w dół, wydech przy wstawaniu.",
+    mistake: "Stawianie obu stóp w jednej wąskiej linii (traci równowagę) — zachowaj szerokość bioder."
+  },
+  bss: {
+    anim: "lunge",
+    start: "Oprzyj tylną stopę na ławce, lekko pochyl tułów do przodu (mocniej angażuje pośladek!), hantle trzymaj przy bokach.",
+    move: "Zejdź nisko tylnym kolanem ku podłodze, rozciągając pośladek przedniej nogi, i wypchnij się z całej stopy w górę.",
+    breath: "Wdech przy zejściu, wydech podczas wyjścia w górę.",
+    mistake: "Przenoszenie ciężaru na tylną nogę zamiast obciążania w 80% nogi wykrocznej."
+  },
+  lunges: {
+    anim: "lunge",
+    start: "Stań prosto na szerokość bioder, brzuch napięty, wzrok przed siebie.",
+    move: "Zrób kontrolowany krok, opuść tylne kolano tuż nad podłogę (kąty ok. 90°) i płynnie przejdź do kolejnego kroku.",
+    breath: "Wdech przy zejściu w dół, wydech podczas wyprostu.",
+    mistake: "Uderzanie kolanem o podłogę i uciekanie przedniego kolana do środka."
+  },
+  lunge_tw: {
+    anim: "lunge",
+    start: "Stań prosto ze złączonymi dłońmi przed klatką, kręgosłup wydłużony.",
+    move: "Wykonaj zakrok jedną nogą w tył, zejdź w dół i wykonaj płynną rotację tułowia w stronę przedniego kolana, potem wróć.",
+    breath: "Wdech w zakroku, wydech podczas rotacji i powrotu do stania.",
+    mistake: "Skręcanie samego kolana zamiast rotacji z odcinka piersiowego kręgosłupa."
+  },
+  calves_tri: {
+    anim: "calf_raise",
+    start: "Stań przednią częścią stóp na krawędzi stopnia lub płasko na podłodze, tułów wyprostowany.",
+    move: "Wspnij się jak najwyżej na palce, przytrzymaj spięcie łydki przez 1–2 sekundy i powoli opuść pięty.",
+    breath: "Wydech przy wspięciu w górę, wdech przy powolnym opuszczaniu.",
+    mistake: "Szybkie odbijanie się z dołu zamiast kontrolowanej pauzy na górze i dole."
+  },
+  ht: {
+    anim: "hip_thrust",
+    start: "Oprzyj dolną krawędź łopatek na ławce, sztangę z gąbką połóż na biodrach, stopy ustaw tak by w górze piszczele były pionowe.",
+    move: "Wypchnij biodra mocno w górę z lekkim podwinięciem miednicy, dopnij pośladki przez 1 sekundę i wolno opuść.",
+    breath: "Wydech przy wypychaniu bioder w górę, wdech w fazie opuszczania.",
+    mistake: "Zadzieranie głowy w tył (patrz cały czas przed siebie na kolana) i wyginanie lędźwi zamiast pracy bioder."
+  },
+  sl_gb: {
+    anim: "hip_thrust",
+    start: "Połóż się na plecach na macie, jedną stopę oprzyj blisko pośladka, drugą nogę unieś lub przyciągnij kolano do klatki.",
+    move: "Wypchnij biodra w górę siłą pośladka nogi podporowej do prostej linii tułowia i uda, przytrzymaj 1–2 s.",
+    breath: "Wydech w górze przy mocnym spięciu pośladka, wdech przy opuszczaniu.",
+    mistake: "Opadanie jednego biodra w bok i wypychanie ruchu z dolnego odcinka pleców."
+  },
+  abd: {
+    anim: "abduction",
+    start: "Usiądź na maszynie, oprzyj zewnętrzne strony kolan o poduszki; możesz lekko pochylić tułów do przodu z prostymi plecami.",
+    move: "Rozszerz nogi płynnie na zewnątrz, zatrzymaj na 1 sekundę w maksymalnym spięciu bocznego pośladka i wolno wróć.",
+    breath: "Wydech przy odwodzeniu nóg, wdech przy kontrolowanym powrocie.",
+    mistake: "Zbyt szybkie „trzaskanie” ciężarem bez pauzy w punkcie maksymalnego napięcia."
+  },
+  kick: {
+    anim: "kickback",
+    start: "Przypnij opaskę wyciągu dolnego do kostki, lekko pochyl tułów (ok. 30°) i chwyć stabilnie ramę maszyny.",
+    move: "Wypchnij prostą lub lekko ugiętą nogę w tył (lekko na skos na zewnątrz), mocno spinając pośladek na górze.",
+    breath: "Wydech przy wyproście nogi w tył, wdech przy powolnym powrocie.",
+    mistake: "Wyginanie dolnych pleców i robienie zamachu zamiast krótkiego, kontrolowanego ruchu z biodra."
+  },
+  mob90: {
+    anim: "mobility_hip",
+    start: "Usiądź na macie ze stopami szeroko, zegnij oba kolana pod kątem 90° (jedna noga z przodu, druga z boku).",
+    move: "Płynnie przetaczaj kolana z jednej strony na drugą z wyprostowanym tułowiem, otwierając rotację wewnętrzną i zewnętrzną bioder.",
+    breath: "Głęboki, spokojny wydech przy pogłębianiu pozycji w końcowym zakresie.",
+    mistake: "Okrągłe plecy i wymuszanie ruchu bólem w kolanie zamiast pracy z samego stawu biodrowego."
+  },
+  frog: {
+    anim: "mobility_hip",
+    start: "Ustaw się szeroko na kolanach (podłóż matę) ze stopami skierowanymi na zewnątrz, przedramiona na podłodze.",
+    move: "Delikatnie kołysz biodrami w tył i w przód w komfortowym rozciąganiu, a następnie wykonuj wolne krążenia bioder (Hip CARs).",
+    breath: "Długie, relaksujące wydechy pomagające rozluźnić przywodziciele i biodra.",
+    mistake: "Wyginanie kręgosłupa lędźwiowego zamiast trzymania neutralnych pleców."
+  },
+  catcow: {
+    anim: "cat_cow",
+    start: "Klęk podparty: dłonie dokładnie pod barkami, kolana pod biodrami, kręgosłup neutralny.",
+    move: "Na wdechu otwórz klatkę i delikatnie ugnij plecy (krowa), na wydechu mocno zaokrąglij kręgosłup (kot) i przepleć ramię pod tułowiem.",
+    breath: "Pełna synchronizacja: wdech = otwarcie klatki, wydech = zaokrąglenie i rotacja.",
+    mistake: "Szybkie, mechaniczne bujanie bez czucia ruchu poszczególnych kręgów."
+  },
+  birddog: {
+    anim: "bird_dog",
+    start: "Klęk podparty z dłońmi pod barkami i kolanami pod biodrami, lekko napnij brzuch (wyobraź sobie szklankę na plecach).",
+    move: "Powoli wyprostuj jednocześnie prawą rękę w przód i lewą nogę w tył (do linii bioder), zatrzymaj 2 s i zmień stronę.",
+    breath: "Wydech podczas wyprostu ręki i nogi, wdech przy powrocie.",
+    mistake: "Unoszenie nogi zbyt wysoko i przekrzywianie miednicy na bok."
+  }
+};
+
+function getExerciseGuide(ex) {
+  if (!ex) return null;
+  if (ex.id && EXERCISE_GUIDES[ex.id]) return EXERCISE_GUIDES[ex.id];
+  const nm = (ex.name || "").toLowerCase();
+  if (nm.includes("hip thrust") || nm.includes("mostek") || nm.includes("glute bridge")) return EXERCISE_GUIDES.ht;
+  if (nm.includes("przysiad bułg") || nm.includes("wykrok") || nm.includes("lunge") || nm.includes("step")) return EXERCISE_GUIDES.bss;
+  if (nm.includes("przysiad") || nm.includes("squat")) return EXERCISE_GUIDES.sq;
+  if (nm.includes("rdl") || nm.includes("martwy")) return EXERCISE_GUIDES.rdl;
+  if (nm.includes("suwnic") || nm.includes("leg press")) return EXERCISE_GUIDES.lp;
+  if (nm.includes("odwodz")) return EXERCISE_GUIDES.abd;
+  if (nm.includes("kickback") || nm.includes("wypychanie nogi w tył")) return EXERCISE_GUIDES.kick;
+  if (nm.includes("podciąg")) return EXERCISE_GUIDES.pull_o;
+  if (nm.includes("ściąganie")) return EXERCISE_GUIDES.pulldown;
+  if (nm.includes("wiosłowanie sztang")) return EXERCISE_GUIDES.row;
+  if (nm.includes("wiosłow")) return EXERCISE_GUIDES.crow;
+  if (nm.includes("face pull")) return EXERCISE_GUIDES.fp;
+  if (nm.includes("wznosy") && (nm.includes("bok") || nm.includes("ramion"))) return EXERCISE_GUIDES.lat;
+  if (nm.includes("łydk")) return EXERCISE_GUIDES.calves_tri;
+  if (nm.includes("żołniers") || nm.includes("ohp") || (nm.includes("wyciskanie") && nm.includes("bark"))) return EXERCISE_GUIDES.ohp;
+  if (nm.includes("wyciskanie")) return EXERCISE_GUIDES.bp;
+  if (nm.includes("rozpiętk") || nm.includes("butterfly")) return EXERCISE_GUIDES.fly_h;
+  if (nm.includes("pike")) return EXERCISE_GUIDES.pike;
+  if (nm.includes("poręcz") || nm.includes("dips")) return EXERCISE_GUIDES.dips_h;
+  if (nm.includes("pompk")) return EXERCISE_GUIDES.pushups;
+  if (nm.includes("deska") || nm.includes("plank")) return EXERCISE_GUIDES.plank;
+  if (nm.includes("uginanie") || nm.includes("bicep")) return EXERCISE_GUIDES.bic;
+  if (nm.includes("prostowanie") || nm.includes("tricep") || nm.includes("francusk")) return EXERCISE_GUIDES.tri;
+  if (nm.includes("superman") || nm.includes("y-t-w")) return EXERCISE_GUIDES.ytw;
+  if (nm.includes("koci") || nm.includes("cat")) return EXERCISE_GUIDES.catcow;
+  if (nm.includes("bird") || nm.includes("dead bug")) return EXERCISE_GUIDES.birddog;
+  if (nm.includes("mobiln") || nm.includes("biod") || nm.includes("żabk")) return EXERCISE_GUIDES.mob90;
+
+  const fallbackByMuscle = {
+    klatka: EXERCISE_GUIDES.bp,
+    plecy: EXERCISE_GUIDES.crow,
+    barki: EXERCISE_GUIDES.lat,
+    nogi: EXERCISE_GUIDES.sq,
+    uda: EXERCISE_GUIDES.bw_sq,
+    posladki: EXERCISE_GUIDES.ht,
+    biceps: EXERCISE_GUIDES.bic,
+    triceps: EXERCISE_GUIDES.tri,
+    ramiona: EXERCISE_GUIDES.lat,
+    mobilnosc: EXERCISE_GUIDES.plank
+  };
+  const base = fallbackByMuscle[ex.muscle] || EXERCISE_GUIDES.sq;
+  return {
+    anim: base.anim,
+    start: "Przyjmij stabilną pozycję startową, ustaw neutralny kręgosłup i napnij lekko mięśnie brzucha.",
+    move: "Wykonaj ruch płynnie w pełnym, komfortowym zakresie z wyraźną kontrolą fazy powrotu (2–3 s).",
+    breath: "Wydech w najtrudniejszej fazie wysiłku, spokojny wdech przy powrocie.",
+    mistake: "Zbyt szybkie tempo z zamachem i utrata stabilnej postawy pod koniec serii."
+  };
+}
+
+// Kinematic pose library for crisp 60fps offline SVG movement preview
+const EX_POSES = {
+  squat: {
+    eq: "barbell_back", view: "side", focus: "leg",
+    phases: ["Pozycja stojąca", "Zejście w dół", "Głębokość przysiadu", "Powrót w górę"],
+    A: { head: [132, 38], sh: [134, 55], hip: [136, 96], kn: [142, 126], an: [136, 156], el: [124, 72], wr: [134, 56] },
+    B: { head: [144, 72], sh: [138, 87], hip: [118, 122], kn: [154, 124], an: [136, 156], el: [126, 104], wr: [138, 88] }
+  },
+  rdl: {
+    eq: "barbell_hand", view: "side", focus: "glute_ham",
+    phases: ["Wyprost bioder", "Zawias w biodrze", "Rozciągnięcie tyłu ud", "Spięcie pośladków"],
+    A: { head: [134, 38], sh: [134, 55], hip: [134, 95], kn: [138, 126], an: [136, 156], el: [138, 78], wr: [142, 102] },
+    B: { head: [182, 76], sh: [168, 85], hip: [124, 96], kn: [134, 126], an: [136, 156], el: [166, 110], wr: [164, 134] }
+  },
+  bench_press: {
+    eq: "bench", view: "side", focus: "chest",
+    phases: ["Sztanga przy klatce", "Wypychanie w górę", "Pełen wyprost", "Kontrolowany opust"],
+    A: { head: [92, 113], sh: [112, 117], hip: [160, 119], kn: [196, 126], an: [196, 156], el: [116, 136], wr: [118, 104] },
+    B: { head: [92, 113], sh: [112, 117], hip: [160, 119], kn: [196, 126], an: [196, 156], el: [114, 94], wr: [116, 64] }
+  },
+  hip_thrust: {
+    eq: "thrust_bench", view: "side", focus: "glute",
+    phases: ["Biodra nisko", "Wypchnięcie bioder", "Szczyt spięcia (1 s)", "Powolny opust"],
+    A: { head: [96, 94], sh: [108, 106], hip: [134, 142], kn: [174, 124], an: [178, 156], el: [120, 122], wr: [134, 138] },
+    B: { head: [90, 104], sh: [106, 112], hip: [148, 114], kn: [182, 118], an: [178, 156], el: [126, 118], wr: [148, 112] }
+  },
+  bent_row: {
+    eq: "barbell_hand", view: "side", focus: "back",
+    phases: ["Ramiona w dole", "Przyciągnięcie do żeber", "Ściągnięcie łopatek", "Powolne opuszczenie"],
+    A: { head: [182, 72], sh: [168, 82], hip: [124, 96], kn: [134, 126], an: [134, 156], el: [166, 108], wr: [166, 132] },
+    B: { head: [182, 72], sh: [168, 82], hip: [124, 96], kn: [134, 126], an: [134, 156], el: [148, 74], wr: [150, 98] }
+  },
+  overhead_press: {
+    eq: "barbell_hand", view: "side", focus: "shoulder",
+    phases: ["Sztanga na barkach", "Wyciskanie w górę", "Zablokowanie nad głową", "Powrót pod kontrolą"],
+    A: { head: [138, 46], sh: [138, 62], hip: [138, 102], kn: [140, 129], an: [138, 156], el: [148, 82], wr: [146, 60] },
+    B: { head: [138, 46], sh: [138, 62], hip: [138, 102], kn: [140, 129], an: [138, 156], el: [140, 42], wr: [140, 22] }
+  },
+  lat_pulldown: {
+    eq: "cable_top", view: "front", focus: "back",
+    phases: ["Pełne rozciągnięcie", "Ściągnięcie łopatek", "Drążek przy klatce", "Powrót w górę"],
+    A: { head: [140, 74], sh: [140, 88], hip: [140, 126], kn: [128, 136], an: [128, 158], kn2: [152, 136], an2: [152, 158], el: [118, 62], wr: [114, 36], el2: [162, 62], wr2: [166, 36] },
+    B: { head: [140, 74], sh: [140, 88], hip: [140, 126], kn: [128, 136], an: [128, 158], kn2: [152, 136], an2: [152, 158], el: [110, 104], wr: [118, 82], el2: [170, 104], wr2: [162, 82] }
+  },
+  seated_row: {
+    eq: "cable_low", view: "side", focus: "back",
+    phases: ["Rozciągnięcie pleców", "Przyciągnięcie uchwytu", "Spięcie łopatek", "Powolny powrót"],
+    A: { head: [124, 78], sh: [122, 94], hip: [104, 132], kn: [144, 136], an: [184, 148], el: [148, 104], wr: [176, 112] },
+    B: { head: [108, 74], sh: [108, 90], hip: [104, 132], kn: [144, 136], an: [184, 148], el: [90, 110], wr: [116, 114] }
+  },
+  bicep_curl: {
+    eq: "barbell_hand", view: "side", focus: "arm",
+    phases: ["Ramiona w dole", "Uginanie przedramion", "Szczyt spięcia bicepsa", "Powolne opuszczanie"],
+    A: { head: [136, 40], sh: [136, 56], hip: [136, 96], kn: [138, 126], an: [136, 156], el: [138, 82], wr: [144, 106] },
+    B: { head: [136, 40], sh: [136, 56], hip: [136, 96], kn: [138, 126], an: [136, 156], el: [140, 82], wr: [152, 60] }
+  },
+  tricep_pushdown: {
+    eq: "cable_high", view: "side", focus: "arm",
+    phases: ["Kąt 90° w łokciu", "Prostowanie w dół", "Pełne spięcie tricepsa", "Kontrolowany powrót"],
+    A: { head: [132, 42], sh: [134, 58], hip: [130, 98], kn: [134, 128], an: [132, 156], el: [144, 82], wr: [168, 74] },
+    B: { head: [132, 42], sh: [134, 58], hip: [130, 98], kn: [134, 128], an: [132, 156], el: [144, 82], wr: [156, 108] }
+  },
+  lateral_raise: {
+    eq: "dumbbells", view: "front", focus: "shoulder",
+    phases: ["Hantle przy udach", "Wznos ramion w bok", "Linia barków", "Powolny opust"],
+    A: { head: [140, 40], sh: [140, 58], hip: [140, 98], kn: [132, 128], an: [130, 156], kn2: [148, 128], an2: [150, 156], el: [120, 82], wr: [118, 106], el2: [160, 82], wr2: [162, 106] },
+    B: { head: [140, 40], sh: [140, 58], hip: [140, 98], kn: [132, 128], an: [130, 156], kn2: [148, 128], an2: [150, 156], el: [106, 60], wr: [82, 60], el2: [174, 60], wr2: [198, 60] }
+  },
+  face_pull: {
+    eq: "cable_face", view: "side", focus: "shoulder",
+    phases: ["Ramiona z przodu", "Ściąganie do czoła", "Łokcie wysoko i spięcie", "Powrót w przód"],
+    A: { head: [118, 46], sh: [118, 62], hip: [114, 102], kn: [122, 130], an: [118, 156], el: [146, 62], wr: [176, 62] },
+    B: { head: [114, 46], sh: [114, 62], hip: [114, 102], kn: [122, 130], an: [118, 156], el: [102, 52], wr: [126, 48] }
+  },
+  pushup: {
+    eq: "mat", view: "side", focus: "chest",
+    phases: ["Wysoka deska", "Opuszczanie klatki", "Nisko nad matą", "Mocne wypchnięcie"],
+    A: { head: [196, 92], sh: [182, 104], hip: [136, 120], kn: [96, 136], an: [64, 154], el: [180, 128], wr: [182, 154] },
+    B: { head: [200, 126], sh: [182, 136], hip: [136, 142], kn: [98, 148], an: [64, 154], el: [164, 132], wr: [182, 154] }
+  },
+  pike_pushup: {
+    eq: "mat", view: "side", focus: "shoulder",
+    phases: ["Pozycja odwróconego V", "Zejście głową w przód", "Nisko przed dłońmi", "Wypychanie barkami"],
+    A: { head: [174, 110], sh: [166, 102], hip: [134, 64], kn: [106, 110], an: [82, 154], el: [178, 128], wr: [188, 154] },
+    B: { head: [188, 142], sh: [176, 128], hip: [138, 78], kn: [108, 116], an: [82, 154], el: [162, 136], wr: [188, 154] }
+  },
+  dips: {
+    eq: "dip_bars", view: "side", focus: "chest",
+    phases: ["Podpór na wyproście", "Zejście w dół", "Głębokość 90°", "Wypchnięcie w górę"],
+    A: { head: [144, 44], sh: [142, 60], hip: [136, 98], kn: [140, 126], an: [128, 146], el: [134, 80], wr: [138, 98] },
+    B: { head: [148, 66], sh: [144, 82], hip: [136, 118], kn: [140, 140], an: [126, 154], el: [120, 76], wr: [138, 98] }
+  },
+  fly: {
+    eq: "dumbbells", view: "front", focus: "chest",
+    phases: ["Otwarcie klatki", "Złączanie po łuku", "Mocne spięcie klatki", "Powolne otwarcie"],
+    A: { head: [140, 46], sh: [140, 64], hip: [140, 104], kn: [130, 132], an: [128, 156], kn2: [150, 132], an2: [152, 156], el: [102, 68], wr: [82, 66], el2: [178, 68], wr2: [198, 66] },
+    B: { head: [140, 46], sh: [140, 64], hip: [140, 104], kn: [130, 132], an: [128, 156], kn2: [150, 132], an2: [152, 156], el: [118, 74], wr: [134, 68], el2: [162, 74], wr2: [146, 68] }
+  },
+  pullup: {
+    eq: "pullbar", view: "front", focus: "back",
+    phases: ["Aktywny zwis", "Podciąganie w górę", "Broda nad drążkiem", "Kontrolowany opust"],
+    A: { head: [140, 68], sh: [140, 82], hip: [140, 122], kn: [134, 146], an: [134, 166], kn2: [146, 146], an2: [146, 166], el: [124, 56], wr: [122, 30], el2: [156, 56], wr2: [158, 30] },
+    B: { head: [140, 26], sh: [140, 44], hip: [140, 84], kn: [134, 110], an: [134, 132], kn2: [146, 110], an2: [146, 132], el: [114, 60], wr: [122, 30], el2: [166, 60], wr2: [158, 30] }
+  },
+  plank: {
+    eq: "mat", view: "side", focus: "core",
+    phases: ["Stabilna linia ciała", "Napięcie brzucha", "Spokojny oddech", "Utrzymaj pozycję"],
+    A: { head: [198, 118], sh: [182, 124], hip: [134, 126], kn: [96, 138], an: [62, 152], el: [180, 152], wr: [204, 152] },
+    B: { head: [198, 116], sh: [182, 122], hip: [134, 123], kn: [96, 137], an: [62, 152], el: [180, 152], wr: [204, 152] }
+  },
+  lunge: {
+    eq: "none", view: "side", focus: "glute_ham",
+    phases: ["Pozycja wykroczna", "Zejście w dół", "Głęboki wykrok", "Wyjście z pięty"],
+    A: { head: [140, 42], sh: [140, 58], hip: [140, 96], kn: [162, 124], an: [166, 156], kn2: [120, 126], an2: [102, 154], el: [140, 82], wr: [144, 104] },
+    B: { head: [142, 66], sh: [142, 82], hip: [140, 120], kn: [168, 122], an: [166, 156], kn2: [118, 150], an2: [96, 154], el: [142, 106], wr: [146, 126] }
+  },
+  leg_press: {
+    eq: "sled", view: "side", focus: "leg",
+    phases: ["Kolana przy klatce", "Wypychanie suwnicy", "Prawie pełny wyprost", "Powolne opuszczanie"],
+    A: { head: [86, 126], sh: [98, 136], hip: [134, 142], kn: [142, 102], an: [176, 94], el: [116, 144], wr: [134, 146] },
+    B: { head: [86, 126], sh: [98, 136], hip: [134, 142], kn: [170, 108], an: [204, 76], el: [116, 144], wr: [134, 146] }
+  },
+  abduction: {
+    eq: "seat", view: "front", focus: "glute",
+    phases: ["Kolana złączone", "Odwodzenie na zewnątrz", "Pauza 1 s w spięciu", "Powolny powrót"],
+    A: { head: [140, 48], sh: [140, 66], hip: [140, 108], kn: [132, 126], an: [130, 156], kn2: [148, 126], an2: [150, 156], el: [122, 88], wr: [124, 106], el2: [158, 88], wr2: [156, 106] },
+    B: { head: [140, 48], sh: [140, 66], hip: [140, 108], kn: [106, 124], an: [110, 156], kn2: [174, 124], an2: [170, 156], el: [122, 88], wr: [124, 106], el2: [158, 88], wr2: [156, 106] }
+  },
+  kickback: {
+    eq: "cable_kick", view: "side", focus: "glute",
+    phases: ["Pozycja startowa", "Wyprost nogi w tył", "Spięcie pośladka", "Kontrolowany powrót"],
+    A: { head: [176, 66], sh: [164, 78], hip: [128, 96], kn: [130, 126], an: [130, 156], kn2: [138, 124], an2: [136, 150], el: [178, 86], wr: [194, 94] },
+    B: { head: [176, 66], sh: [164, 78], hip: [128, 96], kn: [130, 126], an: [130, 156], kn2: [98, 104], an2: [68, 96], el: [178, 86], wr: [194, 94] }
+  },
+  superman: {
+    eq: "mat", view: "side", focus: "back",
+    phases: ["Leżenie na macie", "Uniesienie rąk i nóg", "Spięcie pleców (2 s)", "Powolne opuszczenie"],
+    A: { head: [198, 144], sh: [180, 148], hip: [136, 150], kn: [100, 152], an: [66, 152], el: [204, 148], wr: [226, 148] },
+    B: { head: [196, 126], sh: [180, 136], hip: [136, 150], kn: [100, 142], an: [66, 126], el: [204, 126], wr: [226, 114] }
+  },
+  cat_cow: {
+    eq: "mat", view: "side", focus: "core",
+    phases: ["Otwarcie klatki (Wdech)", "Przejście kręgosłupa", "Koci grzbiet (Wydech)", "Powrót do otwarcia"],
+    A: { head: [190, 100], sh: [172, 116], hip: [112, 112], kn: [112, 152], an: [82, 154], el: [174, 134], wr: [176, 154], mid: [142, 127] },
+    B: { head: [188, 122], sh: [172, 112], hip: [114, 116], kn: [112, 152], an: [82, 154], el: [174, 134], wr: [176, 154], mid: [142, 95] }
+  },
+  bird_dog: {
+    eq: "mat", view: "side", focus: "core",
+    phases: ["Klęk podparty", "Wyprost ręki i nogi", "Pauza w równowadze", "Powrót pod kontrolą"],
+    A: { head: [190, 106], sh: [172, 112], hip: [114, 112], kn: [114, 152], an: [84, 154], kn2: [114, 152], an2: [84, 154], el: [174, 134], wr: [176, 154], el2: [174, 134], wr2: [176, 154] },
+    B: { head: [192, 106], sh: [172, 112], hip: [114, 112], kn: [114, 152], an: [84, 154], kn2: [82, 112], an2: [50, 112], el: [174, 134], wr: [176, 154], el2: [198, 108], wr2: [224, 106] }
+  },
+  mobility_hip: {
+    eq: "mat", view: "front", focus: "glute",
+    phases: ["Pozycja 90/90 (Prawo)", "Przetoczenie bioder", "Pozycja 90/90 (Lewo)", "Płynny powrót"],
+    A: { head: [140, 74], sh: [140, 92], hip: [140, 132], kn: [174, 142], an: [164, 156], kn2: [112, 146], an2: [132, 156], el: [124, 112], wr: [118, 136], el2: [156, 112], wr2: [162, 136] },
+    B: { head: [140, 74], sh: [140, 92], hip: [140, 132], kn: [168, 146], an: [148, 156], kn2: [106, 142], an2: [116, 156], el: [124, 112], wr: [118, 136], el2: [156, 112], wr2: [162, 136] }
+  },
+  calf_raise: {
+    eq: "step", view: "side", focus: "leg",
+    phases: ["Pięty nisko", "Wspięcie na palce", "Pauza na szczycie", "Powolne opuszczanie"],
+    A: { head: [140, 42], sh: [140, 58], hip: [140, 98], kn: [140, 128], an: [140, 154], el: [136, 84], wr: [138, 108] },
+    B: { head: [140, 30], sh: [140, 46], hip: [140, 86], kn: [140, 116], an: [140, 142], el: [136, 72], wr: [138, 96] }
+  }
+};
+
+let exAnimState = {
+  raf: null,
+  playing: true,
+  speed: 1,
+  tab: "anim",
+  t: 0,
+  lastTs: 0,
+  poseKey: "squat",
+  exObj: null
+};
+
+function stopExerciseAnimator() {
+  if (exAnimState.raf) {
+    cancelAnimationFrame(exAnimState.raf);
+    exAnimState.raf = null;
+  }
+}
+
+function lerpPt(a, b, u) {
+  return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+}
+
+function buildAnimatorFrameSVG(poseCfg, u, pulse) {
+  const A = poseCfg.A, B = poseCfg.B;
+  const P = {};
+  Object.keys(A).forEach(k => { P[k] = lerpPt(A[k], B[k], u); });
+
+  const eq = poseCfg.eq;
+  let eqBg = `<line x1="26" y1="160" x2="254" y2="160" stroke="var(--border)" stroke-width="2" stroke-linecap="round" />`;
+  let eqFg = "";
+
+  if (eq === "mat") {
+    eqBg += `<rect x="46" y="156" width="188" height="6" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1" />`;
+  } else if (eq === "bench") {
+    eqBg += `
+      <rect x="84" y="124" width="118" height="9" rx="4" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5" />
+      <line x1="100" y1="133" x2="100" y2="160" stroke="var(--muted)" stroke-width="4" stroke-linecap="round" />
+      <line x1="186" y1="133" x2="186" y2="160" stroke="var(--muted)" stroke-width="4" stroke-linecap="round" />
+    `;
+    eqFg += `<circle cx="${P.wr[0].toFixed(1)}" cy="${P.wr[1].toFixed(1)}" r="10.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.6" />
+             <circle cx="${P.wr[0].toFixed(1)}" cy="${P.wr[1].toFixed(1)}" r="3" fill="var(--accent)" />`;
+  } else if (eq === "thrust_bench") {
+    eqBg += `
+      <rect x="52" y="110" width="54" height="12" rx="5" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5" />
+      <line x1="62" y1="122" x2="62" y2="160" stroke="var(--muted)" stroke-width="4" stroke-linecap="round" />
+      <line x1="96" y1="122" x2="96" y2="160" stroke="var(--muted)" stroke-width="4" stroke-linecap="round" />
+    `;
+    eqFg += `<circle cx="${P.hip[0].toFixed(1)}" cy="${(P.hip[1] - 4).toFixed(1)}" r="11" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.6" />
+             <circle cx="${P.hip[0].toFixed(1)}" cy="${(P.hip[1] - 4).toFixed(1)}" r="3" fill="var(--accent)" />`;
+  } else if (eq === "barbell_back") {
+    eqFg += `<circle cx="${(P.sh[0] - 2).toFixed(1)}" cy="${(P.sh[1] - 2).toFixed(1)}" r="11" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.6" />
+             <circle cx="${(P.sh[0] - 2).toFixed(1)}" cy="${(P.sh[1] - 2).toFixed(1)}" r="3" fill="var(--accent)" />`;
+  } else if (eq === "barbell_hand") {
+    eqFg += `<circle cx="${P.wr[0].toFixed(1)}" cy="${P.wr[1].toFixed(1)}" r="9.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5" />
+             <circle cx="${P.wr[0].toFixed(1)}" cy="${P.wr[1].toFixed(1)}" r="2.8" fill="var(--accent)" />`;
+  } else if (eq === "dumbbells") {
+    eqFg += `
+      <rect x="${(P.wr[0] - 8).toFixed(1)}" y="${(P.wr[1] - 3.5).toFixed(1)}" width="16" height="7" rx="3" fill="var(--accent)" />
+      ${P.wr2 ? `<rect x="${(P.wr2[0] - 8).toFixed(1)}" y="${(P.wr2[1] - 3.5).toFixed(1)}" width="16" height="7" rx="3" fill="var(--accent)" />` : ""}
+    `;
+  } else if (eq === "pullbar") {
+    eqBg += `
+      <line x1="88" y1="30" x2="192" y2="30" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" />
+      <line x1="94" y1="14" x2="94" y2="30" stroke="var(--border)" stroke-width="3" />
+      <line x1="186" y1="14" x2="186" y2="30" stroke="var(--border)" stroke-width="3" />
+    `;
+  } else if (eq === "dip_bars") {
+    eqBg += `
+      <line x1="104" y1="98" x2="176" y2="98" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" />
+      <line x1="112" y1="98" x2="112" y2="160" stroke="var(--border)" stroke-width="3.5" />
+      <line x1="168" y1="98" x2="168" y2="160" stroke="var(--border)" stroke-width="3.5" />
+    `;
+  } else if (eq === "cable_top") {
+    const barY = P.wr[1];
+    eqBg += `
+      <rect x="116" y="130" width="48" height="8" rx="4" fill="var(--card2)" stroke="var(--border)" />
+      <line x1="140" y1="138" x2="140" y2="160" stroke="var(--border)" stroke-width="4" />
+      <line x1="140" y1="10" x2="140" y2="${barY.toFixed(1)}" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="3,2" />
+    `;
+    eqFg += `<line x1="${(P.wr[0] - 8).toFixed(1)}" y1="${barY.toFixed(1)}" x2="${(P.wr2[0] + 8).toFixed(1)}" y2="${barY.toFixed(1)}" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" />`;
+  } else if (eq === "cable_low") {
+    eqBg += `
+      <rect x="218" y="28" width="12" height="132" rx="4" fill="var(--card2)" stroke="var(--border)" />
+      <line x1="${P.wr[0].toFixed(1)}" y1="${P.wr[1].toFixed(1)}" x2="220" y2="114" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4,2" />
+    `;
+    eqFg += `<circle cx="${P.wr[0].toFixed(1)}" cy="${P.wr[1].toFixed(1)}" r="4.5" fill="var(--accent)" />`;
+  } else if (eq === "cable_high") {
+    eqBg += `
+      <rect x="200" y="18" width="12" height="142" rx="4" fill="var(--card2)" stroke="var(--border)" />
+      <line x1="${P.wr[0].toFixed(1)}" y1="${P.wr[1].toFixed(1)}" x2="202" y2="28" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4,2" />
+    `;
+    eqFg += `<circle cx="${P.wr[0].toFixed(1)}" cy="${P.wr[1].toFixed(1)}" r="4.5" fill="var(--accent)" />`;
+  } else if (eq === "cable_face") {
+    eqBg += `
+      <rect x="218" y="20" width="12" height="140" rx="4" fill="var(--card2)" stroke="var(--border)" />
+      <line x1="${P.wr[0].toFixed(1)}" y1="${P.wr[1].toFixed(1)}" x2="220" y2="56" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4,2" />
+    `;
+    eqFg += `<circle cx="${P.wr[0].toFixed(1)}" cy="${P.wr[1].toFixed(1)}" r="4.5" fill="var(--accent)" />`;
+  } else if (eq === "cable_kick") {
+    eqBg += `
+      <rect x="196" y="28" width="12" height="132" rx="4" fill="var(--card2)" stroke="var(--border)" />
+      <line x1="${P.an2[0].toFixed(1)}" y1="${P.an2[1].toFixed(1)}" x2="198" y2="148" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4,2" />
+    `;
+  } else if (eq === "sled") {
+    const px = P.an[0] + 6, py = P.an[1] - 4;
+    eqBg += `
+      <line x1="74" y1="138" x2="142" y2="152" stroke="var(--muted)" stroke-width="7" stroke-linecap="round" />
+      <line x1="158" y1="158" x2="226" y2="70" stroke="var(--border)" stroke-width="3" />
+    `;
+    eqFg += `<line x1="${(px - 10).toFixed(1)}" y1="${(py - 22).toFixed(1)}" x2="${(px + 12).toFixed(1)}" y2="${(py + 18).toFixed(1)}" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" />`;
+  } else if (eq === "seat") {
+    eqBg += `
+      <rect x="116" y="114" width="48" height="9" rx="4" fill="var(--card2)" stroke="var(--border)" />
+      <line x1="140" y1="123" x2="140" y2="160" stroke="var(--border)" stroke-width="4" />
+    `;
+    eqFg += `
+      <circle cx="${(P.kn[0] - 6).toFixed(1)}" cy="${P.kn[1].toFixed(1)}" r="5" fill="var(--accent)" />
+      <circle cx="${(P.kn2[0] + 6).toFixed(1)}" cy="${P.kn2[1].toFixed(1)}" r="5" fill="var(--accent)" />
+    `;
+  } else if (eq === "step") {
+    eqBg += `<rect x="118" y="152" width="44" height="8" rx="3" fill="var(--card2)" stroke="var(--accent)" stroke-opacity="0.6" />`;
+  }
+
+  // Active muscle energy aura on the moving athlete
+  let focusPt = P.hip;
+  if (poseCfg.focus === "chest") focusPt = lerpPt(P.sh, P.hip, 0.32);
+  else if (poseCfg.focus === "back") focusPt = lerpPt(P.sh, P.hip, 0.42);
+  else if (poseCfg.focus === "shoulder") focusPt = P.sh;
+  else if (poseCfg.focus === "arm") focusPt = lerpPt(P.sh, P.el, 0.6);
+  else if (poseCfg.focus === "core") focusPt = P.mid || lerpPt(P.sh, P.hip, 0.55);
+  else if (poseCfg.focus === "leg") focusPt = lerpPt(P.hip, P.kn, 0.55);
+  else if (poseCfg.focus === "glute_ham") focusPt = lerpPt(P.hip, P.kn, 0.35);
+  else if (poseCfg.focus === "glute") focusPt = P.hip;
+
+  const glowR = (15 + pulse * 8).toFixed(1);
+  const glowOp = (0.22 + pulse * 0.24).toFixed(2);
+  const focusAura = `<circle cx="${focusPt[0].toFixed(1)}" cy="${focusPt[1].toFixed(1)}" r="${glowR}" fill="var(--accent)" fill-opacity="${glowOp}" />`;
+
+  const seg = (p1, p2, w, col, op = 1) =>
+    `<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}" />`;
+
+  // Back limbs (if present)
+  let backLimbs = "";
+  if (P.kn2 && P.an2) {
+    backLimbs += seg(P.hip, P.kn2, 8.5, "var(--muted)", 0.55);
+    backLimbs += seg(P.kn2, P.an2, 7.5, "var(--muted)", 0.55);
+  }
+  if (P.el2 && P.wr2) {
+    const sh2 = poseCfg.view === "front" ? [P.sh[0] + 14, P.sh[1]] : P.sh;
+    backLimbs += seg(sh2, P.el2, 7.5, poseCfg.view === "front" ? "var(--text)" : "var(--muted)", poseCfg.view === "front" ? 0.92 : 0.55);
+    backLimbs += seg(P.el2, P.wr2, 6.5, poseCfg.view === "front" ? "var(--text)" : "var(--muted)", poseCfg.view === "front" ? 0.92 : 0.55);
+  }
+
+  // Torso (curved if cat_cow has `mid`)
+  let torso = "";
+  if (P.mid) {
+    torso = `<path d="M ${P.sh[0].toFixed(1)} ${P.sh[1].toFixed(1)} Q ${P.mid[0].toFixed(1)} ${P.mid[1].toFixed(1)} ${P.hip[0].toFixed(1)} ${P.hip[1].toFixed(1)}" fill="none" stroke="var(--text)" stroke-width="11" stroke-linecap="round" />`;
+  } else if (poseCfg.view === "front") {
+    torso = `
+      <line x1="${(P.sh[0] - 14).toFixed(1)}" y1="${P.sh[1].toFixed(1)}" x2="${(P.sh[0] + 14).toFixed(1)}" y2="${P.sh[1].toFixed(1)}" stroke="var(--text)" stroke-width="9" stroke-linecap="round" />
+      ${seg(P.sh, P.hip, 14, "var(--text)", 0.95)}
+    `;
+  } else {
+    torso = seg(P.sh, P.hip, 11.5, "var(--text)", 0.95);
+  }
+
+  const sh1 = poseCfg.view === "front" ? [P.sh[0] - 14, P.sh[1]] : P.sh;
+  const frontLegs = seg(P.hip, P.kn, 9, "var(--text)", 0.95) + seg(P.kn, P.an, 7.5, "var(--text)", 0.95);
+  const frontArms = seg(sh1, P.el, 7.5, "var(--text)", 0.95) + seg(P.el, P.wr, 6.5, "var(--text)", 0.95);
+  const head = `<circle cx="${P.head[0].toFixed(1)}" cy="${P.head[1].toFixed(1)}" r="10.5" fill="var(--text)" />`;
+  const joints = `
+    <circle cx="${P.sh[0].toFixed(1)}" cy="${P.sh[1].toFixed(1)}" r="3.2" fill="var(--accent)" />
+    <circle cx="${P.hip[0].toFixed(1)}" cy="${P.hip[1].toFixed(1)}" r="3.2" fill="var(--accent)" />
+    <circle cx="${P.kn[0].toFixed(1)}" cy="${P.kn[1].toFixed(1)}" r="2.6" fill="var(--accent)" />
+  `;
+
+  return `${eqBg}${focusAura}${backLimbs}${frontLegs}${torso}${head}${frontArms}${joints}${eqFg}`;
+}
+
+function startExerciseAnimator(poseKey) {
+  stopExerciseAnimator();
+  exAnimState.poseKey = EX_POSES[poseKey] ? poseKey : "squat";
+  exAnimState.lastTs = performance.now();
+
+  const tick = now => {
+    const svg = document.getElementById("exAnimSvg");
+    if (!svg) { stopExerciseAnimator(); return; }
+    const dt = Math.min(0.05, (now - exAnimState.lastTs) / 1000);
+    exAnimState.lastTs = now;
+    if (exAnimState.playing) {
+      exAnimState.t = (exAnimState.t + dt * 0.38 * exAnimState.speed) % 1;
+    }
+    const cyc = exAnimState.t;
+    // Smooth trapezoid-sine easing with brief peak hold
+    let u = 0;
+    if (cyc < 0.42) {
+      u = 0.5 - 0.5 * Math.cos((cyc / 0.42) * Math.PI);
+    } else if (cyc < 0.56) {
+      u = 1;
+    } else if (cyc < 0.92) {
+      u = 0.5 + 0.5 * Math.cos(((cyc - 0.56) / 0.36) * Math.PI);
+    } else {
+      u = 0;
+    }
+
+    const poseCfg = EX_POSES[exAnimState.poseKey];
+    const pulse = 0.5 + 0.5 * Math.sin(cyc * Math.PI * 2 - Math.PI / 2);
+    svg.innerHTML = buildAnimatorFrameSVG(poseCfg, u, Math.max(u, pulse * 0.5));
+
+    const phEl = document.getElementById("exPhaseLabel");
+    if (phEl && poseCfg.phases) {
+      const pIdx = cyc < 0.08 ? 0 : (cyc < 0.42 ? 1 : (cyc < 0.58 ? 2 : 3));
+      phEl.textContent = poseCfg.phases[pIdx];
+    }
+    exAnimState.raf = requestAnimationFrame(tick);
+  };
+  exAnimState.raf = requestAnimationFrame(tick);
+}
+
+function getMuscleLabelById(mId) {
+  if (!mId) return "";
+  const found = APP_CONFIG.muscles.find(m => m.id === mId);
+  if (found) return found.label;
+  const map = {
+    klatka: "Klatka", plecy: "Plecy", barki: "Barki", nogi: "Nogi",
+    biceps: "Biceps", triceps: "Triceps", posladki: "Pośladki",
+    uda: "Uda", ramiona: "Ramiona", mobilnosc: "Core & Mobilność"
+  };
+  return map[mId] || mId;
+}
+
+function renderMuscleMapSVG(primaryId, secondaryId) {
+  const zoneColor = ids => {
+    if (ids.includes(primaryId)) return "var(--accent)";
+    if (secondaryId && ids.includes(secondaryId)) return "var(--green)";
+    return "var(--card2)";
+  };
+  const zoneStroke = ids => {
+    if (ids.includes(primaryId)) return "var(--accent)";
+    if (secondaryId && ids.includes(secondaryId)) return "var(--green)";
+    return "var(--border)";
+  };
+
+  return `
+    <svg viewBox="0 0 280 185" class="ex-stage-svg">
+      <!-- FRONT FIGURE (x center 80) -->
+      <text x="80" y="15" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="800">PRZÓD</text>
+      <circle cx="80" cy="31" r="10" fill="var(--card2)" stroke="var(--border)" stroke-width="1.4" />
+      <!-- Front Shoulders -->
+      <ellipse cx="60" cy="51" rx="7.5" ry="7" fill="${zoneColor(["barki", "ramiona"])}" stroke="${zoneStroke(["barki", "ramiona"])}" stroke-width="1.3" />
+      <ellipse cx="100" cy="51" rx="7.5" ry="7" fill="${zoneColor(["barki", "ramiona"])}" stroke="${zoneStroke(["barki", "ramiona"])}" stroke-width="1.3" />
+      <!-- Chest -->
+      <rect x="65" y="47" width="30" height="17" rx="7" fill="${zoneColor(["klatka"])}" stroke="${zoneStroke(["klatka"])}" stroke-width="1.4" />
+      <!-- Biceps / Arms -->
+      <rect x="52" y="59" width="9" height="24" rx="4.5" fill="${zoneColor(["biceps", "ramiona"])}" stroke="${zoneStroke(["biceps", "ramiona"])}" stroke-width="1.3" />
+      <rect x="99" y="59" width="9" height="24" rx="4.5" fill="${zoneColor(["biceps", "ramiona"])}" stroke="${zoneStroke(["biceps", "ramiona"])}" stroke-width="1.3" />
+      <rect x="50" y="84" width="7.5" height="20" rx="3.5" fill="var(--card2)" stroke="var(--border)" stroke-width="1.2" />
+      <rect x="102.5" y="84" width="7.5" height="20" rx="3.5" fill="var(--card2)" stroke="var(--border)" stroke-width="1.2" />
+      <!-- Core / Abs -->
+      <rect x="68" y="66" width="24" height="28" rx="6" fill="${zoneColor(["mobilnosc"])}" stroke="${zoneStroke(["mobilnosc"])}" stroke-width="1.4" />
+      <!-- Quads -->
+      <rect x="64" y="96" width="14" height="38" rx="6.5" fill="${zoneColor(["nogi", "uda"])}" stroke="${zoneStroke(["nogi", "uda"])}" stroke-width="1.4" />
+      <rect x="82" y="96" width="14" height="38" rx="6.5" fill="${zoneColor(["nogi", "uda"])}" stroke="${zoneStroke(["nogi", "uda"])}" stroke-width="1.4" />
+      <!-- Shins -->
+      <rect x="66" y="136" width="10" height="34" rx="5" fill="${zoneColor(["nogi"])}" stroke="${zoneStroke(["nogi"])}" stroke-width="1.2" opacity="0.82" />
+      <rect x="84" y="136" width="10" height="34" rx="5" fill="${zoneColor(["nogi"])}" stroke="${zoneStroke(["nogi"])}" stroke-width="1.2" opacity="0.82" />
+
+      <!-- Divider -->
+      <line x1="140" y1="20" x2="140" y2="170" stroke="var(--border)" stroke-dasharray="3,3" />
+
+      <!-- BACK FIGURE (x center 200) -->
+      <text x="200" y="15" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="800">TYŁ</text>
+      <circle cx="200" cy="31" r="10" fill="var(--card2)" stroke="var(--border)" stroke-width="1.4" />
+      <!-- Rear Delts -->
+      <ellipse cx="180" cy="51" rx="7.5" ry="7" fill="${zoneColor(["barki", "ramiona"])}" stroke="${zoneStroke(["barki", "ramiona"])}" stroke-width="1.3" />
+      <ellipse cx="220" cy="51" rx="7.5" ry="7" fill="${zoneColor(["barki", "ramiona"])}" stroke="${zoneStroke(["barki", "ramiona"])}" stroke-width="1.3" />
+      <!-- Upper Back / Lats -->
+      <path d="M184 46 L216 46 L212 88 L188 88 Z" rx="6" fill="${zoneColor(["plecy"])}" stroke="${zoneStroke(["plecy"])}" stroke-width="1.4" stroke-linejoin="round" />
+      <!-- Triceps -->
+      <rect x="172" y="59" width="9" height="24" rx="4.5" fill="${zoneColor(["triceps", "ramiona"])}" stroke="${zoneStroke(["triceps", "ramiona"])}" stroke-width="1.3" />
+      <rect x="219" y="59" width="9" height="24" rx="4.5" fill="${zoneColor(["triceps", "ramiona"])}" stroke="${zoneStroke(["triceps", "ramiona"])}" stroke-width="1.3" />
+      <rect x="170" y="84" width="7.5" height="20" rx="3.5" fill="var(--card2)" stroke="var(--border)" stroke-width="1.2" />
+      <rect x="222.5" y="84" width="7.5" height="20" rx="3.5" fill="var(--card2)" stroke="var(--border)" stroke-width="1.2" />
+      <!-- Glutes -->
+      <rect x="183" y="90" width="16" height="19" rx="8" fill="${zoneColor(["posladki", "nogi"])}" stroke="${zoneStroke(["posladki", "nogi"])}" stroke-width="1.4" />
+      <rect x="201" y="90" width="16" height="19" rx="8" fill="${zoneColor(["posladki", "nogi"])}" stroke="${zoneStroke(["posladki", "nogi"])}" stroke-width="1.4" />
+      <!-- Hamstrings -->
+      <rect x="185" y="111" width="13" height="26" rx="6" fill="${zoneColor(["uda", "nogi", "posladki"])}" stroke="${zoneStroke(["uda", "nogi", "posladki"])}" stroke-width="1.3" opacity="0.9" />
+      <rect x="202" y="111" width="13" height="26" rx="6" fill="${zoneColor(["uda", "nogi", "posladki"])}" stroke="${zoneStroke(["uda", "nogi", "posladki"])}" stroke-width="1.3" opacity="0.9" />
+      <!-- Calves -->
+      <rect x="186" y="139" width="10" height="31" rx="5" fill="${zoneColor(["nogi"])}" stroke="${zoneStroke(["nogi"])}" stroke-width="1.2" opacity="0.82" />
+      <rect x="204" y="139" width="10" height="31" rx="5" fill="${zoneColor(["nogi"])}" stroke="${zoneStroke(["nogi"])}" stroke-width="1.2" opacity="0.82" />
+    </svg>
+  `;
+}
+
+function openExerciseDetailModal(source, tplId, exIdx) {
+  let ex = null;
+  if (source === "template" && state.templates[tplId]) {
+    ex = state.templates[tplId].exercises[exIdx];
+  } else if (source === "active" && state.activeWorkout) {
+    ex = state.activeWorkout.exercises[exIdx];
+  }
+  if (!ex) return;
+  exAnimState.exObj = ex;
+  exAnimState.tab = "anim";
+  exAnimState.playing = true;
+  exAnimState.speed = 1;
+  exAnimState.t = 0;
+  renderExerciseDetailModal();
+}
+
+function setExModalTab(tab) {
+  exAnimState.tab = tab;
+  if (tab !== "anim") stopExerciseAnimator();
+  renderExerciseDetailModal();
+}
+
+function toggleExAnimPlay() {
+  exAnimState.playing = !exAnimState.playing;
+  const btn = document.getElementById("exPlayBtn");
+  if (btn) btn.textContent = exAnimState.playing ? "⏸ Pauza" : "▶ Wznów";
+}
+
+function toggleExAnimSpeed() {
+  exAnimState.speed = exAnimState.speed === 1 ? 0.5 : 1;
+  const btn = document.getElementById("exSpeedBtn");
+  if (btn) btn.textContent = exAnimState.speed === 1 ? "⚡ Tempo 1×" : "🐢 Tempo 0,5×";
+}
+
+function renderExerciseDetailModal() {
+  const ex = exAnimState.exObj;
+  if (!ex) return;
+  const guide = getExerciseGuide(ex);
+  const primLbl = getMuscleLabelById(ex.muscle);
+  const secLbl = getMuscleLabelById(ex.sec);
+  const ytQuery = encodeURIComponent(`${ex.name} technika ćwiczenie`);
+
+  const stageBody = exAnimState.tab === "anim"
+    ? `
+      <svg id="exAnimSvg" viewBox="0 0 280 185" class="ex-stage-svg"></svg>
+      <div class="ex-stage-controls">
+        <button id="exPlayBtn" class="btn btn-ghost btn-sm" onclick="toggleExAnimPlay()">${exAnimState.playing ? "⏸ Pauza" : "▶ Wznów"}</button>
+        <span class="muted" style="font-size:11px;font-weight:700">100% offline • SVG</span>
+        <button id="exSpeedBtn" class="btn btn-ghost btn-sm" onclick="toggleExAnimSpeed()">${exAnimState.speed === 1 ? "⚡ Tempo 1×" : "🐢 Tempo 0,5×"}</button>
+      </div>
+    `
+    : `
+      ${renderMuscleMapSVG(ex.muscle, ex.sec)}
+      <div class="muscle-legend">
+        <span><i class="muscle-dot" style="background:var(--accent)"></i>Główny: ${esc(primLbl)}</span>
+        ${secLbl ? `<span><i class="muscle-dot" style="background:var(--green)"></i>Pomocniczy: ${esc(secLbl)}</span>` : ""}
+      </div>
+    `;
+
+  openModal(`
+    <div class="card-header" style="margin-bottom:8px">
+      <div style="min-width:0">
+        <div class="card-title" style="font-size:16px;line-height:1.25">${esc(ex.name)}</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px">
+          <span class="badge">💪 ${esc(primLbl)}</span>
+          ${secLbl ? `<span class="badge green">+ ${esc(secLbl)}</span>` : ""}
+        </div>
+      </div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="ex-stage-box">
+      <div class="ex-stage-top">
+        <div class="ex-stage-tabs">
+          <button class="ex-stage-tab ${exAnimState.tab === "anim" ? "active" : ""}" onclick="setExModalTab('anim')">🎬 Animacja</button>
+          <button class="ex-stage-tab ${exAnimState.tab === "muscles" ? "active" : ""}" onclick="setExModalTab('muscles')">💪 Mięśnie</button>
+        </div>
+        ${exAnimState.tab === "anim" ? `<span id="exPhaseLabel" class="ex-phase-pill">Ruch</span>` : `<span class="ex-phase-pill">Anatomia</span>`}
+      </div>
+      ${stageBody}
+    </div>
+
+    ${ex.tip ? `<div class="ex-tip-box"><b>📌 Twoja wskazówka:</b> ${esc(ex.tip)}</div>` : ""}
+
+    <div class="ex-guide-step">
+      <span class="ex-step-num">1</span>
+      <div><div class="ex-step-lbl">Pozycja startowa</div><div class="ex-step-txt">${esc(guide.start)}</div></div>
+    </div>
+    <div class="ex-guide-step">
+      <span class="ex-step-num">2</span>
+      <div><div class="ex-step-lbl">Wykonanie ruchu</div><div class="ex-step-txt">${esc(guide.move)}</div></div>
+    </div>
+    <div class="ex-guide-step">
+      <span class="ex-step-num">3</span>
+      <div><div class="ex-step-lbl">Oddech</div><div class="ex-step-txt">${esc(guide.breath)}</div></div>
+    </div>
+
+    <div class="ex-mistake-box">
+      <b>⚠️ Najczęstszy błąd:</b> ${esc(guide.mistake)}
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr auto;gap:8px">
+      <a class="btn btn-ghost btn-sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${ytQuery}">▶ Zobacz wideo (YouTube)</a>
+      <button class="btn btn-primary btn-sm" onclick="closeModal()">Rozumiem ✓</button>
+    </div>
+  `);
+
+  if (exAnimState.tab === "anim") {
+    startExerciseAnimator(guide.anim);
+  }
+}
 
 // ---- Date Helpers ----
 function todayStr(offsetDays = 0) {
@@ -1586,6 +2680,9 @@ function renderTemplateEditorModal() {
         <div><label class="small muted">Powt./Sek.</label><input class="text-input" style="padding:7px" value="${esc(ex.reps)}" oninput="draftTemplate.exercises[${i}].reps=this.value" /></div>
         <div><label class="small muted">Ciężar (kg)</label><input type="number" step="0.5" min="0" class="text-input" style="padding:7px" value="${ex.weight || 0}" oninput="draftTemplate.exercises[${i}].weight=Math.max(0,Number(this.value)||0)" /></div>
       </div>
+      <div class="field" style="margin-top:6px;margin-bottom:0">
+        <input class="text-input" style="padding:7px;font-size:12px" value="${esc(ex.tip || "")}" placeholder="Własna wskazówka (np. ustawienie siedziska na 4)" oninput="draftTemplate.exercises[${i}].tip=this.value" />
+      </div>
     </div>
   `).join("");
 
@@ -1692,7 +2789,7 @@ function startWorkout(tplId) {
       return { weight: pSet ? pSet.weight : (ex.weight || 0), reps: pSet ? pSet.reps : defaultReps, done: false };
     });
     return {
-      id: ex.id, name: ex.name, muscle: ex.muscle, sec: ex.sec || "",
+      id: ex.id, name: ex.name, muscle: ex.muscle, sec: ex.sec || "", tip: ex.tip || "",
       prevBest, prevText: prev ? `${fmtNum(prev[0].weight)} kg × ${prev[0].reps}` : "", sets
     };
   });
@@ -2484,6 +3581,7 @@ function openModal(html) {
   document.getElementById("modalBackdrop").classList.add("open");
 }
 function closeModal() {
+  stopExerciseAnimator();
   document.getElementById("modalBackdrop").classList.remove("open");
 }
 
@@ -2595,11 +3693,14 @@ function renderPlanView() {
     <div style="margin-bottom:12px">
       ${selTpl.exercises.map((ex, i) => `
         <div class="ex-item">
-          <div style="min-width:0">
-            <div class="ex-name">${esc(ex.name)}</div>
+          <div style="min-width:0;flex:1;cursor:pointer" onclick="openExerciseDetailModal('template','${selTpl.id}',${i})">
+            <div class="ex-name ex-name-tap">${esc(ex.name)}</div>
             <div class="ex-meta">${ex.sets} serie × ${esc(ex.reps)} ${ex.weight ? `• ${fmtNum(ex.weight)} kg` : "• masa ciała / czas"}</div>
           </div>
-          <button class="icon-btn" style="width:30px;height:30px;font-size:13px" onclick="deleteTemplateExercise('${selTpl.id}', ${i})">✕</button>
+          <div style="display:flex;gap:5px;flex-shrink:0">
+            <button class="ex-info-btn" title="Technika i animacja ruchu" onclick="openExerciseDetailModal('template','${selTpl.id}',${i})">i</button>
+            <button class="icon-btn" style="width:30px;height:30px;font-size:13px" onclick="deleteTemplateExercise('${selTpl.id}', ${i})">✕</button>
+          </div>
         </div>
       `).join("")}
     </div>
@@ -2660,8 +3761,9 @@ function renderActiveWorkoutView() {
     ${aw.exercises.map((ex, exIdx) => `
       <div class="card">
         <div class="row-between" style="margin-bottom:4px">
-          <div class="ex-name" style="font-size:14.5px">${esc(ex.name)}</div>
-          <div style="display:flex;gap:5px">
+          <div class="ex-name ex-name-tap" style="font-size:14.5px;min-width:0" onclick="openExerciseDetailModal('active','',${exIdx})">${esc(ex.name)}</div>
+          <div style="display:flex;gap:5px;flex-shrink:0;align-items:center">
+            <button class="ex-info-btn" title="Technika i animacja ruchu" onclick="openExerciseDetailModal('active','',${exIdx})">i</button>
             <button class="btn btn-ghost btn-sm" onclick="addSetToActive(${exIdx})">+ seria</button>
             <button class="btn btn-ghost btn-sm" onclick="removeSetFromActive(${exIdx})">−</button>
           </div>
