@@ -443,7 +443,7 @@
       background: linear-gradient(135deg, var(--accent), var(--green));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .radar-svg { width: 100%; max-width: 310px; height: auto; display: block; }
+    .radar-svg { width: 100%; max-width: 350px; height: auto; display: block; }
 
     /* Balance & Progress bars */
     .bal-track {
@@ -491,19 +491,19 @@
     }
     .bottom-nav-inner {
       max-width: 520px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
     }
     .nav-btn {
       border: none; background: transparent; color: var(--muted);
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      padding: 6px 4px; border-radius: 12px;
-      font-size: 11px; font-weight: 700; cursor: pointer;
+      padding: 6px 2px; border-radius: 12px;
+      font-size: 10.5px; font-weight: 700; cursor: pointer;
       position: relative;
     }
-    .nav-btn .nav-ico { font-size: 19px; line-height: 1; }
+    .nav-btn .nav-ico { font-size: 18px; line-height: 1; }
     .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
     .nav-dot {
-      position: absolute; top: 4px; right: 24%;
+      position: absolute; top: 4px; right: 20%;
       width: 8px; height: 8px; border-radius: 50%;
       background: var(--partner);
     }
@@ -657,6 +657,23 @@
     .muscle-dot {
       display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle;
     }
+
+    /* Exercise Library Tab */
+    .lib-filter-scroll {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .lib-filter-scroll::-webkit-scrollbar { display: none; }
+    .lib-filter-scroll .chip { flex-shrink: 0; }
+    .lib-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 13px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
   </style>
 </head>
 <body>
@@ -693,6 +710,9 @@
     <div class="bottom-nav-inner">
       <button class="nav-btn active" id="nav-plan" onclick="setTab('plan')">
         <span class="nav-ico">📅</span><span>Plan</span>
+      </button>
+      <button class="nav-btn" id="nav-library" onclick="setTab('library')">
+        <span class="nav-ico">📚</span><span>Baza</span>
       </button>
       <button class="nav-btn" id="nav-progress" onclick="setTab('progress')">
         <span class="nav-ico">📊</span><span>Postępy</span>
@@ -749,7 +769,8 @@ const PROFILES = {
       { id: "barki", label: "Barki", group: "push", weeklyTarget: 10 },
       { id: "nogi", label: "Nogi", group: "legs", weeklyTarget: 12 },
       { id: "biceps", label: "Biceps", group: "pull", weeklyTarget: 8 },
-      { id: "triceps", label: "Triceps", group: "push", weeklyTarget: 8 }
+      { id: "triceps", label: "Triceps", group: "push", weeklyTarget: 8 },
+      { id: "brzuch", label: "Brzuch", group: "core", weeklyTarget: 8 }
     ],
     balanceConfig: {
       title: "Równowaga Push vs. Pull",
@@ -800,7 +821,7 @@ const PROFILES = {
           { id: "pike", name: "Pompki Pike na barki", muscle: "barki", sec: "triceps", sets: 3, reps: "12", weight: 0 },
           { id: "dips_h", name: "Pompki na poręczach / krzesłach (Dips)", muscle: "klatka", sec: "triceps", sets: 3, reps: "12", weight: 0 },
           { id: "fly_h", name: "Rozpiętki / wyciskanie z gumą lub hantlami", muscle: "klatka", sec: "barki", sets: 3, reps: "15", weight: 0 },
-          { id: "plank_l", name: "Deska (Plank) — sekundy", muscle: "barki", sets: 3, reps: "60", weight: 0 }
+          { id: "plank_l", name: "Deska (Plank) — sekundy", muscle: "brzuch", sec: "barki", sets: 3, reps: "60", weight: 0 }
         ]
       },
       home_2: {
@@ -1311,60 +1332,141 @@ const EXERCISE_GUIDES = {
     move: "Powoli wyprostuj jednocześnie prawą rękę w przód i lewą nogę w tył (do linii bioder), zatrzymaj 2 s i zmień stronę.",
     breath: "Wydech podczas wyprostu ręki i nogi, wdech przy powrocie.",
     mistake: "Unoszenie nogi zbyt wysoko i przekrzywianie miednicy na bok."
+  },
+  crunches: {
+    anim: "crunch",
+    start: "Połóż się na plecach z ugiętymi kolanami, stopy stabilnie na macie, dłonie lekko przy skroniach lub na klatce.",
+    move: "Podwiń lekko miednicę i oderwij same łopatki od podłogi, mocno ściskając mięśnie brzucha; zatrzymaj na 1 s i powoli opuść.",
+    breath: "Mocny wydech przy spięciu brzucha w górze, spokojny wdech przy opuszczaniu.",
+    mistake: "Ciągnięcie głowy i karku dłońmi oraz wyrywanie całego tułowia zamachem."
+  },
+  leg_raises: {
+    anim: "crunch",
+    start: "Połóż się na plecach (lub zawiśnij na drążku), dociśnij odcinek lędźwiowy do maty i napnij dół brzucha.",
+    move: "Unieś proste lub lekko ugięte nogi w górę, delikatnie podwijając miednicę, po czym opuszczaj je bardzo powoli bez odrywania lędźwi.",
+    breath: "Wydech podczas unoszenia nóg, kontrolowany wdech przy opuszczaniu.",
+    mistake: "Wyginanie dolnych pleców w łuk i bujanie nogami z rozpędu."
+  },
+  cable_crunch: {
+    anim: "crunch",
+    start: "Uklęknij przed wyciągiem górnym, chwyć sznur przy głowie (na wysokości skroni) i zablokuj biodra nieruchomo.",
+    move: "Zrób wyraźne zgięcie kręgosłupa (skłon w dół w stronę kolan), mocno spinając mięsień prosty brzucha, bez siadania na piętach.",
+    breath: "Mocny wydech w dole przy maksymalnym spięciu, wdech przy powrocie.",
+    mistake: "Skłanianie się z samych bioder z prostymi plecami zamiast zwijania tułowia."
   }
 };
 
+// Curated additional exercises available in the Exercise Library
+const EXTRA_LIBRARY_EXERCISES = [
+  { id: "crunches", name: "Brzuszki klasyczne na macie", muscle: "brzuch", sec: "", loc: "home", sets: 4, reps: "20-25", weight: 0 },
+  { id: "leg_raises", name: "Unoszenie nóg w zwisie / leżąc (dół brzucha)", muscle: "brzuch", sec: "", loc: "home", sets: 3, reps: "12-15", weight: 0 },
+  { id: "cable_crunch", name: "Allachy na wyciągu górnym (skłony na brzuch)", muscle: "brzuch", sec: "", loc: "gym", sets: 4, reps: "12-15", weight: 25 },
+  { id: "db_bench", name: "Wyciskanie hantli na ławce płaskiej", muscle: "klatka", sec: "triceps", loc: "gym", sets: 4, reps: "8-10", weight: 24 },
+  { id: "db_row_1", name: "Wiosłowanie hantlem jednorącz w oparciu o ławkę", muscle: "plecy", sec: "biceps", loc: "gym", sets: 3, reps: "10-12", weight: 22 },
+  { id: "goblet_sq", name: "Przysiad Goblet z hantlem / kettlem", muscle: "uda", sec: "posladki", loc: "gym", sets: 3, reps: "10-12", weight: 16 },
+  { id: "leg_ext", name: "Wyprost nóg na maszynie (czworogłowe)", muscle: "uda", sec: "", loc: "gym", sets: 3, reps: "12-15", weight: 40 },
+  { id: "leg_curl", name: "Uginanie nóg na maszynie (dwugłowe)", muscle: "uda", sec: "posladki", loc: "gym", sets: 3, reps: "12-15", weight: 35 },
+  { id: "hammer_c", name: "Uginanie młotkowe hantlami", muscle: "biceps", sec: "", loc: "gym", sets: 3, reps: "12", weight: 12 },
+  { id: "french_p", name: "Wyciskanie francuskie hantlą zza głowy", muscle: "triceps", sec: "", loc: "gym", sets: 3, reps: "10-12", weight: 16 },
+  { id: "glute_br_2", name: "Mostek biodrowy obunóż z gumą / hantlem", muscle: "posladki", sec: "uda", loc: "home", sets: 4, reps: "15", weight: 0 },
+  { id: "dead_bug", name: "Dead Bug (stabilizacja brzucha i pleców)", muscle: "brzuch", sec: "plecy", loc: "home", sets: 3, reps: "12", weight: 0 }
+];
+
+const ANIM_CHOICES = [
+  { id: "squat", label: "Przysiad" },
+  { id: "rdl", label: "RDL / Martwy ciąg" },
+  { id: "hip_thrust", label: "Hip Thrust / Mostek" },
+  { id: "lunge", label: "Wykroki / Bułgarski" },
+  { id: "bench_press", label: "Wyciskanie na ławce" },
+  { id: "pushup", label: "Pompki" },
+  { id: "pullup", label: "Podciąganie na drążku" },
+  { id: "lat_pulldown", label: "Ściąganie wyciągu górnego" },
+  { id: "bent_row", label: "Wiosłowanie w opadzie" },
+  { id: "seated_row", label: "Wiosłowanie siedząc" },
+  { id: "overhead_press", label: "Wyciskanie nad głowę" },
+  { id: "lateral_raise", label: "Wznosy bokiem" },
+  { id: "face_pull", label: "Face Pull" },
+  { id: "bicep_curl", label: "Uginanie na biceps" },
+  { id: "tricep_pushdown", label: "Prostowanie na triceps" },
+  { id: "fly", label: "Rozpiętki" },
+  { id: "dips", label: "Pompki na poręczach (Dips)" },
+  { id: "crunch", label: "Brzuszki / Spięcia brzucha" },
+  { id: "plank", label: "Deska (Plank)" },
+  { id: "leg_press", label: "Suwnica na nogi" },
+  { id: "abduction", label: "Odwodzenie nóg" },
+  { id: "kickback", label: "Kickbacks (wykop w tył)" },
+  { id: "superman", label: "Superman / Zdrowe plecy" },
+  { id: "cat_cow", label: "Koci grzbiet" },
+  { id: "bird_dog", label: "Bird-Dog" },
+  { id: "mobility_hip", label: "Mobilność bioder 90/90" },
+  { id: "calf_raise", label: "Wspięcia na łydki" }
+];
+
 function getExerciseGuide(ex) {
   if (!ex) return null;
-  if (ex.id && EXERCISE_GUIDES[ex.id]) return EXERCISE_GUIDES[ex.id];
-  const nm = (ex.name || "").toLowerCase();
-  if (nm.includes("hip thrust") || nm.includes("mostek") || nm.includes("glute bridge")) return EXERCISE_GUIDES.ht;
-  if (nm.includes("przysiad bułg") || nm.includes("wykrok") || nm.includes("lunge") || nm.includes("step")) return EXERCISE_GUIDES.bss;
-  if (nm.includes("przysiad") || nm.includes("squat")) return EXERCISE_GUIDES.sq;
-  if (nm.includes("rdl") || nm.includes("martwy")) return EXERCISE_GUIDES.rdl;
-  if (nm.includes("suwnic") || nm.includes("leg press")) return EXERCISE_GUIDES.lp;
-  if (nm.includes("odwodz")) return EXERCISE_GUIDES.abd;
-  if (nm.includes("kickback") || nm.includes("wypychanie nogi w tył")) return EXERCISE_GUIDES.kick;
-  if (nm.includes("podciąg")) return EXERCISE_GUIDES.pull_o;
-  if (nm.includes("ściąganie")) return EXERCISE_GUIDES.pulldown;
-  if (nm.includes("wiosłowanie sztang")) return EXERCISE_GUIDES.row;
-  if (nm.includes("wiosłow")) return EXERCISE_GUIDES.crow;
-  if (nm.includes("face pull")) return EXERCISE_GUIDES.fp;
-  if (nm.includes("wznosy") && (nm.includes("bok") || nm.includes("ramion"))) return EXERCISE_GUIDES.lat;
-  if (nm.includes("łydk")) return EXERCISE_GUIDES.calves_tri;
-  if (nm.includes("żołniers") || nm.includes("ohp") || (nm.includes("wyciskanie") && nm.includes("bark"))) return EXERCISE_GUIDES.ohp;
-  if (nm.includes("wyciskanie")) return EXERCISE_GUIDES.bp;
-  if (nm.includes("rozpiętk") || nm.includes("butterfly")) return EXERCISE_GUIDES.fly_h;
-  if (nm.includes("pike")) return EXERCISE_GUIDES.pike;
-  if (nm.includes("poręcz") || nm.includes("dips")) return EXERCISE_GUIDES.dips_h;
-  if (nm.includes("pompk")) return EXERCISE_GUIDES.pushups;
-  if (nm.includes("deska") || nm.includes("plank")) return EXERCISE_GUIDES.plank;
-  if (nm.includes("uginanie") || nm.includes("bicep")) return EXERCISE_GUIDES.bic;
-  if (nm.includes("prostowanie") || nm.includes("tricep") || nm.includes("francusk")) return EXERCISE_GUIDES.tri;
-  if (nm.includes("superman") || nm.includes("y-t-w")) return EXERCISE_GUIDES.ytw;
-  if (nm.includes("koci") || nm.includes("cat")) return EXERCISE_GUIDES.catcow;
-  if (nm.includes("bird") || nm.includes("dead bug")) return EXERCISE_GUIDES.birddog;
-  if (nm.includes("mobiln") || nm.includes("biod") || nm.includes("żabk")) return EXERCISE_GUIDES.mob90;
+  let base = null;
+  if (ex.id && EXERCISE_GUIDES[ex.id]) base = EXERCISE_GUIDES[ex.id];
+  if (!base) {
+    const nm = (ex.name || "").toLowerCase();
+    if (nm.includes("hip thrust") || nm.includes("mostek") || nm.includes("glute bridge")) base = EXERCISE_GUIDES.ht;
+    else if (nm.includes("przysiad bułg") || nm.includes("wykrok") || nm.includes("lunge") || nm.includes("step")) base = EXERCISE_GUIDES.bss;
+    else if (nm.includes("przysiad") || nm.includes("squat")) base = EXERCISE_GUIDES.sq;
+    else if (nm.includes("rdl") || nm.includes("martwy")) base = EXERCISE_GUIDES.rdl;
+    else if (nm.includes("suwnic") || nm.includes("leg press")) base = EXERCISE_GUIDES.lp;
+    else if (nm.includes("odwodz")) base = EXERCISE_GUIDES.abd;
+    else if (nm.includes("kickback") || nm.includes("wypychanie nogi w tył")) base = EXERCISE_GUIDES.kick;
+    else if (nm.includes("podciąg")) base = EXERCISE_GUIDES.pull_o;
+    else if (nm.includes("ściąganie")) base = EXERCISE_GUIDES.pulldown;
+    else if (nm.includes("wiosłowanie sztang")) base = EXERCISE_GUIDES.row;
+    else if (nm.includes("wiosłow")) base = EXERCISE_GUIDES.crow;
+    else if (nm.includes("face pull")) base = EXERCISE_GUIDES.fp;
+    else if (nm.includes("wznosy") && (nm.includes("bok") || nm.includes("ramion"))) base = EXERCISE_GUIDES.lat;
+    else if (nm.includes("łydk")) base = EXERCISE_GUIDES.calves_tri;
+    else if (nm.includes("żołniers") || nm.includes("ohp") || (nm.includes("wyciskanie") && nm.includes("bark"))) base = EXERCISE_GUIDES.ohp;
+    else if (nm.includes("wyciskanie")) base = EXERCISE_GUIDES.bp;
+    else if (nm.includes("rozpiętk") || nm.includes("butterfly")) base = EXERCISE_GUIDES.fly_h;
+    else if (nm.includes("pike")) base = EXERCISE_GUIDES.pike;
+    else if (nm.includes("poręcz") || nm.includes("dips")) base = EXERCISE_GUIDES.dips_h;
+    else if (nm.includes("pompk")) base = EXERCISE_GUIDES.pushups;
+    else if (nm.includes("deska") || nm.includes("plank")) base = EXERCISE_GUIDES.plank;
+    else if (nm.includes("allach") || (nm.includes("skłon") && nm.includes("brzuch"))) base = EXERCISE_GUIDES.cable_crunch;
+    else if (nm.includes("unoszenie nóg") || nm.includes("wznosy nóg")) base = EXERCISE_GUIDES.leg_raises;
+    else if (nm.includes("brzuszk") || nm.includes("crunch") || nm.includes("spięcia")) base = EXERCISE_GUIDES.crunches;
+    else if (nm.includes("uginanie") || nm.includes("bicep")) base = EXERCISE_GUIDES.bic;
+    else if (nm.includes("prostowanie") || nm.includes("tricep") || nm.includes("francusk")) base = EXERCISE_GUIDES.tri;
+    else if (nm.includes("superman") || nm.includes("y-t-w")) base = EXERCISE_GUIDES.ytw;
+    else if (nm.includes("koci") || nm.includes("cat")) base = EXERCISE_GUIDES.catcow;
+    else if (nm.includes("bird") || nm.includes("dead bug")) base = EXERCISE_GUIDES.birddog;
+    else if (nm.includes("mobiln") || nm.includes("biod") || nm.includes("żabk")) base = EXERCISE_GUIDES.mob90;
+  }
 
-  const fallbackByMuscle = {
-    klatka: EXERCISE_GUIDES.bp,
-    plecy: EXERCISE_GUIDES.crow,
-    barki: EXERCISE_GUIDES.lat,
-    nogi: EXERCISE_GUIDES.sq,
-    uda: EXERCISE_GUIDES.bw_sq,
-    posladki: EXERCISE_GUIDES.ht,
-    biceps: EXERCISE_GUIDES.bic,
-    triceps: EXERCISE_GUIDES.tri,
-    ramiona: EXERCISE_GUIDES.lat,
-    mobilnosc: EXERCISE_GUIDES.plank
-  };
-  const base = fallbackByMuscle[ex.muscle] || EXERCISE_GUIDES.sq;
+  if (!base) {
+    const fallbackByMuscle = {
+      klatka: EXERCISE_GUIDES.bp,
+      plecy: EXERCISE_GUIDES.crow,
+      barki: EXERCISE_GUIDES.lat,
+      nogi: EXERCISE_GUIDES.sq,
+      uda: EXERCISE_GUIDES.bw_sq,
+      posladki: EXERCISE_GUIDES.ht,
+      biceps: EXERCISE_GUIDES.bic,
+      triceps: EXERCISE_GUIDES.tri,
+      ramiona: EXERCISE_GUIDES.lat,
+      brzuch: EXERCISE_GUIDES.crunches,
+      mobilnosc: EXERCISE_GUIDES.plank
+    };
+    const fb = fallbackByMuscle[ex.muscle] || EXERCISE_GUIDES.sq;
+    base = {
+      anim: fb.anim,
+      start: "Przyjmij stabilną pozycję startową, ustaw neutralny kręgosłup i napnij lekko mięśnie brzucha.",
+      move: "Wykonaj ruch płynnie w pełnym, komfortowym zakresie z wyraźną kontrolą fazy powrotu (2–3 s).",
+      breath: "Wydech w najtrudniejszej fazie wysiłku, spokojny wdech przy powrocie.",
+      mistake: "Zbyt szybkie tempo z zamachem i utrata stabilnej postawy pod koniec serii."
+    };
+  }
+
   return {
-    anim: base.anim,
-    start: "Przyjmij stabilną pozycję startową, ustaw neutralny kręgosłup i napnij lekko mięśnie brzucha.",
-    move: "Wykonaj ruch płynnie w pełnym, komfortowym zakresie z wyraźną kontrolą fazy powrotu (2–3 s).",
-    breath: "Wydech w najtrudniejszej fazie wysiłku, spokojny wdech przy powrocie.",
-    mistake: "Zbyt szybkie tempo z zamachem i utrata stabilnej postawy pod koniec serii."
+    ...base,
+    anim: (ex.anim && EX_POSES[ex.anim]) ? ex.anim : base.anim
   };
 }
 
@@ -1531,6 +1633,12 @@ const EX_POSES = {
     phases: ["Pięty nisko", "Wspięcie na palce", "Pauza na szczycie", "Powolne opuszczanie"],
     A: { head: [140, 42], sh: [140, 58], hip: [140, 98], kn: [140, 128], an: [140, 154], el: [136, 84], wr: [138, 108] },
     B: { head: [140, 30], sh: [140, 46], hip: [140, 86], kn: [140, 116], an: [140, 142], el: [136, 72], wr: [138, 96] }
+  },
+  crunch: {
+    eq: "mat", view: "side", focus: "core",
+    phases: ["Leżenie na macie", "Spięcie mięśni brzucha", "Pauza w spięciu (1 s)", "Powolny powrót"],
+    A: { head: [76, 144], sh: [94, 148], hip: [142, 150], kn: [176, 118], an: [204, 152], el: [96, 134], wr: [84, 138] },
+    B: { head: [106, 114], sh: [112, 126], hip: [142, 150], kn: [176, 118], an: [204, 152], el: [122, 112], wr: [114, 114] }
   }
 };
 
@@ -1759,10 +1867,62 @@ function getMuscleLabelById(mId) {
   if (found) return found.label;
   const map = {
     klatka: "Klatka", plecy: "Plecy", barki: "Barki", nogi: "Nogi",
-    biceps: "Biceps", triceps: "Triceps", posladki: "Pośladki",
-    uda: "Uda", ramiona: "Ramiona", mobilnosc: "Core & Mobilność"
+    biceps: "Biceps", triceps: "Triceps", brzuch: "Brzuch",
+    posladki: "Pośladki", uda: "Uda", ramiona: "Ramiona", mobilnosc: "Core & Mob."
   };
   return map[mId] || mId;
+}
+
+function mapMuscleToActiveProfile(mId) {
+  if (!mId) return "";
+  if (APP_CONFIG.muscles.some(m => m.id === mId)) return mId;
+  if (APP_CONFIG.userKey === "lukasz") {
+    const mapL = { posladki: "nogi", uda: "nogi", ramiona: "barki", mobilnosc: "brzuch" };
+    return mapL[mId] || "klatka";
+  } else {
+    const mapA = { nogi: "uda", barki: "ramiona", biceps: "ramiona", triceps: "ramiona", brzuch: "mobilnosc" };
+    return mapA[mId] || "posladki";
+  }
+}
+
+function getLibraryExercises() {
+  const seen = new Set();
+  const list = [];
+
+  const pushItem = (ex, loc, isCustom = false) => {
+    const normKey = (ex.name || "").toLowerCase().trim();
+    if (!normKey || seen.has(normKey)) return;
+    seen.add(normKey);
+    list.push({
+      id: ex.id || ("lib_" + normKey.slice(0, 12)),
+      name: ex.name,
+      muscle: mapMuscleToActiveProfile(ex.muscle),
+      sec: ex.sec ? mapMuscleToActiveProfile(ex.sec) : "",
+      loc: ex.loc || loc || "gym",
+      sets: ex.sets || 3,
+      reps: String(ex.reps || "10-12"),
+      weight: Number(ex.weight) || 0,
+      anim: ex.anim || "",
+      tip: ex.tip || "",
+      isCustom
+    });
+  };
+
+  // 1. User's custom exercises first
+  (state.customExercises || []).forEach(ex => pushItem(ex, ex.loc || "gym", true));
+  // 2. Active user's template exercises
+  Object.values(state.templates || {}).forEach(tpl => {
+    (tpl.exercises || []).forEach(ex => pushItem(ex, tpl.loc, false));
+  });
+  // 3. Curated extra exercises (incl. abs/core)
+  EXTRA_LIBRARY_EXERCISES.forEach(ex => pushItem(ex, ex.loc, false));
+  // 4. Partner's template exercises (shared inspiration)
+  const otherKey = APP_CONFIG.userKey === "lukasz" ? "ania" : "lukasz";
+  Object.values(PROFILES[otherKey].templates || {}).forEach(tpl => {
+    (tpl.exercises || []).forEach(ex => pushItem(ex, tpl.loc, false));
+  });
+
+  return list;
 }
 
 function renderMuscleMapSVG(primaryId, secondaryId) {
@@ -1793,7 +1953,7 @@ function renderMuscleMapSVG(primaryId, secondaryId) {
       <rect x="50" y="84" width="7.5" height="20" rx="3.5" fill="var(--card2)" stroke="var(--border)" stroke-width="1.2" />
       <rect x="102.5" y="84" width="7.5" height="20" rx="3.5" fill="var(--card2)" stroke="var(--border)" stroke-width="1.2" />
       <!-- Core / Abs -->
-      <rect x="68" y="66" width="24" height="28" rx="6" fill="${zoneColor(["mobilnosc"])}" stroke="${zoneStroke(["mobilnosc"])}" stroke-width="1.4" />
+      <rect x="68" y="66" width="24" height="28" rx="6" fill="${zoneColor(["mobilnosc", "brzuch"])}" stroke="${zoneStroke(["mobilnosc", "brzuch"])}" stroke-width="1.4" />
       <!-- Quads -->
       <rect x="64" y="96" width="14" height="38" rx="6.5" fill="${zoneColor(["nogi", "uda"])}" stroke="${zoneStroke(["nogi", "uda"])}" stroke-width="1.4" />
       <rect x="82" y="96" width="14" height="38" rx="6.5" fill="${zoneColor(["nogi", "uda"])}" stroke="${zoneStroke(["nogi", "uda"])}" stroke-width="1.4" />
@@ -1836,6 +1996,8 @@ function openExerciseDetailModal(source, tplId, exIdx) {
     ex = state.templates[tplId].exercises[exIdx];
   } else if (source === "active" && state.activeWorkout) {
     ex = state.activeWorkout.exercises[exIdx];
+  } else if (source === "library") {
+    ex = getLibraryExercises().find(x => x.id === tplId);
   }
   if (!ex) return;
   exAnimState.exObj = ex;
@@ -2037,6 +2199,7 @@ function createDefaultState() {
     planMode: "preset",
     schedule: [...APP_CONFIG.defaultSchedule],
     templates: JSON.parse(JSON.stringify(APP_CONFIG.templates)),
+    customExercises: [],
     habitsConfig: JSON.parse(JSON.stringify(APP_CONFIG.habits)),
     habitsLog: {},
     weights: [],
@@ -2058,12 +2221,20 @@ function loadState() {
   }
   if (!saved) return def;
   const { goals, repaired } = normalizeGoals(saved.goals, def.goals);
+  const templates = { ...def.templates, ...(saved.templates || {}) };
+  // Migrate Łukasz's plank_l to 'brzuch' if still assigned to 'barki'
+  if (APP_CONFIG.userKey === "lukasz" && templates.home_1 && Array.isArray(templates.home_1.exercises)) {
+    templates.home_1.exercises.forEach(ex => {
+      if (ex.id === "plank_l" && ex.muscle === "barki") { ex.muscle = "brzuch"; ex.sec = "barki"; }
+    });
+  }
   const merged = {
     ...def,
     ...saved,
     planMode: saved.planMode || "preset",
     schedule: Array.isArray(saved.schedule) && saved.schedule.length === 7 ? saved.schedule : def.schedule,
-    templates: { ...def.templates, ...(saved.templates || {}) },
+    templates,
+    customExercises: Array.isArray(saved.customExercises) ? saved.customExercises : [],
     habitsConfig: Array.isArray(saved.habitsConfig) && saved.habitsConfig.length === 3 ? saved.habitsConfig : def.habitsConfig,
     habitsLog: saved.habitsLog || {},
     weights: Array.isArray(saved.weights) ? saved.weights : [],
@@ -2095,7 +2266,10 @@ let ui = {
   weightInput: null,
   expandedHistoryId: null,
   restTimerEnd: 0,
-  restInterval: null
+  restInterval: null,
+  libQuery: "",
+  libLoc: "all",
+  libMuscle: "all"
 };
 
 function switchProfile(newKey) {
@@ -2842,10 +3016,18 @@ function setActiveEnergy(lvl) {
 
 function openAddExerciseModal(targetType, tplId) {
   const muscleOpts = APP_CONFIG.muscles.map(m => `<option value="${m.id}">${esc(m.label)}</option>`).join("");
+  const libOpts = getLibraryExercises().map(ex => `<option value="${esc(ex.id)}">${ex.loc === "home" ? "🏠" : "🏋️"} ${esc(ex.name)} (${esc(getMuscleLabelById(ex.muscle))})</option>`).join("");
   openModal(`
     <div class="card-header">
       <div class="card-title">➕ Dodaj ćwiczenie</div>
       <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="field">
+      <label>Wybierz z bazy ćwiczeń (opcjonalnie)</label>
+      <select id="pickFromLibSel" onchange="fillAddExerciseFromLib(this.value)">
+        <option value="">— Wpisz własne lub wybierz z bazy —</option>
+        ${libOpts}
+      </select>
     </div>
     <div class="field"><label>Nazwa ćwiczenia</label><input class="text-input" id="newExName" placeholder="np. Wykroki z hantlami" /></div>
     <div class="field"><label>Główna partia mięśniowa</label><select id="newExMuscle">${muscleOpts}</select></div>
@@ -2856,6 +3038,22 @@ function openAddExerciseModal(targetType, tplId) {
     </div>
     <button class="btn btn-primary btn-full" onclick="confirmAddExercise('${targetType}', '${tplId || ""}')">Dodaj ćwiczenie</button>
   `);
+}
+
+function fillAddExerciseFromLib(libId) {
+  if (!libId) return;
+  const ex = getLibraryExercises().find(x => x.id === libId);
+  if (!ex) return;
+  const nm = document.getElementById("newExName");
+  const ms = document.getElementById("newExMuscle");
+  const st = document.getElementById("newExSets");
+  const rp = document.getElementById("newExReps");
+  const wt = document.getElementById("newExWt");
+  if (nm) nm.value = ex.name;
+  if (ms && ex.muscle) ms.value = ex.muscle;
+  if (st) st.value = ex.sets || 3;
+  if (rp) rp.value = parseInt(String(ex.reps), 10) || 12;
+  if (wt) wt.value = ex.weight || 0;
 }
 
 function confirmAddExercise(targetType, tplId) {
@@ -3116,7 +3314,7 @@ function confirmAddGoal() {
 
 // ---- SVG Charts ----
 function renderFifaRadarSVG(items, mode) {
-  const cx = 160, cy = 152, R = 104, n = items.length;
+  const cx = 184, cy = 160, R = 92, n = items.length;
   const angles = items.map((_, i) => (-Math.PI / 2) + (i * 2 * Math.PI / n));
   const pt = (r, a) => `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
 
@@ -3135,17 +3333,18 @@ function renderFifaRadarSVG(items, mode) {
 
   const labels = items.map((it, i) => {
     const a = angles[i];
-    const lx = cx + (R + 28) * Math.cos(a), ly = cy + (R + 22) * Math.sin(a);
+    const cos = Math.cos(a), sin = Math.sin(a);
+    const lx = cx + (R + 18) * cos, ly = cy + (R + 18) * sin;
     const scoreTxt = mode === "ovr" ? it.ovr : `${fmtNum(it.wkTotal)}s`;
-    const anchor = Math.abs(Math.cos(a)) < 0.2 ? "middle" : (Math.cos(a) > 0 ? "start" : "end");
+    const anchor = Math.abs(cos) < 0.22 ? "middle" : (cos > 0 ? "start" : "end");
     return `
-      <text x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" text-anchor="${anchor}" fill="var(--muted)" font-size="11" font-weight="700">${esc(it.label)}</text>
-      <text x="${lx.toFixed(1)}" y="${(ly + 12).toFixed(1)}" text-anchor="${anchor}" fill="var(--accent)" font-size="12.5" font-weight="900">${scoreTxt}</text>
+      <text x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" text-anchor="${anchor}" fill="var(--muted)" font-size="10.5" font-weight="700">${esc(it.label)}</text>
+      <text x="${lx.toFixed(1)}" y="${(ly + 12).toFixed(1)}" text-anchor="${anchor}" fill="var(--accent)" font-size="12" font-weight="900">${scoreTxt}</text>
     `;
   }).join("");
 
   return `
-    <svg viewBox="0 0 320 306" class="radar-svg">
+    <svg viewBox="0 0 368 320" class="radar-svg">
       <defs>
         <linearGradient id="radFill" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.42" />
@@ -3835,7 +4034,7 @@ function renderProgressView() {
       ${subBar}
       <div class="card">
         <div class="card-header">
-          <div><div class="card-title">Karta Rozwinięcia (FIFA Radar)</div><div class="card-sub">6 kluczowych partii • skala 0–99</div></div>
+          <div><div class="card-title">Karta Rozwinięcia (FIFA Radar)</div><div class="card-sub">${items.length} kluczowych partii • skala 0–99</div></div>
           <div style="display:flex;gap:4px">
             <button class="chip ${ui.radarMode === "ovr" ? "active" : ""}" style="padding:4px 9px;font-size:11px" onclick="ui.radarMode='ovr';render()">OVR</button>
             <button class="chip ${ui.radarMode === "week" ? "active" : ""}" style="padding:4px 9px;font-size:11px" onclick="ui.radarMode='week';render()">Tydzień</button>
@@ -4104,10 +4303,241 @@ function deleteHistoryConfirmed(id) {
   saveAndSync(); render();
 }
 
+// ---- Exercise Library Tab & Custom Exercises ----
+function renderLibraryListHTML() {
+  const all = getLibraryExercises();
+  const q = (ui.libQuery || "").toLowerCase().trim();
+  const filtered = all.filter(ex => {
+    if (ui.libLoc === "gym" && ex.loc !== "gym") return false;
+    if (ui.libLoc === "home" && ex.loc !== "home") return false;
+    if (ui.libLoc === "custom" && !ex.isCustom) return false;
+    if (ui.libMuscle !== "all" && ex.muscle !== ui.libMuscle && ex.sec !== ui.libMuscle) return false;
+    if (q && !(ex.name.toLowerCase().includes(q) || getMuscleLabelById(ex.muscle).toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  if (!filtered.length) {
+    return `
+      <div class="card" style="text-align:center;padding:24px 14px">
+        <div style="font-size:34px;margin-bottom:6px">🔍</div>
+        <div class="card-title">Brak pasujących ćwiczeń</div>
+        <div class="muted small" style="margin:4px 0 12px">Zmień filtry albo dodaj własne ćwiczenie do bazy.</div>
+        <button class="btn btn-primary btn-sm" onclick="openCustomExerciseModal(null)">➕ Dodaj własne ćwiczenie</button>
+      </div>
+    `;
+  }
+
+  return filtered.map(ex => {
+    const primLbl = getMuscleLabelById(ex.muscle);
+    const secLbl = ex.sec ? getMuscleLabelById(ex.sec) : "";
+    return `
+      <div class="lib-card">
+        <div style="min-width:0;flex:1;cursor:pointer" onclick="openExerciseDetailModal('library','${esc(ex.id)}',0)">
+          <div class="ex-name">${esc(ex.name)}</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px">
+            <span class="badge" style="font-size:10px;padding:2px 7px">${esc(primLbl)}</span>
+            ${secLbl ? `<span class="badge green" style="font-size:10px;padding:2px 7px">+${esc(secLbl)}</span>` : ""}
+            <span class="muted" style="font-size:11px;font-weight:600">${ex.loc === "home" ? "🏠 Dom" : "🏋️ Sił."} • ${ex.sets}×${esc(ex.reps)}</span>
+            ${ex.isCustom ? `<span class="badge partner" style="font-size:10px;padding:2px 7px">⭐ Własne</span>` : ""}
+          </div>
+        </div>
+        <div style="display:flex;gap:5px;flex-shrink:0;align-items:center">
+          <button class="ex-info-btn" title="Animacja i technika" onclick="openExerciseDetailModal('library','${esc(ex.id)}',0)">i</button>
+          <button class="btn btn-ghost btn-sm" style="padding:6px 9px" title="Dodaj do treningu" onclick="openAddLibraryExToPlanModal('${esc(ex.id)}')">+ Plan</button>
+          ${ex.isCustom ? `<button class="icon-btn" style="width:30px;height:30px;font-size:12px" title="Edytuj" onclick="openCustomExerciseModal('${esc(ex.id)}')">✏️</button>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function updateLibrarySearch(val) {
+  ui.libQuery = val;
+  const el = document.getElementById("libraryList");
+  if (el) el.innerHTML = renderLibraryListHTML();
+}
+
+function renderLibraryView() {
+  const all = getLibraryExercises();
+  const customCount = (state.customExercises || []).length;
+
+  const locChips = [
+    { id: "all", label: `Wszystkie (${all.length})` },
+    { id: "gym", label: "🏋️ Siłownia" },
+    { id: "home", label: "🏠 Dom" },
+    { id: "custom", label: `⭐ Własne (${customCount})` }
+  ].map(c => `<button class="chip ${ui.libLoc === c.id ? "active" : ""}" onclick="ui.libLoc='${c.id}';render()">${c.label}</button>`).join("");
+
+  const muscleChips = `<button class="chip ${ui.libMuscle === "all" ? "active" : ""}" onclick="ui.libMuscle='all';render()">Wszystkie partie</button>` +
+    APP_CONFIG.muscles.map(m =>
+      `<button class="chip ${ui.libMuscle === m.id ? "active" : ""}" onclick="ui.libMuscle='${m.id}';render()">${esc(m.label)}</button>`
+    ).join("");
+
+  return `
+    <div class="card">
+      <div class="card-header" style="margin-bottom:8px">
+        <div>
+          <div class="card-title">📚 Baza ćwiczeń</div>
+          <div class="card-sub">Przeglądaj animacje, technikę i dodawaj własne</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openCustomExerciseModal(null)">➕ Własne</button>
+      </div>
+      <div class="field" style="margin-bottom:9px">
+        <input class="text-input" id="libSearchInput" placeholder="🔍 Szukaj ćwiczenia lub partii..." value="${esc(ui.libQuery)}" oninput="updateLibrarySearch(this.value)" />
+      </div>
+      <div class="lib-filter-scroll" style="margin-bottom:6px">${locChips}</div>
+      <div class="lib-filter-scroll">${muscleChips}</div>
+    </div>
+    <div id="libraryList">${renderLibraryListHTML()}</div>
+  `;
+}
+
+function openCustomExerciseModal(editId) {
+  const existing = editId ? (state.customExercises || []).find(x => x.id === editId) : null;
+  const muscleOpts = selId => APP_CONFIG.muscles.map(m => `<option value="${m.id}" ${m.id === selId ? "selected" : ""}>${esc(m.label)}</option>`).join("");
+  const secOpts = selId => `<option value="">— Brak —</option>` + muscleOpts(selId);
+  const animOpts = selAnim => `<option value="">Automatyczna (wg nazwy/partii)</option>` +
+    ANIM_CHOICES.map(a => `<option value="${a.id}" ${a.id === selAnim ? "selected" : ""}>${esc(a.label)}</option>`).join("");
+
+  openModal(`
+    <div class="card-header">
+      <div class="card-title">${existing ? "✏️ Edytuj własne ćwiczenie" : "➕ Nowe własne ćwiczenie"}</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="field">
+      <label>Nazwa ćwiczenia</label>
+      <input class="text-input" id="ceName" value="${esc(existing ? existing.name : "")}" placeholder="np. Wznosy kolan na poręczach" />
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="field">
+        <label>Miejsce</label>
+        <select id="ceLoc">
+          <option value="gym" ${!existing || existing.loc === "gym" ? "selected" : ""}>🏋️ Siłownia</option>
+          <option value="home" ${existing && existing.loc === "home" ? "selected" : ""}>🏠 Dom</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Główna partia</label>
+        <select id="ceMuscle">${muscleOpts(existing ? existing.muscle : APP_CONFIG.muscles[0].id)}</select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="field">
+        <label>Partia pomocnicza</label>
+        <select id="ceSec">${secOpts(existing ? existing.sec : "")}</select>
+      </div>
+      <div class="field">
+        <label>Animacja ruchu</label>
+        <select id="ceAnim">${animOpts(existing ? existing.anim : "")}</select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div class="field"><label>Serie</label><input type="number" min="1" max="15" class="text-input" id="ceSets" value="${existing ? existing.sets : 3}" /></div>
+      <div class="field"><label>Powt./Sek.</label><input class="text-input" id="ceReps" value="${esc(existing ? existing.reps : "10-12")}" /></div>
+      <div class="field"><label>Ciężar (kg)</label><input type="number" step="0.5" min="0" class="text-input" id="ceWt" value="${existing ? (existing.weight || 0) : 0}" /></div>
+    </div>
+    <div class="field">
+      <label>Własna wskazówka / technika (opcjonalnie)</label>
+      <input class="text-input" id="ceTip" value="${esc(existing ? (existing.tip || "") : "")}" placeholder="np. wolne opuszczanie 3s, ustawienie ławki na 3" />
+    </div>
+    <button class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="saveCustomExercise('${esc(existing ? existing.id : "")}')">💾 Zapisz w bazie</button>
+    ${existing ? `<button class="btn btn-danger btn-full" onclick="askConfirm('Usunąć z bazy?','Własne ćwiczenie zostanie usunięte z bazy ćwiczeń.','deleteCustomExerciseConfirmed(\\'${esc(existing.id)}\\')')">🗑 Usuń ćwiczenie</button>` : ""}
+  `);
+}
+
+function saveCustomExercise(editId) {
+  const name = (document.getElementById("ceName").value || "").trim();
+  if (!name) return showToast("Wpisz nazwę ćwiczenia");
+  const item = {
+    id: editId || ("cust_" + Date.now()),
+    name,
+    loc: document.getElementById("ceLoc").value || "gym",
+    muscle: document.getElementById("ceMuscle").value || APP_CONFIG.muscles[0].id,
+    sec: document.getElementById("ceSec").value || "",
+    anim: document.getElementById("ceAnim").value || "",
+    sets: Math.max(1, Number(document.getElementById("ceSets").value) || 3),
+    reps: (document.getElementById("ceReps").value || "10-12").trim(),
+    weight: Math.max(0, Number(document.getElementById("ceWt").value) || 0),
+    tip: (document.getElementById("ceTip").value || "").trim(),
+    isCustom: true
+  };
+  if (!Array.isArray(state.customExercises)) state.customExercises = [];
+  const idx = state.customExercises.findIndex(x => x.id === item.id);
+  if (idx >= 0) state.customExercises[idx] = item;
+  else state.customExercises.unshift(item);
+
+  saveAndSync();
+  closeModal();
+  render();
+  showToast(editId ? "✅ Zaktualizowano ćwiczenie!" : "⭐ Dodano własne ćwiczenie do bazy!");
+}
+
+function deleteCustomExerciseConfirmed(id) {
+  state.customExercises = (state.customExercises || []).filter(x => x.id !== id);
+  saveAndSync();
+  render();
+  showToast("🗑 Usunięto ćwiczenie z bazy");
+}
+
+function openAddLibraryExToPlanModal(libId) {
+  const ex = getLibraryExercises().find(x => x.id === libId);
+  if (!ex) return;
+  const tplOpts = (state.activeWorkout ? `<option value="__active__">🔥 Bieżący trening na żywo (${esc(state.activeWorkout.name)})</option>` : "") +
+    Object.values(state.templates || {}).map(t => `<option value="${esc(t.id)}">${t.loc === "home" ? "🏠" : "🏋️"} ${esc(t.name)}</option>`).join("");
+
+  openModal(`
+    <div class="card-header">
+      <div class="card-title">➕ Dodaj do treningu</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div style="font-weight:800;font-size:14.5px;margin-bottom:10px">${esc(ex.name)}</div>
+    <div class="field">
+      <label>Wybierz trening docelowy</label>
+      <select id="libTargetTpl">${tplOpts}</select>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div class="field"><label>Serie</label><input type="number" min="1" max="15" class="text-input" id="libAddSets" value="${ex.sets || 3}" /></div>
+      <div class="field"><label>Powt./Sek.</label><input class="text-input" id="libAddReps" value="${esc(ex.reps || "10-12")}" /></div>
+      <div class="field"><label>Ciężar (kg)</label><input type="number" step="0.5" min="0" class="text-input" id="libAddWt" value="${ex.weight || 0}" /></div>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="confirmAddLibraryExToPlan('${esc(ex.id)}')">Dodaj do wybranego treningu</button>
+  `);
+}
+
+function confirmAddLibraryExToPlan(libId) {
+  const ex = getLibraryExercises().find(x => x.id === libId);
+  const targetId = document.getElementById("libTargetTpl").value;
+  if (!ex || !targetId) return;
+  const setsN = Math.max(1, Number(document.getElementById("libAddSets").value) || 3);
+  const repsStr = (document.getElementById("libAddReps").value || "10").trim();
+  const repsNum = parseInt(repsStr, 10) || 10;
+  const wtN = Math.max(0, Number(document.getElementById("libAddWt").value) || 0);
+
+  if (targetId === "__active__" && state.activeWorkout) {
+    state.activeWorkout.exercises.push({
+      id: ex.id, name: ex.name, muscle: ex.muscle, sec: ex.sec || "", anim: ex.anim || "", tip: ex.tip || "",
+      prevBest: getBestExerciseScore(ex.name), prevText: "",
+      sets: Array.from({ length: setsN }, () => ({ weight: wtN, reps: repsNum, done: false }))
+    });
+    saveLocal(false);
+    closeModal();
+    showToast(`✅ Dodano „${ex.name}” do aktywnego treningu!`);
+  } else if (state.templates[targetId]) {
+    state.templates[targetId].exercises.push({
+      id: ex.id, name: ex.name, muscle: ex.muscle, sec: ex.sec || "", anim: ex.anim || "", tip: ex.tip || "",
+      sets: setsN, reps: repsStr, weight: wtN
+    });
+    saveAndSync();
+    closeModal();
+    showToast(`✅ Dodano do: ${state.templates[targetId].short}`);
+  }
+}
+
 function render() {
   const main = document.getElementById("mainView");
   if (!main) return;
   if (ui.tab === "plan") main.innerHTML = renderPlanView();
+  else if (ui.tab === "library") main.innerHTML = renderLibraryView();
   else if (ui.tab === "progress") main.innerHTML = renderProgressView();
   else if (ui.tab === "couple") main.innerHTML = renderCoupleView();
   else if (ui.tab === "history") main.innerHTML = renderHistoryView();
