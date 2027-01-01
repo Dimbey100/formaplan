@@ -1353,91 +1353,299 @@ const EXERCISE_GUIDES = {
     move: "Zrób wyraźne zgięcie kręgosłupa (skłon w dół w stronę kolan), mocno spinając mięsień prosty brzucha, bez siadania na piętach.",
     breath: "Mocny wydech w dole przy maksymalnym spięciu, wdech przy powrocie.",
     mistake: "Skłanianie się z samych bioder z prostymi plecami zamiast zwijania tułowia."
+  },
+  inc_machine: {
+    anim: "chest_press_machine",
+    start: "Ustaw siedzisko tak, aby uchwyty znajdowały się na wysokości górnej części klatki; plecy i ściągnięte łopatki dociśnij do oparcia.",
+    move: "Wypchnij dźwignie płynnie w przód i lekko w górę aż do pełnego napięcia górnej klatki (bez blokowania łokci), potem wolno wróć.",
+    breath: "Wydech podczas wypychania uchwytów, spokojny wdech przy powrocie.",
+    mistake: "Odrywanie barków i łopatek od oparcia w końcowej fazie wyprostu."
+  },
+  chest_machine: {
+    anim: "chest_press_machine",
+    start: "Wyreguluj wysokość siedziska tak, by uchwyty były na linii środka klatki piersiowej; stopy oprzyj stabilnie na podłodze, łopatki ściągnięte.",
+    move: "Wypchnij uchwyty przed siebie, skupiając się na pracy klatki piersiowej, zatrzymaj na chwilę i kontrolowanie wróć do lekkiego rozciągnięcia.",
+    breath: "Wydech przy wypychaniu ciężaru, wdech przy opuszczaniu.",
+    mistake: "Unoszenie barków w stronę uszu oraz gwałtowne puszczanie ciężaru w fazie powrotu."
+  },
+  leg_ext: {
+    anim: "leg_extension",
+    start: "Usiądź głęboko w maszynie, ustaw oparcie tak, aby oś obrotu maszyny pokrywała się z kolanem, a wałek leżał tuż nad kostkami.",
+    move: "Wyprostuj nogi w kolanach płynnym ruchem do pełnego napięcia mięśni czworogłowych, przytrzymaj 1 s na górze i powoli opuść.",
+    breath: "Wydech przy prostowaniu nóg, kontrolowany wdech przy opuszczaniu.",
+    mistake: "Zarzucanie ciężaru zamachem i odrywanie pośladków od siedziska."
+  },
+  leg_curl_s: {
+    anim: "seated_leg_curl",
+    start: "Usiądź stabilnie, dociśnij górny wałek mocno do ud (tuż nad kolanami), a dolny ustaw z tyłu nad piętami.",
+    move: "Zegnij kolana, ściągając wałek pod siedzisko aż do wyraźnego spięcia tyłu ud (dwugłowych), zatrzymaj 1 s i powoli wyprostuj nogi.",
+    breath: "Wydech przy zginaniu nóg pod siebie, spokojny wdech przy powrocie.",
+    mistake: "Zbyt luźna blokada ud pozwalająca na unoszenie kolan i odrywanie pleców od oparcia."
+  },
+  leg_curl_l: {
+    anim: "lying_leg_curl",
+    start: "Połóż się przodem na ławce maszyny tak, aby kolana znajdowały się tuż za jej krawędzią, a wałek opierał się na ścięgnach Achillesa.",
+    move: "Dociśnij biodra do ławki i zegnij kolana, przyciągając pięty w stronę pośladków, po czym opuszczaj ciężar powoli (2–3 s).",
+    breath: "Wydech przy zginaniu nóg, wdech przy kontrolowanym opuszczaniu.",
+    mistake: "Odrywanie bioder od ławki w górnej fazie ruchu (przeciąża odcinek lędźwiowy)."
+  },
+  adduction_g: {
+    anim: "adduction",
+    start: "Usiądź z wyprostowanymi plecami, ustaw szerokość ramion maszyny do komfortowego rozciągnięcia wewnętrznej strony ud i oprzyj kolana o poduszki.",
+    move: "Płynnie złącz nogi do środka siłą przywodzicieli, przytrzymaj spięcie przez 1 sekundę i powoli wróć do pozycji szerokiej.",
+    breath: "Wydech podczas złączania nóg, spokojny wdech przy otwieraniu.",
+    mistake: "Odbijanie stosu ciężarów bez kontroli i zbyt agresywne rozciągnięcie na starcie."
+  },
+  mach_row: {
+    anim: "seated_row",
+    start: "Dociśnij klatkę piersiową do przedniego oparcia maszyny (jeśli jest) lub usiądź prosto, chwyć uchwyty neutralnie albo podchwytem.",
+    move: "Pociągnij dźwignie w tył, prowadząc łokcie blisko tułowia i mocno ściągając łopatki do kręgosłupa; zatrzymaj na 1 s.",
+    breath: "Wydech podczas przyciągania dźwigni, wdech przy kontrolowanym powrocie.",
+    mistake: "Odrywanie klatki od poduszki i ciągnięcie ciężaru bujaniem pleców."
+  },
+  mach_curl: {
+    anim: "preacher_curl",
+    start: "Usiądź na maszynie, oprzyj tył ramion i pachy płasko o poduszkę (modlitewnik) tak, by łokcie leżały w osi obrotu maszyny.",
+    move: "Zegnij przedramiona w górę do pełnego spięcia bicepsa, utrzymując nadgarstki prosto, po czym opuść ciężar bardzo powoli.",
+    breath: "Wydech przy uginaniu ramion, wdech przy kontrolowanym opuszczaniu.",
+    mistake: "Unoszenie barków i odrywanie łokci od poduszki podczas podnoszenia ciężaru."
+  },
+  rear_delt_one: {
+    anim: "reverse_fly",
+    start: "Usiądź bokiem lub przodem do oparcia maszyny butterfly (ustawienie tyłem), chwyć jedną ręką ramię maszyny na wysokości barku.",
+    move: "Z lekko ugiętym, sztywnym łokciem poprowadź ramię szerokim łukiem w tył do linii tułowia, mocno napinając tylny akton barku.",
+    breath: "Wydech przy odwodzeniu ramienia w tył, spokojny wdech przy powrocie.",
+    mistake: "Skręcanie całego tułowia za ręką i używanie zbyt dużego ciężaru z udziałem kapturów."
+  },
+  upright_row: {
+    anim: "upright_row",
+    start: "Stań prosto, chwyć sztangę nachwytem nieco szerzej niż szerokość barków (komfortowo dla stawów), brzuch napięty.",
+    move: "Pociągnij sztangę pionowo w górę blisko ciała, prowadząc łokcie wysoko na boki aż do linii górnej klatki/brody, potem wolno opuść.",
+    breath: "Wydech przy podciąganiu sztangi w górę, wdech przy kontrolowanym opuszczaniu.",
+    mistake: "Zbyt wąski chwyt powodujący ból w barkach oraz szarpanie sztangi z zamachem bioder."
+  },
+  mach_ohp: {
+    anim: "seated_ohp",
+    start: "Usiądź na maszynie z plecami dociśniętymi do oparcia, ustaw wysokość siedziska tak, aby uchwyty były na linii uszu/barków.",
+    move: "Wypchnij uchwyty pionowo nad głowę (bez agresywnego blokowania łokci), a następnie kontrolowanie opuść do linii barków.",
+    breath: "Wydech przy wyciskaniu w górę, wdech przy opuszczaniu.",
+    mistake: "Odrywanie dolnych pleców od oparcia oraz zbyt głębokie opuszczanie łokci z bólem barków."
+  },
+  ass_pullup: {
+    anim: "pullup",
+    start: "Ustaw obciążenie przeciwwagi (im wyższe, tym łatwiej), uklęknij lub stań na platformie i złap uchwyty nieco szerzej niż barki.",
+    move: "Najpierw ściągnij łopatki w dół, następnie podciągnij klatkę ku drążkowi aż broda znajdzie się na wysokości dłoni i powoli opuść się w dół.",
+    breath: "Wydech podczas podciągania w górę, spokojny wdech w fazie opuszczania.",
+    mistake: "Zbyt szybkie opadanie w dół i brak pełnego otwarcia klatki piersiowej u góry."
+  },
+  goblet_sq: {
+    anim: "goblet_squat",
+    start: "Trzymaj hantel lub kettlebell pionowo oburącz tuż przy klatce piersiowej, łokcie skieruj w dół, stopy ustaw nieco szerzej niż biodra.",
+    move: "Zejdź głęboko w przysiad z wyprostowanymi plecami (łokcie mieszczą się między kolanami), a następnie mocno wstań, dopinając pośladki.",
+    breath: "Wdech przy schodzeniu w dół, wydech przy wstawaniu.",
+    mistake: "Pochylanie się za mocno do przodu i odrywanie pięt od podłoża."
+  },
+  db_curl: {
+    anim: "bicep_curl",
+    start: "Stań prosto z hantlami w obu dłoniach, łokcie przyklej blisko tułowia, klatka otwarta.",
+    move: "Ugnij ramiona, delikatnie obracając dłonie (supinacja) w trakcie unoszenia hantli ku barkom, przytrzymaj 1 s i powoli opuść.",
+    breath: "Wydech podczas uginania ramion, wdech w fazie powrotu.",
+    mistake: "Kołysanie plecami i wypychanie łokci daleko przed linię tułowia."
+  },
+  bw_squat_g: {
+    anim: "bw_squat",
+    start: "Stań na szerokość bioder lub barków, palce stóp lekko na zewnątrz, kręgosłup neutralny, wzrok przed siebie.",
+    move: "Cofnij lekko biodra i opuść je w dół (kolana idą w linii palców stóp) do pełnej głębokości, po czym płynnie wstań z całej stopy.",
+    breath: "Wdech przy schodzeniu w dół, wydech podczas wstawania.",
+    mistake: "Zapadanie się kolan do środka oraz unoszenie pięt z podłogi."
+  },
+  sl_rdl_g: {
+    anim: "single_leg_rdl",
+    start: "Stań na jednej nodze z delikatnie ugiętym kolanem, drugą stopę lekko unieś, biodra ustaw równo i równolegle do podłogi.",
+    move: "Wykonaj zawias w biodrze, pochylając prosty tułów w przód i jednocześnie unosząc wolną nogę prosto w tył; wróć mocnym spięciem pośladka.",
+    breath: "Wdech podczas pochylania tułowia, wydech przy powrocie do pionu.",
+    mistake: "Otwieranie biodra uniesionej nogi na bok i zaokrąglanie pleców."
   }
 };
 
-// Curated additional exercises available in the Exercise Library
-const EXTRA_LIBRARY_EXERCISES = [
-  { id: "crunches", name: "Brzuszki klasyczne na macie", muscle: "brzuch", sec: "", loc: "home", sets: 4, reps: "20-25", weight: 0 },
-  { id: "leg_raises", name: "Unoszenie nóg w zwisie / leżąc (dół brzucha)", muscle: "brzuch", sec: "", loc: "home", sets: 3, reps: "12-15", weight: 0 },
-  { id: "cable_crunch", name: "Allachy na wyciągu górnym (skłony na brzuch)", muscle: "brzuch", sec: "", loc: "gym", sets: 4, reps: "12-15", weight: 25 },
-  { id: "db_bench", name: "Wyciskanie hantli na ławce płaskiej", muscle: "klatka", sec: "triceps", loc: "gym", sets: 4, reps: "8-10", weight: 24 },
-  { id: "db_row_1", name: "Wiosłowanie hantlem jednorącz w oparciu o ławkę", muscle: "plecy", sec: "biceps", loc: "gym", sets: 3, reps: "10-12", weight: 22 },
-  { id: "goblet_sq", name: "Przysiad Goblet z hantlem / kettlem", muscle: "uda", sec: "posladki", loc: "gym", sets: 3, reps: "10-12", weight: 16 },
-  { id: "leg_ext", name: "Wyprost nóg na maszynie (czworogłowe)", muscle: "uda", sec: "", loc: "gym", sets: 3, reps: "12-15", weight: 40 },
-  { id: "leg_curl", name: "Uginanie nóg na maszynie (dwugłowe)", muscle: "uda", sec: "posladki", loc: "gym", sets: 3, reps: "12-15", weight: 35 },
-  { id: "hammer_c", name: "Uginanie młotkowe hantlami", muscle: "biceps", sec: "", loc: "gym", sets: 3, reps: "12", weight: 12 },
-  { id: "french_p", name: "Wyciskanie francuskie hantlą zza głowy", muscle: "triceps", sec: "", loc: "gym", sets: 3, reps: "10-12", weight: 16 },
-  { id: "glute_br_2", name: "Mostek biodrowy obunóż z gumą / hantlem", muscle: "posladki", sec: "uda", loc: "home", sets: 4, reps: "15", weight: 0 },
-  { id: "dead_bug", name: "Dead Bug (stabilizacja brzucha i pleców)", muscle: "brzuch", sec: "plecy", loc: "home", sets: 3, reps: "12", weight: 0 }
-];
+// Dedicated, deduplicated exercise libraries per profile (exact user lists)
+const PROFILE_LIBRARIES = {
+  lukasz: [
+    { id: "lk_pushups", name: "Pompki klasyczne", muscle: "klatka", sec: "triceps", loc: "home", sets: 4, reps: "15-20", weight: 0, anim: "pushup", guideId: "pushups" },
+    { id: "lk_chinup", name: "Podciąganie podchwytem", muscle: "plecy", sec: "biceps", loc: "home", sets: 4, reps: "6-10", weight: 0, anim: "pullup", guideId: "pull_u" },
+    { id: "lk_pullup", name: "Podciąganie nadchwytem", muscle: "plecy", sec: "biceps", loc: "home", sets: 4, reps: "6-10", weight: 0, anim: "pullup", guideId: "pull_o" },
+    { id: "lk_squats", name: "Przysiady", muscle: "nogi", sec: "", loc: "home", sets: 4, reps: "15-25", weight: 0, anim: "bw_squat", guideId: "bw_squat_g" },
+    { id: "lk_crunches", name: "Brzuszki", muscle: "brzuch", sec: "", loc: "home", sets: 4, reps: "20-30", weight: 0, anim: "crunch", guideId: "crunches" },
+    { id: "lk_bench", name: "Wyciskanie sztangi na ławce płaskiej", muscle: "klatka", sec: "triceps", loc: "gym", sets: 4, reps: "6-10", weight: 75, anim: "bench_press", guideId: "bp" },
+    { id: "lk_inc_mach", name: "Wyciskanie na maszynie na ławce dodatniej", muscle: "klatka", sec: "barki", loc: "gym", sets: 3, reps: "8-12", weight: 50, anim: "chest_press_machine", guideId: "inc_machine" },
+    { id: "lk_butterfly", name: "Rozpiętki butterfly", muscle: "klatka", sec: "", loc: "gym", sets: 3, reps: "12-15", weight: 45, anim: "fly", guideId: "pec_a" },
+    { id: "lk_dips", name: "Dipy", muscle: "klatka", sec: "triceps", loc: "gym", sets: 3, reps: "8-12", weight: 0, anim: "dips", guideId: "dips_h" },
+    { id: "lk_ohp", name: "Wyciskanie żołnierskie (OHP)", muscle: "barki", sec: "triceps", loc: "gym", sets: 3, reps: "8-10", weight: 45, anim: "overhead_press", guideId: "ohp" },
+    { id: "lk_pulldown", name: "Ściąganie drążka wyciągu górnego", muscle: "plecy", sec: "biceps", loc: "gym", sets: 3, reps: "10-12", weight: 55, anim: "lat_pulldown", guideId: "pulldown" },
+    { id: "lk_bb_curl", name: "Uginanie ramion ze sztangą", muscle: "biceps", sec: "", loc: "gym", sets: 3, reps: "10-12", weight: 30, anim: "bicep_curl", guideId: "bic" },
+    { id: "lk_tri_push", name: "Prostowanie ramion na wyciągu", muscle: "triceps", sec: "", loc: "gym", sets: 3, reps: "10-12", weight: 25, anim: "tricep_pushdown", guideId: "tri" },
+    { id: "lk_cable_row", name: "Wiosłowanie na wyciągu dolnym", muscle: "plecy", sec: "biceps", loc: "gym", sets: 4, reps: "10-12", weight: 60, anim: "seated_row", guideId: "crow" },
+    { id: "lk_lat_raise", name: "Wznos hantli bokiem", muscle: "barki", sec: "", loc: "gym", sets: 4, reps: "12-15", weight: 10, anim: "lateral_raise", guideId: "lat" },
+    { id: "lk_facepull", name: "Face Pull na wyciągu górnym", muscle: "barki", sec: "plecy", loc: "gym", sets: 3, reps: "15", weight: 20, anim: "face_pull", guideId: "fp" },
+    { id: "lk_pike", name: "Pompki Pike na barki", muscle: "barki", sec: "triceps", loc: "home", sets: 3, reps: "10-12", weight: 0, anim: "pike_pushup", guideId: "pike" },
+    { id: "lk_plank", name: "Deska", muscle: "brzuch", sec: "barki", loc: "home", sets: 3, reps: "60", weight: 0, anim: "plank", guideId: "plank_l" },
+    { id: "lk_bulgarian", name: "Przysiad bułgarski", muscle: "nogi", sec: "", loc: "home", sets: 3, reps: "10-12", weight: 0, anim: "lunge", guideId: "bulg" },
+    { id: "lk_calves", name: "Wznosy na łydki", muscle: "nogi", sec: "", loc: "gym", sets: 4, reps: "15-20", weight: 40, anim: "calf_raise", guideId: "calves_tri" },
+    { id: "lk_leg_ext", name: "Wyprosty kolan na maszynie siedząc (czwórki)", muscle: "nogi", sec: "", loc: "gym", sets: 3, reps: "12-15", weight: 50, anim: "leg_extension", guideId: "leg_ext" },
+    { id: "lk_leg_curl_s", name: "Zginanie nóg na maszynie siedząc (mięsień dwugłowy)", muscle: "nogi", sec: "", loc: "gym", sets: 3, reps: "10-12", weight: 45, anim: "seated_leg_curl", guideId: "leg_curl_s" },
+    { id: "lk_leg_curl_l", name: "Zginanie nóg na maszynie leżąc (mięsień dwugłowy)", muscle: "nogi", sec: "", loc: "gym", sets: 3, reps: "10-12", weight: 40, anim: "lying_leg_curl", guideId: "leg_curl_l" },
+    { id: "lk_db_curl", name: "Uginanie ramion z hantlami", muscle: "biceps", sec: "", loc: "gym", sets: 3, reps: "10-12", weight: 12, anim: "bicep_curl", guideId: "db_curl" },
+    { id: "lk_abduction", name: "Odwodzenie nóg na maszynie", muscle: "nogi", sec: "", loc: "gym", sets: 3, reps: "15-20", weight: 45, anim: "abduction", guideId: "abd" },
+    { id: "lk_adduction", name: "Przywodzenie nóg na maszynie", muscle: "nogi", sec: "", loc: "gym", sets: 3, reps: "15-20", weight: 45, anim: "adduction", guideId: "adduction_g" },
+    { id: "lk_mach_row", name: "Wiosłowanie dźwigniami na maszynie siedząc", muscle: "plecy", sec: "biceps", loc: "gym", sets: 3, reps: "10-12", weight: 55, anim: "seated_row", guideId: "mach_row" },
+    { id: "lk_mach_curl", name: "Zginanie przedramion z wykorzystaniem maszyny", muscle: "biceps", sec: "", loc: "gym", sets: 3, reps: "10-12", weight: 30, anim: "preacher_curl", guideId: "mach_curl" },
+    { id: "lk_rear_delt", name: "Rozpiętki jedną ręką na maszynie butterfly tyłem", muscle: "barki", sec: "plecy", loc: "gym", sets: 3, reps: "12-15", weight: 15, anim: "reverse_fly", guideId: "rear_delt_one" },
+    { id: "lk_upright_row", name: "Pociąganie sztangi do brody", muscle: "barki", sec: "plecy", loc: "gym", sets: 3, reps: "10-12", weight: 30, anim: "upright_row", guideId: "upright_row" },
+    { id: "lk_mach_ohp", name: "Wyciskanie nad głowę na maszynie", muscle: "barki", sec: "triceps", loc: "gym", sets: 3, reps: "10-12", weight: 40, anim: "seated_ohp", guideId: "mach_ohp" }
+  ],
+  ania: [
+    { id: "an_abduction", name: "Odwodzenie nóg na maszynie", muscle: "posladki", sec: "uda", loc: "gym", sets: 3, reps: "15", weight: 35, anim: "abduction", guideId: "abd" },
+    { id: "an_adduction", name: "Przywodzenie nóg na maszynie", muscle: "uda", sec: "posladki", loc: "gym", sets: 3, reps: "15", weight: 30, anim: "adduction", guideId: "adduction_g" },
+    { id: "an_kickback", name: "Odwodzenie nogi w tył z wykorzystaniem wyciągu dolnego", muscle: "posladki", sec: "uda", loc: "gym", sets: 3, reps: "12-15", weight: 10, anim: "kickback", guideId: "kick" },
+    { id: "an_ass_pullup", name: "Podciąganie z przeciwwagą", muscle: "plecy", sec: "ramiona", loc: "gym", sets: 4, reps: "6-10", weight: 25, anim: "pullup", guideId: "ass_pullup" },
+    { id: "an_chest_mach", name: "Wyciskanie na maszynie siedząc", muscle: "klatka", sec: "ramiona", loc: "gym", sets: 3, reps: "10-12", weight: 20, anim: "chest_press_machine", guideId: "chest_machine" },
+    { id: "an_tri_push", name: "Prostowanie ramion na wyciągu górnym", muscle: "ramiona", sec: "", loc: "gym", sets: 3, reps: "12", weight: 15, anim: "tricep_pushdown", guideId: "tri_a" },
+    { id: "an_plank", name: "Deska", muscle: "mobilnosc", sec: "", loc: "home", sets: 3, reps: "60", weight: 0, anim: "plank", guideId: "plank" },
+    { id: "an_squats", name: "Przysiady", muscle: "uda", sec: "posladki", loc: "home", sets: 4, reps: "15-20", weight: 0, anim: "bw_squat", guideId: "bw_squat_g" },
+    { id: "an_hip_thrust", name: "Hip-thrusty", muscle: "posladki", sec: "uda", loc: "gym", sets: 4, reps: "8-12", weight: 45, anim: "hip_thrust", guideId: "ht" },
+    { id: "an_cable_row", name: "Wiosłowanie na wyciągu dolnym", muscle: "plecy", sec: "ramiona", loc: "gym", sets: 3, reps: "10-12", weight: 30, anim: "seated_row", guideId: "row_a" },
+    { id: "an_pulldown", name: "Ściąganie drążka wyciągu górnego", muscle: "plecy", sec: "ramiona", loc: "gym", sets: 3, reps: "10-12", weight: 30, anim: "lat_pulldown", guideId: "lat_pd" },
+    { id: "an_inc_db", name: "Wyciskanie hantli na skosie", muscle: "klatka", sec: "ramiona", loc: "gym", sets: 3, reps: "10-12", weight: 14, anim: "bench_press", guideId: "inc_db" },
+    { id: "an_facepull", name: "Face Pull na wyciągu górnym", muscle: "plecy", sec: "ramiona", loc: "gym", sets: 3, reps: "15", weight: 12.5, anim: "face_pull", guideId: "fp_a" },
+    { id: "an_goblet", name: "Przysiad Goblet", muscle: "uda", sec: "posladki", loc: "gym", sets: 3, reps: "10-12", weight: 16, anim: "goblet_squat", guideId: "goblet_sq" },
+    { id: "an_butterfly", name: "Rozpiętki na maszynie butterfly", muscle: "klatka", sec: "", loc: "gym", sets: 3, reps: "12-15", weight: 20, anim: "fly", guideId: "pec_a" },
+    { id: "an_mob90", name: "Mobilność bioder 90/90 + World's Greatest Stretch", muscle: "mobilnosc", sec: "", loc: "home", sets: 3, reps: "8", weight: 0, anim: "mobility_hip", guideId: "mob90" },
+    { id: "an_lunge_tw", name: "Wykroki w tył z rotacją tułowia", muscle: "posladki", sec: "mobilnosc", loc: "home", sets: 3, reps: "10", weight: 0, anim: "lunge", guideId: "lunge_tw" },
+    { id: "an_ytw", name: "Superman & Y-T-W na zdrowe plecy", muscle: "plecy", sec: "mobilnosc", loc: "home", sets: 3, reps: "12", weight: 0, anim: "superman", guideId: "ytw" },
+    { id: "an_frog", name: "Pozycja żabki + krążenia bioder", muscle: "mobilnosc", sec: "", loc: "home", sets: 3, reps: "8", weight: 0, anim: "mobility_hip", guideId: "frog" },
+    { id: "an_catcow", name: "Koci grzbiet + otwieranie klatki", muscle: "mobilnosc", sec: "plecy", loc: "home", sets: 3, reps: "10", weight: 0, anim: "cat_cow", guideId: "catcow" },
+    { id: "an_birddog", name: "Bird-Dog + Dead-Bug", muscle: "mobilnosc", sec: "plecy", loc: "home", sets: 3, reps: "12", weight: 0, anim: "bird_dog", guideId: "birddog" },
+    { id: "an_sl_rdl", name: "RDL na jednej nodze", muscle: "posladki", sec: "uda", loc: "home", sets: 3, reps: "10", weight: 0, anim: "single_leg_rdl", guideId: "sl_rdl_g" },
+    { id: "an_crunches", name: "Brzuszki", muscle: "mobilnosc", sec: "", loc: "home", sets: 3, reps: "20", weight: 0, anim: "crunch", guideId: "crunches" },
+    { id: "an_leg_ext", name: "Wyprosty kolan na maszynie siedząc (czwórki)", muscle: "uda", sec: "", loc: "gym", sets: 3, reps: "12-15", weight: 30, anim: "leg_extension", guideId: "leg_ext" },
+    { id: "an_leg_curl_s", name: "Zginanie nóg na maszynie siedząc (mięsień dwugłowy)", muscle: "uda", sec: "posladki", loc: "gym", sets: 3, reps: "10-12", weight: 30, anim: "seated_leg_curl", guideId: "leg_curl_s" },
+    { id: "an_leg_curl_l", name: "Zginanie nóg na maszynie leżąc (mięsień dwugłowy)", muscle: "uda", sec: "posladki", loc: "gym", sets: 3, reps: "10-12", weight: 25, anim: "lying_leg_curl", guideId: "leg_curl_l" },
+    { id: "an_pushups", name: "Pompki klasyczne", muscle: "klatka", sec: "ramiona", loc: "home", sets: 3, reps: "10-15", weight: 0, anim: "pushup", guideId: "pushups" },
+    { id: "an_bulgarian", name: "Przysiad bułgarski", muscle: "posladki", sec: "uda", loc: "gym", sets: 3, reps: "10", weight: 16, anim: "lunge", guideId: "bss" },
+    { id: "an_lunges", name: "Wykroki chodzone", muscle: "posladki", sec: "uda", loc: "gym", sets: 3, reps: "12", weight: 12, anim: "lunge", guideId: "lunges" },
+    { id: "an_calves", name: "Wznosy na łydki", muscle: "uda", sec: "", loc: "gym", sets: 3, reps: "15-20", weight: 25, anim: "calf_raise", guideId: "calves_tri" }
+  ]
+};
 
 const ANIM_CHOICES = [
-  { id: "squat", label: "Przysiad" },
+  { id: "bw_squat", label: "Przysiad (bez ciężaru)" },
+  { id: "squat", label: "Przysiad ze sztangą" },
+  { id: "goblet_squat", label: "Przysiad Goblet" },
   { id: "rdl", label: "RDL / Martwy ciąg" },
-  { id: "hip_thrust", label: "Hip Thrust / Mostek" },
+  { id: "single_leg_rdl", label: "RDL na jednej nodze" },
+  { id: "hip_thrust", label: "Hip-thrust / Mostek" },
   { id: "lunge", label: "Wykroki / Bułgarski" },
+  { id: "leg_extension", label: "Wyprosty kolan (czwórki)" },
+  { id: "seated_leg_curl", label: "Zginanie nóg siedząc (dwójki)" },
+  { id: "lying_leg_curl", label: "Zginanie nóg leżąc (dwójki)" },
+  { id: "abduction", label: "Odwodzenie nóg na maszynie" },
+  { id: "adduction", label: "Przywodzenie nóg na maszynie" },
+  { id: "kickback", label: "Odwodzenie nogi w tył (wyciąg)" },
   { id: "bench_press", label: "Wyciskanie na ławce" },
-  { id: "pushup", label: "Pompki" },
+  { id: "chest_press_machine", label: "Wyciskanie na maszynie siedząc" },
+  { id: "pushup", label: "Pompki klasyczne" },
+  { id: "pike_pushup", label: "Pompki Pike na barki" },
+  { id: "dips", label: "Dipy (poręcze)" },
+  { id: "fly", label: "Rozpiętki butterfly" },
+  { id: "reverse_fly", label: "Rozpiętki tyłem (tył barku)" },
   { id: "pullup", label: "Podciąganie na drążku" },
   { id: "lat_pulldown", label: "Ściąganie wyciągu górnego" },
   { id: "bent_row", label: "Wiosłowanie w opadzie" },
   { id: "seated_row", label: "Wiosłowanie siedząc" },
-  { id: "overhead_press", label: "Wyciskanie nad głowę" },
-  { id: "lateral_raise", label: "Wznosy bokiem" },
+  { id: "overhead_press", label: "Wyciskanie żołnierskie (OHP)" },
+  { id: "seated_ohp", label: "Wyciskanie nad głowę na maszynie" },
+  { id: "upright_row", label: "Pociąganie sztangi do brody" },
+  { id: "lateral_raise", label: "Wznos hantli bokiem" },
   { id: "face_pull", label: "Face Pull" },
-  { id: "bicep_curl", label: "Uginanie na biceps" },
-  { id: "tricep_pushdown", label: "Prostowanie na triceps" },
-  { id: "fly", label: "Rozpiętki" },
-  { id: "dips", label: "Pompki na poręczach (Dips)" },
+  { id: "bicep_curl", label: "Uginanie ramion (biceps)" },
+  { id: "preacher_curl", label: "Zginanie przedramion na maszynie" },
+  { id: "tricep_pushdown", label: "Prostowanie ramion na wyciągu" },
   { id: "crunch", label: "Brzuszki / Spięcia brzucha" },
   { id: "plank", label: "Deska (Plank)" },
   { id: "leg_press", label: "Suwnica na nogi" },
-  { id: "abduction", label: "Odwodzenie nóg" },
-  { id: "kickback", label: "Kickbacks (wykop w tył)" },
   { id: "superman", label: "Superman / Zdrowe plecy" },
   { id: "cat_cow", label: "Koci grzbiet" },
-  { id: "bird_dog", label: "Bird-Dog" },
-  { id: "mobility_hip", label: "Mobilność bioder 90/90" },
-  { id: "calf_raise", label: "Wspięcia na łydki" }
+  { id: "bird_dog", label: "Bird-Dog + Dead-Bug" },
+  { id: "mobility_hip", label: "Mobilność bioder 90/90 / Żabka" },
+  { id: "calf_raise", label: "Wznosy na łydki" }
 ];
 
 function getExerciseGuide(ex) {
   if (!ex) return null;
   let base = null;
-  if (ex.id && EXERCISE_GUIDES[ex.id]) base = EXERCISE_GUIDES[ex.id];
+  if (ex.guideId && EXERCISE_GUIDES[ex.guideId]) base = EXERCISE_GUIDES[ex.guideId];
+  if (!base && ex.id && EXERCISE_GUIDES[ex.id]) base = EXERCISE_GUIDES[ex.id];
+  if (!base) {
+    const nm = (ex.name || "").toLowerCase().trim();
+    const libAll = [...(PROFILE_LIBRARIES[APP_CONFIG.userKey] || []), ...(PROFILE_LIBRARIES.lukasz || []), ...(PROFILE_LIBRARIES.ania || [])];
+    const exactMatch = libAll.find(item => item.name.toLowerCase().trim() === nm);
+    if (exactMatch && exactMatch.guideId && EXERCISE_GUIDES[exactMatch.guideId]) {
+      base = EXERCISE_GUIDES[exactMatch.guideId];
+    }
+  }
   if (!base) {
     const nm = (ex.name || "").toLowerCase();
-    if (nm.includes("hip thrust") || nm.includes("mostek") || nm.includes("glute bridge")) base = EXERCISE_GUIDES.ht;
-    else if (nm.includes("przysiad bułg") || nm.includes("wykrok") || nm.includes("lunge") || nm.includes("step")) base = EXERCISE_GUIDES.bss;
-    else if (nm.includes("przysiad") || nm.includes("squat")) base = EXERCISE_GUIDES.sq;
-    else if (nm.includes("rdl") || nm.includes("martwy")) base = EXERCISE_GUIDES.rdl;
-    else if (nm.includes("suwnic") || nm.includes("leg press")) base = EXERCISE_GUIDES.lp;
+    if (nm.includes("hip thrust") || nm.includes("hip-thrust") || nm.includes("mostek") || nm.includes("glute bridge")) base = EXERCISE_GUIDES.ht;
+    else if (nm.includes("przysiad goblet") || nm.includes("goblet")) base = EXERCISE_GUIDES.goblet_sq;
+    else if (nm.includes("przysiad bułg")) base = EXERCISE_GUIDES.bulg;
+    else if (nm.includes("wykrok") && nm.includes("rotacj")) base = EXERCISE_GUIDES.lunge_tw;
+    else if (nm.includes("wykrok") || nm.includes("lunge") || nm.includes("step")) base = EXERCISE_GUIDES.lunges;
+    else if (nm.includes("wyprost") && (nm.includes("kolan") || nm.includes("czwórk") || nm.includes("nóg"))) base = EXERCISE_GUIDES.leg_ext;
+    else if (nm.includes("zginanie nóg") && nm.includes("leżąc")) base = EXERCISE_GUIDES.leg_curl_l;
+    else if (nm.includes("zginanie nóg") || nm.includes("dwugłow")) base = EXERCISE_GUIDES.leg_curl_s;
+    else if (nm.includes("przywodz")) base = EXERCISE_GUIDES.adduction_g;
+    else if (nm.includes("odwodzenie nogi w tył") || nm.includes("kickback") || nm.includes("wypychanie nogi w tył")) base = EXERCISE_GUIDES.kick;
     else if (nm.includes("odwodz")) base = EXERCISE_GUIDES.abd;
-    else if (nm.includes("kickback") || nm.includes("wypychanie nogi w tył")) base = EXERCISE_GUIDES.kick;
+    else if (nm.includes("rdl") && nm.includes("jednej")) base = EXERCISE_GUIDES.sl_rdl_g;
+    else if (nm.includes("rdl") || nm.includes("martwy")) base = EXERCISE_GUIDES.rdl;
+    else if (nm.includes("przysiad") && nm.includes("sztang")) base = EXERCISE_GUIDES.sq;
+    else if (nm.includes("przysiad") || nm.includes("squat")) base = EXERCISE_GUIDES.bw_squat_g;
+    else if (nm.includes("suwnic") || nm.includes("leg press")) base = EXERCISE_GUIDES.lp;
+    else if (nm.includes("podciąg") && nm.includes("przeciwwag")) base = EXERCISE_GUIDES.ass_pullup;
+    else if (nm.includes("podciąg") && nm.includes("podchwyt")) base = EXERCISE_GUIDES.pull_u;
     else if (nm.includes("podciąg")) base = EXERCISE_GUIDES.pull_o;
     else if (nm.includes("ściąganie")) base = EXERCISE_GUIDES.pulldown;
+    else if (nm.includes("wiosłowanie") && nm.includes("dźwign")) base = EXERCISE_GUIDES.mach_row;
     else if (nm.includes("wiosłowanie sztang")) base = EXERCISE_GUIDES.row;
     else if (nm.includes("wiosłow")) base = EXERCISE_GUIDES.crow;
     else if (nm.includes("face pull")) base = EXERCISE_GUIDES.fp;
-    else if (nm.includes("wznosy") && (nm.includes("bok") || nm.includes("ramion"))) base = EXERCISE_GUIDES.lat;
+    else if (nm.includes("pociąganie sztangi do brody")) base = EXERCISE_GUIDES.upright_row;
+    else if (nm.includes("wznos") && (nm.includes("bok") || nm.includes("ramion"))) base = EXERCISE_GUIDES.lat;
     else if (nm.includes("łydk")) base = EXERCISE_GUIDES.calves_tri;
+    else if (nm.includes("rozpiętk") && nm.includes("tyłem")) base = EXERCISE_GUIDES.rear_delt_one;
+    else if (nm.includes("rozpiętk") || nm.includes("butterfly")) base = EXERCISE_GUIDES.pec_a;
+    else if (nm.includes("wyciskanie nad głowę na maszyn")) base = EXERCISE_GUIDES.mach_ohp;
     else if (nm.includes("żołniers") || nm.includes("ohp") || (nm.includes("wyciskanie") && nm.includes("bark"))) base = EXERCISE_GUIDES.ohp;
+    else if (nm.includes("wyciskanie") && nm.includes("dodatniej")) base = EXERCISE_GUIDES.inc_machine;
+    else if (nm.includes("wyciskanie") && nm.includes("maszyn")) base = EXERCISE_GUIDES.chest_machine;
+    else if (nm.includes("wyciskanie") && nm.includes("skos")) base = EXERCISE_GUIDES.inc_db;
     else if (nm.includes("wyciskanie")) base = EXERCISE_GUIDES.bp;
-    else if (nm.includes("rozpiętk") || nm.includes("butterfly")) base = EXERCISE_GUIDES.fly_h;
     else if (nm.includes("pike")) base = EXERCISE_GUIDES.pike;
-    else if (nm.includes("poręcz") || nm.includes("dips")) base = EXERCISE_GUIDES.dips_h;
+    else if (nm.includes("poręcz") || nm.includes("dipy") || nm.includes("dips")) base = EXERCISE_GUIDES.dips_h;
     else if (nm.includes("pompk")) base = EXERCISE_GUIDES.pushups;
     else if (nm.includes("deska") || nm.includes("plank")) base = EXERCISE_GUIDES.plank;
     else if (nm.includes("allach") || (nm.includes("skłon") && nm.includes("brzuch"))) base = EXERCISE_GUIDES.cable_crunch;
     else if (nm.includes("unoszenie nóg") || nm.includes("wznosy nóg")) base = EXERCISE_GUIDES.leg_raises;
     else if (nm.includes("brzuszk") || nm.includes("crunch") || nm.includes("spięcia")) base = EXERCISE_GUIDES.crunches;
+    else if (nm.includes("zginanie przedramion")) base = EXERCISE_GUIDES.mach_curl;
+    else if (nm.includes("uginanie") && nm.includes("hantl")) base = EXERCISE_GUIDES.db_curl;
     else if (nm.includes("uginanie") || nm.includes("bicep")) base = EXERCISE_GUIDES.bic;
     else if (nm.includes("prostowanie") || nm.includes("tricep") || nm.includes("francusk")) base = EXERCISE_GUIDES.tri;
     else if (nm.includes("superman") || nm.includes("y-t-w")) base = EXERCISE_GUIDES.ytw;
     else if (nm.includes("koci") || nm.includes("cat")) base = EXERCISE_GUIDES.catcow;
-    else if (nm.includes("bird") || nm.includes("dead bug")) base = EXERCISE_GUIDES.birddog;
-    else if (nm.includes("mobiln") || nm.includes("biod") || nm.includes("żabk")) base = EXERCISE_GUIDES.mob90;
+    else if (nm.includes("bird") || nm.includes("dead")) base = EXERCISE_GUIDES.birddog;
+    else if (nm.includes("żabk")) base = EXERCISE_GUIDES.frog;
+    else if (nm.includes("mobiln") || nm.includes("biod")) base = EXERCISE_GUIDES.mob90;
   }
 
   if (!base) {
@@ -1445,8 +1653,8 @@ function getExerciseGuide(ex) {
       klatka: EXERCISE_GUIDES.bp,
       plecy: EXERCISE_GUIDES.crow,
       barki: EXERCISE_GUIDES.lat,
-      nogi: EXERCISE_GUIDES.sq,
-      uda: EXERCISE_GUIDES.bw_sq,
+      nogi: EXERCISE_GUIDES.bw_squat_g,
+      uda: EXERCISE_GUIDES.bw_squat_g,
       posladki: EXERCISE_GUIDES.ht,
       biceps: EXERCISE_GUIDES.bic,
       triceps: EXERCISE_GUIDES.tri,
@@ -1454,7 +1662,7 @@ function getExerciseGuide(ex) {
       brzuch: EXERCISE_GUIDES.crunches,
       mobilnosc: EXERCISE_GUIDES.plank
     };
-    const fb = fallbackByMuscle[ex.muscle] || EXERCISE_GUIDES.sq;
+    const fb = fallbackByMuscle[ex.muscle] || EXERCISE_GUIDES.bw_squat_g;
     base = {
       anim: fb.anim,
       start: "Przyjmij stabilną pozycję startową, ustaw neutralny kręgosłup i napnij lekko mięśnie brzucha.",
@@ -1478,17 +1686,41 @@ const EX_POSES = {
     A: { head: [132, 38], sh: [134, 55], hip: [136, 96], kn: [142, 126], an: [136, 156], el: [124, 72], wr: [134, 56] },
     B: { head: [144, 72], sh: [138, 87], hip: [118, 122], kn: [154, 124], an: [136, 156], el: [126, 104], wr: [138, 88] }
   },
+  bw_squat: {
+    eq: "none", view: "side", focus: "leg",
+    phases: ["Pozycja stojąca", "Zejście w dół", "Głębokość przysiadu", "Powrót w górę"],
+    A: { head: [134, 38], sh: [134, 55], hip: [136, 96], kn: [140, 126], an: [136, 156], el: [134, 80], wr: [138, 104] },
+    B: { head: [146, 72], sh: [140, 87], hip: [116, 122], kn: [154, 124], an: [136, 156], el: [164, 88], wr: [188, 86] }
+  },
+  goblet_squat: {
+    eq: "barbell_hand", view: "side", focus: "leg",
+    phases: ["Hantel przy klatce", "Zejście w dół", "Głęboki przysiad", "Wstanie w górę"],
+    A: { head: [134, 38], sh: [134, 55], hip: [136, 96], kn: [140, 126], an: [136, 156], el: [144, 78], wr: [156, 68] },
+    B: { head: [146, 72], sh: [140, 87], hip: [116, 122], kn: [154, 124], an: [136, 156], el: [150, 110], wr: [162, 98] }
+  },
   rdl: {
     eq: "barbell_hand", view: "side", focus: "glute_ham",
     phases: ["Wyprost bioder", "Zawias w biodrze", "Rozciągnięcie tyłu ud", "Spięcie pośladków"],
     A: { head: [134, 38], sh: [134, 55], hip: [134, 95], kn: [138, 126], an: [136, 156], el: [138, 78], wr: [142, 102] },
     B: { head: [182, 76], sh: [168, 85], hip: [124, 96], kn: [134, 126], an: [136, 156], el: [166, 110], wr: [164, 134] }
   },
+  single_leg_rdl: {
+    eq: "none", view: "side", focus: "glute_ham",
+    phases: ["Stanie na jednej nodze", "Zawias w biodrze", "Linia tułów–noga", "Powrót siłą pośladka"],
+    A: { head: [138, 38], sh: [138, 55], hip: [138, 95], kn: [140, 126], an: [138, 156], kn2: [132, 124], an2: [128, 150], el: [142, 78], wr: [144, 102] },
+    B: { head: [192, 84], sh: [176, 90], hip: [136, 96], kn: [140, 126], an: [138, 156], kn2: [104, 96], an2: [72, 94], el: [176, 114], wr: [174, 138] }
+  },
   bench_press: {
     eq: "bench", view: "side", focus: "chest",
-    phases: ["Sztanga przy klatce", "Wypychanie w górę", "Pełen wyprost", "Kontrolowany opust"],
+    phases: ["Ciężar przy klatce", "Wypychanie w górę", "Pełen wyprost", "Kontrolowany opust"],
     A: { head: [92, 113], sh: [112, 117], hip: [160, 119], kn: [196, 126], an: [196, 156], el: [116, 136], wr: [118, 104] },
     B: { head: [92, 113], sh: [112, 117], hip: [160, 119], kn: [196, 126], an: [196, 156], el: [114, 94], wr: [116, 64] }
+  },
+  chest_press_machine: {
+    eq: "machine_seat", view: "side", focus: "chest",
+    phases: ["Uchwyty przy klatce", "Wypychanie w przód", "Spięcie klatki", "Kontrolowany powrót"],
+    A: { head: [112, 54], sh: [114, 70], hip: [122, 112], kn: [160, 116], an: [164, 156], el: [96, 86], wr: [126, 78] },
+    B: { head: [112, 54], sh: [114, 70], hip: [122, 112], kn: [160, 116], an: [164, 156], el: [142, 74], wr: [172, 68] }
   },
   hip_thrust: {
     eq: "thrust_bench", view: "side", focus: "glute",
@@ -1508,6 +1740,18 @@ const EX_POSES = {
     A: { head: [138, 46], sh: [138, 62], hip: [138, 102], kn: [140, 129], an: [138, 156], el: [148, 82], wr: [146, 60] },
     B: { head: [138, 46], sh: [138, 62], hip: [138, 102], kn: [140, 129], an: [138, 156], el: [140, 42], wr: [140, 22] }
   },
+  seated_ohp: {
+    eq: "machine_seat", view: "side", focus: "shoulder",
+    phases: ["Uchwyty przy barkach", "Wyciskanie w górę", "Pełne wyprostowanie", "Powolny opust"],
+    A: { head: [116, 54], sh: [116, 70], hip: [122, 112], kn: [160, 116], an: [164, 156], el: [120, 92], wr: [126, 68] },
+    B: { head: [116, 54], sh: [116, 70], hip: [122, 112], kn: [160, 116], an: [164, 156], el: [118, 48], wr: [120, 26] }
+  },
+  upright_row: {
+    eq: "barbell_front", view: "front", focus: "shoulder",
+    phases: ["Sztanga przy udach", "Łokcie wysoko w górę", "Linia klatki/brody", "Kontrolowany opust"],
+    A: { head: [140, 38], sh: [140, 56], hip: [140, 98], kn: [132, 128], an: [130, 156], kn2: [148, 128], an2: [150, 156], el: [122, 82], wr: [128, 106], el2: [158, 82], wr2: [152, 106] },
+    B: { head: [140, 38], sh: [140, 56], hip: [140, 98], kn: [132, 128], an: [130, 156], kn2: [148, 128], an2: [150, 156], el: [104, 52], wr: [126, 62], el2: [176, 52], wr2: [154, 62] }
+  },
   lat_pulldown: {
     eq: "cable_top", view: "front", focus: "back",
     phases: ["Pełne rozciągnięcie", "Ściągnięcie łopatek", "Drążek przy klatce", "Powrót w górę"],
@@ -1526,6 +1770,12 @@ const EX_POSES = {
     A: { head: [136, 40], sh: [136, 56], hip: [136, 96], kn: [138, 126], an: [136, 156], el: [138, 82], wr: [144, 106] },
     B: { head: [136, 40], sh: [136, 56], hip: [136, 96], kn: [138, 126], an: [136, 156], el: [140, 82], wr: [152, 60] }
   },
+  preacher_curl: {
+    eq: "preacher_pad", view: "side", focus: "arm",
+    phases: ["Ramiona oparte na padzie", "Uginanie przedramion", "Pełne spięcie bicepsa", "Powolne opuszczenie"],
+    A: { head: [110, 56], sh: [114, 72], hip: [116, 114], kn: [152, 120], an: [154, 156], el: [146, 94], wr: [176, 108] },
+    B: { head: [110, 56], sh: [114, 72], hip: [116, 114], kn: [152, 120], an: [154, 156], el: [146, 94], wr: [138, 66] }
+  },
   tricep_pushdown: {
     eq: "cable_high", view: "side", focus: "arm",
     phases: ["Kąt 90° w łokciu", "Prostowanie w dół", "Pełne spięcie tricepsa", "Kontrolowany powrót"],
@@ -1543,6 +1793,12 @@ const EX_POSES = {
     phases: ["Ramiona z przodu", "Ściąganie do czoła", "Łokcie wysoko i spięcie", "Powrót w przód"],
     A: { head: [118, 46], sh: [118, 62], hip: [114, 102], kn: [122, 130], an: [118, 156], el: [146, 62], wr: [176, 62] },
     B: { head: [114, 46], sh: [114, 62], hip: [114, 102], kn: [122, 130], an: [118, 156], el: [102, 52], wr: [126, 48] }
+  },
+  reverse_fly: {
+    eq: "machine_seat", view: "side", focus: "shoulder",
+    phases: ["Ramię z przodu", "Odwodzenie ramienia w tył", "Spięcie tyłu barku", "Kontrolowany powrót"],
+    A: { head: [140, 54], sh: [140, 70], hip: [140, 112], kn: [172, 118], an: [174, 156], el: [168, 74], wr: [196, 72] },
+    B: { head: [140, 54], sh: [140, 70], hip: [140, 112], kn: [172, 118], an: [174, 156], el: [112, 74], wr: [86, 72] }
   },
   pushup: {
     eq: "mat", view: "side", focus: "chest",
@@ -1586,6 +1842,24 @@ const EX_POSES = {
     A: { head: [140, 42], sh: [140, 58], hip: [140, 96], kn: [162, 124], an: [166, 156], kn2: [120, 126], an2: [102, 154], el: [140, 82], wr: [144, 104] },
     B: { head: [142, 66], sh: [142, 82], hip: [140, 120], kn: [168, 122], an: [166, 156], kn2: [118, 150], an2: [96, 154], el: [142, 106], wr: [146, 126] }
   },
+  leg_extension: {
+    eq: "leg_ext_mach", view: "side", focus: "leg",
+    phases: ["Kolana ugięte 90°", "Wyprost kolan", "Pauza 1 s na szczycie", "Powolne opuszczenie"],
+    A: { head: [108, 56], sh: [112, 72], hip: [122, 114], kn: [164, 114], an: [162, 152], el: [118, 96], wr: [130, 114] },
+    B: { head: [108, 56], sh: [112, 72], hip: [122, 114], kn: [164, 114], an: [204, 114], el: [118, 96], wr: [130, 114] }
+  },
+  seated_leg_curl: {
+    eq: "leg_curl_seat", view: "side", focus: "glute_ham",
+    phases: ["Nogi wyprostowane", "Zginanie pod siedzisko", "Spięcie dwugłowych", "Powolny powrót"],
+    A: { head: [108, 56], sh: [112, 72], hip: [122, 114], kn: [164, 114], an: [204, 116], el: [120, 96], wr: [146, 108] },
+    B: { head: [108, 56], sh: [112, 72], hip: [122, 114], kn: [164, 114], an: [148, 150], el: [120, 96], wr: [146, 108] }
+  },
+  lying_leg_curl: {
+    eq: "prone_bench", view: "side", focus: "glute_ham",
+    phases: ["Leżenie przodem", "Zginanie kolan w górę", "Pięty przy pośladkach", "Kontrolowany wyprost"],
+    A: { head: [84, 110], sh: [102, 118], hip: [146, 120], kn: [186, 122], an: [224, 124], el: [92, 134], wr: [86, 146] },
+    B: { head: [84, 110], sh: [102, 118], hip: [146, 120], kn: [186, 122], an: [168, 86], el: [92, 134], wr: [86, 146] }
+  },
   leg_press: {
     eq: "sled", view: "side", focus: "leg",
     phases: ["Kolana przy klatce", "Wypychanie suwnicy", "Prawie pełny wyprost", "Powolne opuszczanie"],
@@ -1597,6 +1871,12 @@ const EX_POSES = {
     phases: ["Kolana złączone", "Odwodzenie na zewnątrz", "Pauza 1 s w spięciu", "Powolny powrót"],
     A: { head: [140, 48], sh: [140, 66], hip: [140, 108], kn: [132, 126], an: [130, 156], kn2: [148, 126], an2: [150, 156], el: [122, 88], wr: [124, 106], el2: [158, 88], wr2: [156, 106] },
     B: { head: [140, 48], sh: [140, 66], hip: [140, 108], kn: [106, 124], an: [110, 156], kn2: [174, 124], an2: [170, 156], el: [122, 88], wr: [124, 106], el2: [158, 88], wr2: [156, 106] }
+  },
+  adduction: {
+    eq: "seat_inner", view: "front", focus: "leg",
+    phases: ["Nogi szeroko", "Złączanie do środka", "Pauza 1 s w spięciu", "Powolne otwarcie"],
+    A: { head: [140, 48], sh: [140, 66], hip: [140, 108], kn: [106, 124], an: [110, 156], kn2: [174, 124], an2: [170, 156], el: [122, 88], wr: [124, 106], el2: [158, 88], wr2: [156, 106] },
+    B: { head: [140, 48], sh: [140, 66], hip: [140, 108], kn: [132, 126], an: [130, 156], kn2: [148, 126], an2: [150, 156], el: [122, 88], wr: [124, 106], el2: [158, 88], wr2: [156, 106] }
   },
   kickback: {
     eq: "cable_kick", view: "side", focus: "glute",
@@ -1761,6 +2041,63 @@ function buildAnimatorFrameSVG(poseCfg, u, pulse) {
       <circle cx="${(P.kn[0] - 6).toFixed(1)}" cy="${P.kn[1].toFixed(1)}" r="5" fill="var(--accent)" />
       <circle cx="${(P.kn2[0] + 6).toFixed(1)}" cy="${P.kn2[1].toFixed(1)}" r="5" fill="var(--accent)" />
     `;
+  } else if (eq === "seat_inner") {
+    eqBg += `
+      <rect x="116" y="114" width="48" height="9" rx="4" fill="var(--card2)" stroke="var(--border)" />
+      <line x1="140" y1="123" x2="140" y2="160" stroke="var(--border)" stroke-width="4" />
+    `;
+    eqFg += `
+      <circle cx="${(P.kn[0] + 6).toFixed(1)}" cy="${P.kn[1].toFixed(1)}" r="5" fill="var(--accent)" />
+      <circle cx="${(P.kn2[0] - 6).toFixed(1)}" cy="${P.kn2[1].toFixed(1)}" r="5" fill="var(--accent)" />
+    `;
+  } else if (eq === "machine_seat") {
+    eqBg += `
+      <rect x="96" y="62" width="10" height="58" rx="4" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5" />
+      <rect x="102" y="118" width="54" height="9" rx="4" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5" />
+      <line x1="126" y1="127" x2="126" y2="160" stroke="var(--border)" stroke-width="4" />
+    `;
+    eqFg += `<circle cx="${P.wr[0].toFixed(1)}" cy="${P.wr[1].toFixed(1)}" r="5.5" fill="var(--accent)" />`;
+  } else if (eq === "leg_ext_mach") {
+    eqBg += `
+      <rect x="94" y="64" width="10" height="56" rx="4" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5" />
+      <rect x="102" y="120" width="60" height="9" rx="4" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5" />
+      <line x1="126" y1="129" x2="126" y2="160" stroke="var(--border)" stroke-width="4" />
+      <line x1="${P.kn[0].toFixed(1)}" y1="${P.kn[1].toFixed(1)}" x2="${P.an[0].toFixed(1)}" y2="${P.an[1].toFixed(1)}" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="3" />
+    `;
+    eqFg += `<circle cx="${(P.an[0] + 4).toFixed(1)}" cy="${P.an[1].toFixed(1)}" r="6" fill="var(--accent)" />`;
+  } else if (eq === "leg_curl_seat") {
+    eqBg += `
+      <rect x="94" y="64" width="10" height="56" rx="4" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5" />
+      <rect x="102" y="120" width="60" height="9" rx="4" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5" />
+      <line x1="126" y1="129" x2="126" y2="160" stroke="var(--border)" stroke-width="4" />
+      <line x1="${P.kn[0].toFixed(1)}" y1="${P.kn[1].toFixed(1)}" x2="${P.an[0].toFixed(1)}" y2="${P.an[1].toFixed(1)}" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="3" />
+    `;
+    eqFg += `
+      <circle cx="${(P.kn[0] - 8).toFixed(1)}" cy="${(P.kn[1] - 9).toFixed(1)}" r="5" fill="var(--muted)" />
+      <circle cx="${(P.an[0] - 3).toFixed(1)}" cy="${(P.an[1] + 4).toFixed(1)}" r="6" fill="var(--accent)" />
+    `;
+  } else if (eq === "prone_bench") {
+    eqBg += `
+      <rect x="76" y="126" width="118" height="10" rx="5" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5" />
+      <line x1="94" y1="136" x2="94" y2="160" stroke="var(--muted)" stroke-width="4" stroke-linecap="round" />
+      <line x1="176" y1="136" x2="176" y2="160" stroke="var(--muted)" stroke-width="4" stroke-linecap="round" />
+    `;
+    eqFg += `<circle cx="${P.an[0].toFixed(1)}" cy="${(P.an[1] - 4).toFixed(1)}" r="6" fill="var(--accent)" />`;
+  } else if (eq === "preacher_pad") {
+    eqBg += `
+      <rect x="98" y="120" width="44" height="9" rx="4" fill="var(--card2)" stroke="var(--border)" stroke-width="1.5" />
+      <line x1="120" y1="129" x2="120" y2="160" stroke="var(--border)" stroke-width="4" />
+      <line x1="134" y1="84" x2="156" y2="104" stroke="var(--muted)" stroke-width="9" stroke-linecap="round" />
+      <line x1="146" y1="98" x2="146" y2="160" stroke="var(--border)" stroke-width="3.5" />
+    `;
+    eqFg += `<circle cx="${P.wr[0].toFixed(1)}" cy="${P.wr[1].toFixed(1)}" r="5.5" fill="var(--accent)" />`;
+  } else if (eq === "barbell_front") {
+    const barY = P.wr[1];
+    eqFg += `
+      <line x1="${(P.wr[0] - 26).toFixed(1)}" y1="${barY.toFixed(1)}" x2="${(P.wr2[0] + 26).toFixed(1)}" y2="${barY.toFixed(1)}" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="${(P.wr[0] - 30).toFixed(1)}" y="${(barY - 9).toFixed(1)}" width="7" height="18" rx="3" fill="var(--accent)" />
+      <rect x="${(P.wr2[0] + 23).toFixed(1)}" y="${(barY - 9).toFixed(1)}" width="7" height="18" rx="3" fill="var(--accent)" />
+    `;
   } else if (eq === "step") {
     eqBg += `<rect x="118" y="152" width="44" height="8" rx="3" fill="var(--card2)" stroke="var(--accent)" stroke-opacity="0.6" />`;
   }
@@ -1889,7 +2226,7 @@ function getLibraryExercises() {
   const seen = new Set();
   const list = [];
 
-  const pushItem = (ex, loc, isCustom = false) => {
+  const pushItem = (ex, isCustom = false) => {
     const normKey = (ex.name || "").toLowerCase().trim();
     if (!normKey || seen.has(normKey)) return;
     seen.add(normKey);
@@ -1898,29 +2235,21 @@ function getLibraryExercises() {
       name: ex.name,
       muscle: mapMuscleToActiveProfile(ex.muscle),
       sec: ex.sec ? mapMuscleToActiveProfile(ex.sec) : "",
-      loc: ex.loc || loc || "gym",
+      loc: ex.loc || "gym",
       sets: ex.sets || 3,
       reps: String(ex.reps || "10-12"),
       weight: Number(ex.weight) || 0,
       anim: ex.anim || "",
+      guideId: ex.guideId || "",
       tip: ex.tip || "",
       isCustom
     });
   };
 
-  // 1. User's custom exercises first
-  (state.customExercises || []).forEach(ex => pushItem(ex, ex.loc || "gym", true));
-  // 2. Active user's template exercises
-  Object.values(state.templates || {}).forEach(tpl => {
-    (tpl.exercises || []).forEach(ex => pushItem(ex, tpl.loc, false));
-  });
-  // 3. Curated extra exercises (incl. abs/core)
-  EXTRA_LIBRARY_EXERCISES.forEach(ex => pushItem(ex, ex.loc, false));
-  // 4. Partner's template exercises (shared inspiration)
-  const otherKey = APP_CONFIG.userKey === "lukasz" ? "ania" : "lukasz";
-  Object.values(PROFILES[otherKey].templates || {}).forEach(tpl => {
-    (tpl.exercises || []).forEach(ex => pushItem(ex, tpl.loc, false));
-  });
+  // 1. User's own custom exercises first
+  (state.customExercises || []).forEach(ex => pushItem(ex, true));
+  // 2. Exact curated exercise list for the active profile only
+  (PROFILE_LIBRARIES[APP_CONFIG.userKey] || []).forEach(ex => pushItem(ex, false));
 
   return list;
 }
