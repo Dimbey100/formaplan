@@ -674,6 +674,101 @@
       box-shadow: var(--shadow);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
+
+    /* Timed Workouts Module (Solo & Duo) */
+    .plan-mode-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 4px; margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .plan-mode-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 9px 8px; border-radius: 10px;
+      font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .plan-mode-btn.active {
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .timed-hero {
+      text-align: center;
+      background: linear-gradient(160deg, var(--card2), var(--card));
+      border: 1.5px solid var(--accent);
+      border-radius: 20px;
+      padding: 16px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .timed-hero.rest-phase {
+      border-color: var(--green);
+      background: linear-gradient(160deg, var(--green-soft), var(--card));
+    }
+    .timed-hero.turn-lukasz {
+      border-color: #38bdf8;
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.18), var(--card));
+    }
+    .timed-hero.turn-ania {
+      border-color: #ec4899;
+      background: linear-gradient(160deg, rgba(236, 72, 153, 0.18), var(--card));
+    }
+    .timed-clock {
+      font-size: 56px; font-weight: 950; line-height: 1.05;
+      letter-spacing: -1.5px; font-variant-numeric: tabular-nums;
+      margin: 6px 0;
+    }
+    .timed-big-btn {
+      width: 100%; padding: 17px 16px;
+      border-radius: 18px; border: none;
+      font-size: 17px; font-weight: 900;
+      cursor: pointer;
+      transition: transform .1s ease;
+    }
+    .timed-big-btn:active { transform: scale(.97); }
+    .lock-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin-bottom: 8px;
+    }
+    .lock-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card2); color: var(--text);
+      border-radius: 14px; padding: 11px 8px;
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
+      text-align: center;
+    }
+    .lock-btn.active-l {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+    }
+    .lock-btn.active-a {
+      border-color: #ec4899;
+      background: rgba(236, 72, 153, 0.2);
+      color: #ec4899;
+    }
+    .lock-btn.active-none {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--amber);
+    }
+    .rep-add-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      margin-top: 9px;
+    }
+    .rep-add-btn {
+      border: 1px solid var(--border);
+      background: var(--card2); color: var(--text);
+      border-radius: 11px; padding: 10px 4px;
+      font-size: 13px; font-weight: 900; cursor: pointer;
+    }
+    .rep-add-btn:active { transform: scale(.94); }
+    .rep-add-btn.locked { opacity: .38; }
+    .timed-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 13px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-soft), var(--card2));
+      border: 1.5px solid var(--accent);
+      margin-bottom: 12px; cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -791,6 +886,20 @@ const PROFILES = {
       { id: "g4", name: "Pompki w serii", current: 45, target: 100, unit: "powt.", match: "pompki klasyczne", byReps: true }
     ],
     defaultWeight: 78.5,
+    defaultTimedWorkouts: [
+      {
+        id: "tm_cindy",
+        engine: "amrap",
+        name: "Cindy (AMRAP 20 min)",
+        durationMin: 20,
+        loc: "home",
+        items: [
+          { name: "Podciąganie nadchwytem", reps: 5, muscle: "plecy", sec: "biceps", anim: "pullup" },
+          { name: "Pompki klasyczne", reps: 10, muscle: "klatka", sec: "triceps", anim: "pushup" },
+          { name: "Przysiady", reps: 15, muscle: "nogi", sec: "", anim: "bw_squat" }
+        ]
+      }
+    ],
     templates: {
       gym_a: {
         id: "gym_a", name: "Siłownia A: Góra & Siła", short: "Sił. A", loc: "gym",
@@ -898,6 +1007,21 @@ const PROFILES = {
       { id: "g4", name: "RDL z hantlami (łącznie)", current: 24, target: 40, unit: "kg", match: "rumuński" }
     ],
     defaultWeight: 58.0,
+    defaultTimedWorkouts: [
+      {
+        id: "tm_flow_back_hips",
+        engine: "emom",
+        name: "Zdrowe Plecy & Biodra Flow",
+        rounds: 4,
+        stationSec: 60,
+        loc: "home",
+        stations: [
+          { name: "Deska", mode: "time", workSec: 40, reps: 0, muscle: "mobilnosc", sec: "", anim: "plank" },
+          { name: "Bird-Dog + Dead-Bug", mode: "reps", workSec: 40, reps: 12, muscle: "mobilnosc", sec: "plecy", anim: "bird_dog" },
+          { name: "Koci grzbiet + otwieranie klatki", mode: "reps", workSec: 40, reps: 10, muscle: "mobilnosc", sec: "plecy", anim: "cat_cow" }
+        ]
+      }
+    ],
     templates: {
       gym_a: {
         id: "gym_a", name: "Siłownia A: Pośladki, Plecy & Klatka", short: "Sił. A", loc: "gym",
@@ -948,6 +1072,39 @@ const PROFILES = {
     }
   }
 };
+
+const DEFAULT_DUO_TIMED = [
+  {
+    id: "duo_relay",
+    engine: "duo_relay",
+    name: "Sztafeta: Ty lecisz, ja odpoczywam",
+    durationMin: 16,
+    loc: "home",
+    lukaszItems: [
+      { name: "Podciąganie nadchwytem", reps: 5, muscle: "plecy", sec: "biceps", anim: "pullup" },
+      { name: "Pompki klasyczne", reps: 10, muscle: "klatka", sec: "triceps", anim: "pushup" },
+      { name: "Przysiady", reps: 15, muscle: "nogi", sec: "", anim: "bw_squat" }
+    ],
+    aniaItems: [
+      { name: "Pompki klasyczne", reps: 8, muscle: "klatka", sec: "ramiona", anim: "pushup" },
+      { name: "Wykroki w tył z rotacją tułowia", reps: 10, muscle: "posladki", sec: "mobilnosc", anim: "lunge" },
+      { name: "Przysiady", reps: 15, muscle: "uda", sec: "posladki", anim: "bw_squat" }
+    ]
+  },
+  {
+    id: "duo_plank_lock",
+    engine: "duo_lock",
+    name: "Zamek z Deski (Co-op)",
+    lockExercise: "Deska (Plank)",
+    strictLock: true,
+    loc: "home",
+    steps: [5, 10, 15],
+    targets: [
+      { name: "Przysiady", target: 150, muscleL: "nogi", muscleA: "uda", anim: "bw_squat" },
+      { name: "Brzuszki", target: 100, muscleL: "brzuch", muscleA: "mobilnosc", anim: "crunch" }
+    ]
+  }
+];
 
 // Automatic profile detection by URL path (/ona/ => Ania, root => Łukasz)
 const IS_GITHUB_PAGES = window.location.hostname.toLowerCase().endsWith("github.io");
@@ -2337,9 +2494,20 @@ function openExerciseDetailModal(source, tplId, exIdx) {
   renderExerciseDetailModal();
 }
 
-function setExModalTab(tab) {
-  exAnimState.tab = tab;
-  if (tab !== "anim") stopExerciseAnimator();
+function openExerciseDetailByName(name, muscle, sec, anim) {
+  const libMatch = getLibraryExercises().find(x => x.name.toLowerCase().trim() === String(name || "").toLowerCase().trim());
+  const ex = libMatch || {
+    id: "tm_preview",
+    name: name || "Ćwiczenie",
+    muscle: mapMuscleToActiveProfile(muscle || APP_CONFIG.muscles[0].id),
+    sec: sec ? mapMuscleToActiveProfile(sec) : "",
+    anim: anim || ""
+  };
+  exAnimState.exObj = ex;
+  exAnimState.tab = "anim";
+  exAnimState.playing = true;
+  exAnimState.speed = 1;
+  exAnimState.t = 0;
   renderExerciseDetailModal();
 }
 
@@ -2353,6 +2521,16 @@ function toggleExAnimSpeed() {
   exAnimState.speed = exAnimState.speed === 1 ? 0.5 : 1;
   const btn = document.getElementById("exSpeedBtn");
   if (btn) btn.textContent = exAnimState.speed === 1 ? "⚡ Tempo 1×" : "🐢 Tempo 0,5×";
+}
+
+function setExModalTab(tab) {
+  stopExerciseAnimator();
+  exAnimState.tab = tab;
+  renderExerciseDetailModal();
+}
+
+function jsEsc(s) {
+  return esc(String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
 }
 
 function renderExerciseDetailModal() {
@@ -2528,6 +2706,8 @@ function createDefaultState() {
     planMode: "preset",
     schedule: [...APP_CONFIG.defaultSchedule],
     templates: JSON.parse(JSON.stringify(APP_CONFIG.templates)),
+    timedWorkouts: JSON.parse(JSON.stringify(APP_CONFIG.defaultTimedWorkouts || [])),
+    dismissedDuoIds: [],
     customExercises: [],
     habitsConfig: JSON.parse(JSON.stringify(APP_CONFIG.habits)),
     habitsLog: {},
@@ -2563,6 +2743,10 @@ function loadState() {
     planMode: saved.planMode || "preset",
     schedule: Array.isArray(saved.schedule) && saved.schedule.length === 7 ? saved.schedule : def.schedule,
     templates,
+    timedWorkouts: Array.isArray(saved.timedWorkouts) && saved.timedWorkouts.length
+      ? saved.timedWorkouts
+      : JSON.parse(JSON.stringify(APP_CONFIG.defaultTimedWorkouts || [])),
+    dismissedDuoIds: Array.isArray(saved.dismissedDuoIds) ? saved.dismissedDuoIds : [],
     customExercises: Array.isArray(saved.customExercises) ? saved.customExercises : [],
     habitsConfig: Array.isArray(saved.habitsConfig) && saved.habitsConfig.length === 3 ? saved.habitsConfig : def.habitsConfig,
     habitsLog: saved.habitsLog || {},
@@ -2580,7 +2764,17 @@ function loadState() {
 let state = loadState();
 let pairCode = localStorage.getItem("formaplan_pair_code") || "";
 let partnerState = loadJSON("formaplan_partner_cache_" + APP_CONFIG.userKey, null);
-let sharedData = loadJSON("formaplan_shared_cache", { reactions: [], challenges: { workouts: 28, habitDays: 40, prs: 10 } });
+let sharedData = (() => {
+  const raw = loadJSON("formaplan_shared_cache", {});
+  return {
+    reactions: Array.isArray(raw.reactions) ? raw.reactions : [],
+    challenges: { workouts: 28, habitDays: 40, prs: 10, ...(raw.challenges || {}) },
+    duoTimedWorkouts: Array.isArray(raw.duoTimedWorkouts) && raw.duoTimedWorkouts.length
+      ? raw.duoTimedWorkouts
+      : JSON.parse(JSON.stringify(DEFAULT_DUO_TIMED)),
+    duoSessions: Array.isArray(raw.duoSessions) ? raw.duoSessions : []
+  };
+})();
 let lastSeenReactionTs = Number(localStorage.getItem("formaplan_last_rx_" + APP_CONFIG.userKey) || "0");
 let syncStatus = pairCode ? "busy" : "local";
 let syncErrorMsg = "";
@@ -2588,6 +2782,7 @@ let pendingPush = false;
 
 let ui = {
   tab: "plan",
+  planSub: "week",
   progressSub: "balance",
   radarMode: "ovr",
   selectedDayIdx: getTodayWeekdayIdx(),
@@ -2596,6 +2791,7 @@ let ui = {
   expandedHistoryId: null,
   restTimerEnd: 0,
   restInterval: null,
+  soundOn: true,
   libQuery: "",
   libLoc: "all",
   libMuscle: "all"
@@ -2605,6 +2801,7 @@ function switchProfile(newKey) {
   if (!PROFILES[newKey]) return;
   clearInterval(ui.restInterval);
   ui.restTimerEnd = 0;
+  stopTimedSessionCleanup();
   ui.weightInput = null;
   ui.expandedHistoryId = null;
   activeProfileKey = newKey;
@@ -2783,7 +2980,11 @@ async function pullFromCloud(isInitialConnect = false) {
     if (remoteShared) {
       sharedData = {
         reactions: Array.isArray(remoteShared.reactions) ? remoteShared.reactions : [],
-        challenges: { workouts: 28, habitDays: 40, prs: 10, ...(remoteShared.challenges || {}) }
+        challenges: { workouts: 28, habitDays: 40, prs: 10, ...(remoteShared.challenges || {}) },
+        duoTimedWorkouts: Array.isArray(remoteShared.duoTimedWorkouts) && remoteShared.duoTimedWorkouts.length
+          ? remoteShared.duoTimedWorkouts
+          : (sharedData.duoTimedWorkouts && sharedData.duoTimedWorkouts.length ? sharedData.duoTimedWorkouts : JSON.parse(JSON.stringify(DEFAULT_DUO_TIMED))),
+        duoSessions: Array.isArray(remoteShared.duoSessions) ? remoteShared.duoSessions : []
       };
       localStorage.setItem("formaplan_shared_cache", JSON.stringify(sharedData));
       checkIncomingReactions();
@@ -2811,6 +3012,8 @@ async function pullFromCloud(isInitialConnect = false) {
     } else if (pendingPush) {
       await pushToCloud();
     }
+
+    syncIncomingDuoSessions();
 
     syncStatus = "ok";
     syncErrorMsg = "";
@@ -3512,17 +3715,27 @@ function finishActiveWorkout() {
 }
 
 function openWorkoutSummaryModal(entry) {
+  const tm = entry.timedMeta;
+  const statsHtml = tm ? `
+    <div class="stat-grid" style="margin-bottom:14px">
+      <div class="stat-box"><div class="stat-box-val" style="font-size:15px;color:var(--accent)">${tm.engine === "duo_lock" ? fmtMMSS(tm.elapsedSec) : (tm.engine === "emom" ? `${tm.rounds || 1} rund` : `${tm.rounds}${tm.extraReps ? "+" + tm.extraReps : ""}`)}</div><div class="stat-box-lbl">${tm.engine === "duo_lock" ? "Czas" : "Rundy"}</div></div>
+      <div class="stat-box"><div class="stat-box-val">${entry.durationMin} min</div><div class="stat-box-lbl">Czas łączny</div></div>
+      <div class="stat-box"><div class="stat-box-val" style="color:var(--green)">${entry.prCount > 0 ? "NOWY PR 🏆" : (tm.isDuo ? "💞 DUO" : "✓ OK")}</div><div class="stat-box-lbl">Status</div></div>
+    </div>
+  ` : `
+    <div class="stat-grid" style="margin-bottom:14px">
+      <div class="stat-box"><div class="stat-box-val">${entry.setsDone}</div><div class="stat-box-lbl">Serie</div></div>
+      <div class="stat-box"><div class="stat-box-val">${entry.tonnage > 0 ? entry.tonnage + " kg" : entry.durationMin + " min"}</div><div class="stat-box-lbl">${entry.tonnage > 0 ? "Tonaż" : "Czas"}</div></div>
+      <div class="stat-box"><div class="stat-box-val" style="color:var(--green)">${entry.prCount}</div><div class="stat-box-lbl">Nowe PR 🏆</div></div>
+    </div>
+  `;
   openModal(`
     <div style="text-align:center;padding:6px 0 12px">
       <div style="font-size:40px;margin-bottom:4px">🎉</div>
       <div class="card-title" style="font-size:19px">Trening ukończony!</div>
       <div class="muted small" style="margin-top:3px">${esc(entry.name)} • ${fmtDatePL(entry.date)}</div>
     </div>
-    <div class="stat-grid" style="margin-bottom:14px">
-      <div class="stat-box"><div class="stat-box-val">${entry.setsDone}</div><div class="stat-box-lbl">Serie</div></div>
-      <div class="stat-box"><div class="stat-box-val">${entry.tonnage > 0 ? entry.tonnage + " kg" : entry.durationMin + " min"}</div><div class="stat-box-lbl">${entry.tonnage > 0 ? "Tonaż" : "Czas"}</div></div>
-      <div class="stat-box"><div class="stat-box-val" style="color:var(--green)">${entry.prCount}</div><div class="stat-box-lbl">Nowe PR 🏆</div></div>
-    </div>
+    ${statsHtml}
     <button class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="exportWorkoutPNG('${entry.id}')">📸 Pobierz / Udostępnij Kartę PNG (1080×1350)</button>
     <button class="btn btn-ghost btn-full" onclick="closeModal()">Zamknij</button>
   `);
@@ -3777,10 +3990,16 @@ async function exportWorkoutPNG(workoutId) {
 
   ctx.fillStyle = "#ffffff";
   ctx.font = "900 58px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
-  const lines = entry.name.length > 26 ? [entry.name.slice(0, 26), entry.name.slice(26, 54)] : [entry.name];
-  lines.forEach((ln, i) => ctx.fillText(ln.trim(), 76, 265 + i * 68));
+  const titleLines = entry.name.length > 26 ? [entry.name.slice(0, 26), entry.name.slice(26, 54)] : [entry.name];
+  titleLines.forEach((ln, i) => ctx.fillText(ln.trim(), 76, 265 + i * 68));
 
-  const stats = [
+  const stats = entry.timedMeta ? [
+    { lbl: entry.timedMeta.engine === "duo_lock" ? "CZAS UKOŃCZENIA" : (entry.timedMeta.engine === "emom" ? "RUNDY / STACJE" : "UKOŃCZONE RUNDY"),
+      val: entry.timedMeta.engine === "duo_lock" ? fmtMMSS(entry.timedMeta.elapsedSec) : (entry.timedMeta.engine === "emom" ? `${entry.timedMeta.rounds || 0} rund` : `${entry.timedMeta.rounds}${entry.timedMeta.extraReps ? "+" + entry.timedMeta.extraReps : ""}`),
+      col: APP_CONFIG.accent },
+    { lbl: "CZAS TRENINGU", val: `${entry.durationMin} min`, col: "#ffffff" },
+    { lbl: entry.timedMeta.isDuo ? "TRYB WSPÓLNY" : "REKORD PR", val: entry.timedMeta.isDuo ? "💞 DUO" : (entry.prCount > 0 ? "NOWY PR 🏆" : "✓ OK"), col: "#22c55e" }
+  ] : [
     { lbl: "WYKONANE SERIE", val: String(entry.setsDone), col: APP_CONFIG.accent },
     { lbl: entry.tonnage > 0 ? "TONAŻ CAŁKOWITY" : "CZAS TRENINGU", val: entry.tonnage > 0 ? `${entry.tonnage} kg` : `${entry.durationMin} min`, col: "#ffffff" },
     { lbl: "NOWE REKORDY PR", val: `${entry.prCount} 🏆`, col: "#22c55e" }
@@ -4115,6 +4334,7 @@ function closeModal() {
 
 // ---- Renderers ----
 function renderPlanView() {
+  if (activeTimed) return renderActiveTimedView();
   if (state.activeWorkout) return renderActiveWorkoutView();
   const weekDates = getWeekDates(0), today = todayStr(0);
   const doneDates = new Set(state.history.map(w => w.date));
@@ -4227,20 +4447,32 @@ function renderPlanView() {
           </div>
           <div style="display:flex;gap:5px;flex-shrink:0">
             <button class="ex-info-btn" title="Technika i animacja ruchu" onclick="openExerciseDetailModal('template','${selTpl.id}',${i})">i</button>
-            <button class="icon-btn" style="width:30px;height:30px;font-size:13px" onclick="deleteTemplateExercise('${selTpl.id}', ${i})">✕</button>
+            <button class="icon-btn" style="width:30px;height:30px;font-size:13px" title="Usuń ćwiczenie" onclick="deleteTemplateExercise('${selTpl.id}', ${i})">✕</button>
           </div>
         </div>
       `).join("")}
     </div>
     <div style="display:flex;gap:8px">
       <button class="btn btn-primary" style="flex:1" onclick="startWorkout('${selTpl.id}')">▶ Rozpocznij trening</button>
-      <button class="btn btn-ghost" title="Edytuj trening" onclick="openTemplateEditorModal('${selTpl.id}')">✏️ Edytuj</button>
-      <button class="btn btn-ghost" title="Dodaj ćwiczenie" onclick="openAddExerciseModal('template','${selTpl.id}')">➕</button>
+      <button class="btn btn-ghost" title="Edytuj cały trening" onclick="openTemplateEditorModal('${selTpl.id}')">✏️ Edytuj</button>
+      <button class="btn btn-ghost" title="Szybko dodaj ćwiczenie" onclick="openAddExerciseModal('template','${selTpl.id}')">➕</button>
     </div>
   `;
 
+  const modeBar = `
+    <div class="plan-mode-bar">
+      <button class="plan-mode-btn ${ui.planSub === "week" ? "active" : ""}" onclick="ui.planSub='week';render()">📅 Plan tygodnia</button>
+      <button class="plan-mode-btn ${ui.planSub === "timed" ? "active" : ""}" onclick="ui.planSub='timed';render()">⏱️ Czasowe</button>
+    </div>
+  `;
+
+  if (ui.planSub === "timed") {
+    return `${partnerStrip}${modeBar}${renderTimedHubView()}`;
+  }
+
   return `
     ${partnerStrip}
+    ${modeBar}
     <div class="week-grid">${weekHtml}</div>
     <div class="habits-bar-head">
       <div style="display:flex;align-items:center;gap:6px">
@@ -4566,6 +4798,8 @@ function renderCoupleView() {
       <div><div class="row-between small"><span>🏆 Wspólne nowe rekordy (PR)</span><b>${coPrs} / ${ch.prs}</b></div><div class="pbar"><div class="pbar-fill" style="width:${Math.min(100, Math.round(coPrs / ch.prs * 100))}%"></div></div></div>
     </div>
 
+    ${renderDuoTimedCardHTML()}
+
     <div class="card"><div class="card-title" style="margin-bottom:6px">💬 Ostatnie reakcje</div>${recentRx}</div>
     <button class="btn btn-primary btn-full" onclick="exportDuoPNG()">📸 Pobierz Wspólną Kartę Pary PNG</button>
   `;
@@ -4605,8 +4839,11 @@ function renderHistoryView() {
       <div class="card">
         <div class="row-between" style="cursor:pointer" onclick="ui.expandedHistoryId = ui.expandedHistoryId === '${w.id}' ? null : '${w.id}'; render()">
           <div style="min-width:0">
-            <div class="card-title" style="font-size:14.5px">${esc(w.name)}</div>
-            <div class="muted small">${fmtDatePL(w.date)} • ${w.loc === "home" ? "🏠 Dom" : "🏋️ Siłownia"} • ${energyIco} • ${w.setsDone} serii ${w.tonnage > 0 ? `• ${w.tonnage} kg` : ""}</div>
+            <div class="card-title" style="font-size:14.5px;display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+              <span>${esc(w.name)}</span>
+              ${w.timedMeta ? `<span class="badge ${w.timedMeta.isDuo ? "partner" : ""}" style="font-size:10px;padding:2px 7px">${w.timedMeta.isDuo ? "💞 DUO" : (w.timedMeta.engine === "emom" ? "⏱️ EMOM" : "⏱️ AMRAP")}</span>` : ""}
+            </div>
+            <div class="muted small">${fmtDatePL(w.date)} • ${w.loc === "home" ? "🏠 Dom" : "🏋️ Siłownia"} • ${energyIco} • ${w.timedMeta ? esc(w.timedMeta.summaryText) : `${w.setsDone} serii ${w.tonnage > 0 ? `• ${w.tonnage} kg` : ""}`}</div>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
             ${w.prCount > 0 ? `<span class="badge green">${w.prCount} PR</span>` : ""}
@@ -4615,7 +4852,9 @@ function renderHistoryView() {
         </div>
         ${exp ? `
           <div class="divider"></div>
-          ${(w.exercises || []).map(ex => `<div class="small" style="margin-bottom:5px"><b>${esc(ex.name)}:</b> <span class="muted">${(ex.sets || []).filter(s => s.done).map(s => s.weight > 0 ? `${fmtNum(s.weight)}kg×${s.reps}` : `${s.reps}`).join(", ") || "—"}</span></div>`).join("")}
+          ${w.timedMeta && w.timedMeta.detailsLines && w.timedMeta.detailsLines.length
+            ? w.timedMeta.detailsLines.map(ln => `<div class="small" style="margin-bottom:4px">• ${esc(ln)}</div>`).join("")
+            : (w.exercises || []).map(ex => `<div class="small" style="margin-bottom:5px"><b>${esc(ex.name)}:</b> <span class="muted">${(ex.sets || []).filter(s => s.done).map(s => s.weight > 0 ? `${fmtNum(s.weight)}kg×${s.reps}` : `${s.reps}`).join(", ") || "—"}</span></div>`).join("")}
           ${w.note ? `<div class="small muted" style="margin-top:6px">📝 ${esc(w.note)}</div>` : ""}
           <div style="display:flex;gap:8px;margin-top:10px">
             <button class="btn btn-primary btn-sm" style="flex:1" onclick="exportWorkoutPNG('${w.id}')">📸 Karta PNG (1080×1350)</button>
@@ -4628,198 +4867,1291 @@ function renderHistoryView() {
 }
 
 function deleteHistoryConfirmed(id) {
+  const item = state.history.find(w => w.id === id);
+  if (item && item.duoSessionId) {
+    if (!Array.isArray(state.dismissedDuoIds)) state.dismissedDuoIds = [];
+    if (!state.dismissedDuoIds.includes(item.duoSessionId)) state.dismissedDuoIds.push(item.duoSessionId);
+  }
   state.history = state.history.filter(w => w.id !== id);
   saveAndSync(); render();
 }
+// ---- Timed Workouts Module (Solo AMRAP/EMOM + Duo Relay/Plank Lock) ----
+let activeTimed = null;
+let timedTickInterval = null;
+let emomAnimRaf = null;
+let emomAnimState = { t: 0, lastTs: 0, poseKey: "plank" };
+let audioCtx = null;
+let wakeLockSentinel = null;
+let draftTimed = null;
+let draftTimedScope = "solo";
 
-// ---- Exercise Library Tab & Custom Exercises ----
-function renderLibraryListHTML() {
-  const all = getLibraryExercises();
-  const q = (ui.libQuery || "").toLowerCase().trim();
-  const filtered = all.filter(ex => {
-    if (ui.libLoc === "gym" && ex.loc !== "gym") return false;
-    if (ui.libLoc === "home" && ex.loc !== "home") return false;
-    if (ui.libLoc === "custom" && !ex.isCustom) return false;
-    if (ui.libMuscle !== "all" && ex.muscle !== ui.libMuscle && ex.sec !== ui.libMuscle) return false;
-    if (q && !(ex.name.toLowerCase().includes(q) || getMuscleLabelById(ex.muscle).toLowerCase().includes(q))) return false;
-    return true;
+function fmtMMSS(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+function playBeep(freq = 880, durMs = 110, vol = 0.14) {
+  if (!ui.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durMs / 1000);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + durMs / 1000);
+  } catch {}
+}
+
+function playVictorySound() {
+  playBeep(660, 120, 0.15);
+  setTimeout(() => playBeep(880, 130, 0.15), 140);
+  setTimeout(() => playBeep(1100, 260, 0.18), 290);
+  try { if (navigator.vibrate) navigator.vibrate([120, 70, 120, 70, 220]); } catch {}
+}
+
+async function requestWakeLock() {
+  try {
+    if ("wakeLock" in navigator) {
+      wakeLockSentinel = await navigator.wakeLock.request("screen");
+    }
+  } catch {}
+}
+
+function releaseWakeLock() {
+  try {
+    if (wakeLockSentinel) { wakeLockSentinel.release(); wakeLockSentinel = null; }
+  } catch {}
+}
+
+function stopEmomMiniAnimator() {
+  if (emomAnimRaf) { cancelAnimationFrame(emomAnimRaf); emomAnimRaf = null; }
+}
+
+function startEmomMiniAnimator(poseKey) {
+  stopEmomMiniAnimator();
+  emomAnimState.poseKey = EX_POSES[poseKey] ? poseKey : "plank";
+  emomAnimState.lastTs = performance.now();
+  const loop = now => {
+    const svg = document.getElementById("tmEmomSvg");
+    if (!svg || !activeTimed || activeTimed.engine !== "emom") { stopEmomMiniAnimator(); return; }
+    const dt = Math.min(0.05, (now - emomAnimState.lastTs) / 1000);
+    emomAnimState.lastTs = now;
+    if (!activeTimed.paused) emomAnimState.t = (emomAnimState.t + dt * 0.36) % 1;
+    const cyc = emomAnimState.t;
+    let u = 0;
+    if (cyc < 0.42) u = 0.5 - 0.5 * Math.cos((cyc / 0.42) * Math.PI);
+    else if (cyc < 0.56) u = 1;
+    else if (cyc < 0.92) u = 0.5 + 0.5 * Math.cos(((cyc - 0.56) / 0.36) * Math.PI);
+    const poseCfg = EX_POSES[emomAnimState.poseKey];
+    const pulse = 0.5 + 0.5 * Math.sin(cyc * Math.PI * 2 - Math.PI / 2);
+    svg.innerHTML = buildAnimatorFrameSVG(poseCfg, u, Math.max(u, pulse * 0.5));
+    emomAnimRaf = requestAnimationFrame(loop);
+  };
+  emomAnimRaf = requestAnimationFrame(loop);
+}
+
+function stopTimedSessionCleanup() {
+  clearInterval(timedTickInterval);
+  timedTickInterval = null;
+  stopEmomMiniAnimator();
+  releaseWakeLock();
+  activeTimed = null;
+}
+
+function getTimedBestRecord(workoutId, engine) {
+  const pool = [...(state.history || [])];
+  if (engine === "duo_relay" || engine === "duo_lock") {
+    (sharedData.duoSessions || []).forEach(ds => {
+      if (!pool.some(h => h.duoSessionId && h.duoSessionId === ds.duoSessionId)) pool.push(ds);
+    });
+  }
+  const matches = pool.filter(w => w.timedMeta && w.timedMeta.workoutId === workoutId);
+  if (!matches.length) return null;
+
+  if (engine === "amrap" || engine === "duo_relay") {
+    let best = null, bestScore = -1;
+    matches.forEach(m => {
+      const sc = (Number(m.timedMeta.rounds) || 0) * 10000 + (Number(m.timedMeta.extraReps) || 0);
+      if (sc > bestScore) { bestScore = sc; best = m.timedMeta; }
+    });
+    return best ? {
+      score: bestScore,
+      label: `${best.rounds} rund${best.extraReps ? ` + ${best.extraReps}` : ""}`
+    } : null;
+  }
+  if (engine === "duo_lock") {
+    let best = null, bestSec = Infinity;
+    matches.forEach(m => {
+      const sec = Number(m.timedMeta.elapsedSec) || 0;
+      if (sec > 0 && sec < bestSec) { bestSec = sec; best = m.timedMeta; }
+    });
+    return best ? { score: bestSec, label: fmtMMSS(bestSec) } : null;
+  }
+  return { score: matches.length, label: `${matches.length}× ukończono` };
+}
+
+function saveDuoTimedToCloud() {
+  localStorage.setItem("formaplan_shared_cache", JSON.stringify(sharedData));
+  if (!pairCode) return;
+  fetch(`${DB_URL}/pary/${encodeURIComponent(pairCode)}/shared/duoTimedWorkouts.json`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(sharedData.duoTimedWorkouts)
+  }).catch(() => {});
+}
+
+function pushDuoSessionToCloud(sessionObj) {
+  if (!Array.isArray(sharedData.duoSessions)) sharedData.duoSessions = [];
+  sharedData.duoSessions.unshift(sessionObj);
+  sharedData.duoSessions = sharedData.duoSessions.slice(0, 30);
+  localStorage.setItem("formaplan_shared_cache", JSON.stringify(sharedData));
+  if (!pairCode) return;
+  fetch(`${DB_URL}/pary/${encodeURIComponent(pairCode)}/shared/duoSessions.json`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(sharedData.duoSessions)
+  }).catch(() => {});
+}
+
+function syncIncomingDuoSessions() {
+  if (!Array.isArray(sharedData.duoSessions) || !sharedData.duoSessions.length) return;
+  const dismissed = new Set(state.dismissedDuoIds || []);
+  const existing = new Set((state.history || []).map(h => h.duoSessionId).filter(Boolean));
+  let added = 0;
+
+  sharedData.duoSessions.forEach(ds => {
+    if (!ds || !ds.duoSessionId) return;
+    if (existing.has(ds.duoSessionId) || dismissed.has(ds.duoSessionId)) return;
+    const mappedExercises = (ds.exercises || []).map(ex => ({
+      ...ex,
+      muscle: mapMuscleToActiveProfile(ex.muscle),
+      sec: ex.sec ? mapMuscleToActiveProfile(ex.sec) : ""
+    }));
+    state.history.unshift({
+      ...ds,
+      id: "w_duo_" + ds.duoSessionId,
+      exercises: mappedExercises
+    });
+    existing.add(ds.duoSessionId);
+    added++;
   });
 
-  if (!filtered.length) {
+  if (added > 0) {
+    state.history.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    saveAndSync();
+    showToast(`💞 Dodano wspólny trening Duo (${added}) do Twojej historii!`);
+  }
+}
+
+function describeTimedWorkout(w) {
+  if (w.engine === "amrap") {
+    const list = (w.items || []).map(it => `${it.reps}× ${it.name}`).join(" • ");
+    return `${w.durationMin} min AMRAP — ${list}`;
+  }
+  if (w.engine === "emom") {
+    const totalMin = Math.round(((w.rounds || 4) * (w.stations || []).length * (w.stationSec || 60)) / 60);
+    const list = (w.stations || []).map(st => st.mode === "time" ? `${st.workSec}s ${st.name}` : `${st.reps}× ${st.name}`).join(" • ");
+    return `${totalMin} min (${w.rounds} rund × ${(w.stations || []).length} st.) — ${list}`;
+  }
+  if (w.engine === "duo_relay") {
+    return `${w.durationMin} min Sztafeta — Łukasz (${(w.lukaszItems || []).length} ćw.) ⇄ Ania (${(w.aniaItems || []).length} ćw.)`;
+  }
+  if (w.engine === "duo_lock") {
+    const list = (w.targets || []).map(t => `${t.target}× ${t.name}`).join(" + ");
+    return `Zamek: ${w.lockExercise || "Deska"} • Cel: ${list}`;
+  }
+  return "";
+}
+
+function renderTimedCardHTML(w, scope) {
+  const best = getTimedBestRecord(w.id, w.engine);
+  const badgeTxt = w.engine === "amrap" ? "⏱️ AMRAP" : (w.engine === "emom" ? "⏱️ EMOM / Flow" : (w.engine === "duo_relay" ? "💞 Sztafeta Duo" : "🧱 Co-op na czas"));
+  return `
+    <div style="background:var(--card2);border:1px solid var(--border);border-radius:15px;padding:12px;margin-bottom:9px">
+      <div class="row-between" style="margin-bottom:5px;align-items:flex-start">
+        <div style="min-width:0">
+          <div style="font-weight:800;font-size:14.5px;line-height:1.25">${esc(w.name)}</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px">
+            <span class="badge ${scope === "duo" ? "partner" : ""}" style="font-size:10px;padding:2px 7px">${badgeTxt}</span>
+            ${best ? `<span class="badge green" style="font-size:10px;padding:2px 7px">🏆 Rekord: ${esc(best.label)}</span>` : ""}
+          </div>
+        </div>
+      </div>
+      <div class="small muted" style="margin-bottom:10px;line-height:1.4">${esc(describeTimedWorkout(w))}</div>
+      <div style="display:flex;gap:7px">
+        <button class="btn btn-primary btn-sm" style="flex:1" onclick="startTimedWorkout('${esc(w.id)}','${scope}')">${scope === "duo" ? "▶ Start razem" : "▶ Rozpocznij"}</button>
+        <button class="btn btn-ghost btn-sm" onclick="openTimedEditorModal('${esc(w.id)}','${scope}')">✏️ Edytuj</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderDuoTimedCardHTML() {
+  const list = (sharedData.duoTimedWorkouts && sharedData.duoTimedWorkouts.length) ? sharedData.duoTimedWorkouts : DEFAULT_DUO_TIMED;
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">⚡ Wspólne Treningi Czasowe (Duo)</div>
+          <div class="card-sub">Ćwiczycie razem na 1 telefonie • zapis dla obojga w Firebase</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="openTimedEditorModal(null,'duo')">➕ Nowy</button>
+      </div>
+      ${list.map(w => renderTimedCardHTML(w, "duo")).join("")}
+    </div>
+  `;
+}
+
+function renderTimedHubView() {
+  const soloList = state.timedWorkouts || [];
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">⏱️ Moje treningi czasowe</div>
+          <div class="card-sub">Zegar na żywo, sygnał dźwiękowy i rekordy</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openTimedEditorModal(null,'solo')">➕ Nowy</button>
+      </div>
+      ${soloList.length ? soloList.map(w => renderTimedCardHTML(w, "solo")).join("") : `<div class="muted small" style="text-align:center;padding:12px">Brak treningów czasowych. Kliknij <b>➕ Nowy</b>, aby dodać własny.</div>`}
+    </div>
+    ${renderDuoTimedCardHTML()}
+  `;
+}
+
+// ---- Start & Engine Loop for Timed Workouts ----
+function startTimedWorkout(id, scope) {
+  const list = scope === "duo" ? (sharedData.duoTimedWorkouts || DEFAULT_DUO_TIMED) : (state.timedWorkouts || []);
+  const w = list.find(x => x.id === id);
+  if (!w) return;
+  const cfg = JSON.parse(JSON.stringify(w));
+
+  clearInterval(timedTickInterval);
+  stopEmomMiniAnimator();
+
+  activeTimed = {
+    scope,
+    config: cfg,
+    engine: cfg.engine,
+    startedAt: Date.now(),
+    prepSec: 3,
+    paused: false,
+    elapsedSec: 0,
+    totalSec: cfg.engine === "amrap" || cfg.engine === "duo_relay"
+      ? Math.max(60, (Number(cfg.durationMin) || 15) * 60)
+      : (cfg.engine === "emom" ? Math.max(1, (cfg.rounds || 4) * (cfg.stations || []).length * (cfg.stationSec || 60)) : 0),
+    rounds: 0,
+    extraReps: 0,
+    // EMOM tracking
+    curStationIdx: 0,
+    curPhase: "work",
+    // Duo relay tracking
+    activeTurn: APP_CONFIG.userKey,
+    lukaszRounds: 0,
+    aniaRounds: 0,
+    // Duo plank lock tracking
+    lockHolder: "none",
+    lockLSec: 0,
+    lockASec: 0,
+    targetCounts: (cfg.targets || []).map(() => 0),
+    completedAuto: false,
+    lastBeepSec: -1
+  };
+
+  state.liveStatus = {
+    active: true,
+    workoutName: cfg.name,
+    loc: cfg.loc || "home",
+    startedAt: Date.now()
+  };
+  saveAndSync();
+  requestWakeLock();
+  playBeep(660, 100, 0.14);
+
+  ui.tab = "plan";
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  const pBtn = document.getElementById("nav-plan");
+  if (pBtn) pBtn.classList.add("active");
+
+  timedTickInterval = setInterval(tickTimedWorkout, 1000);
+  render();
+}
+
+function tickTimedWorkout() {
+  if (!activeTimed || activeTimed.paused) return;
+
+  // 3-2-1 prep countdown
+  if (activeTimed.prepSec > 0) {
+    activeTimed.prepSec--;
+    if (activeTimed.prepSec > 0) {
+      playBeep(660, 90, 0.13);
+      const el = document.getElementById("tmPrepNum");
+      if (el) el.textContent = String(activeTimed.prepSec);
+    } else {
+      playBeep(1040, 220, 0.18);
+      try { if (navigator.vibrate) navigator.vibrate(140); } catch {}
+      render();
+    }
+    return;
+  }
+
+  activeTimed.elapsedSec++;
+  const eng = activeTimed.engine;
+
+  if (eng === "amrap" || eng === "duo_relay") {
+    const rem = Math.max(0, activeTimed.totalSec - activeTimed.elapsedSec);
+    if (rem <= 3 && rem > 0) playBeep(740, 90, 0.14);
+    const clk = document.getElementById("tmClock");
+    if (clk) clk.textContent = fmtMMSS(rem);
+    const pf = document.getElementById("tmProgFill");
+    if (pf) pf.style.width = `${Math.min(100, Math.round((activeTimed.elapsedSec / Math.max(1, activeTimed.totalSec)) * 100))}%`;
+    if (rem <= 0) {
+      activeTimed.paused = true;
+      playVictorySound();
+      openFinishTimedModal();
+    }
+    return;
+  }
+
+  if (eng === "emom") {
+    const stLen = Math.max(1, (activeTimed.config.stations || []).length);
+    const stSec = Math.max(15, Number(activeTimed.config.stationSec) || 60);
+    if (activeTimed.elapsedSec >= activeTimed.totalSec) {
+      activeTimed.paused = true;
+      playVictorySound();
+      openFinishTimedModal();
+      return;
+    }
+    const slotIdx = Math.floor(activeTimed.elapsedSec / stSec);
+    const inSlot = activeTimed.elapsedSec % stSec;
+    const remInSlot = stSec - inSlot;
+    const stIdx = slotIdx % stLen;
+    const stObj = activeTimed.config.stations[stIdx];
+    const isTimeMode = stObj && stObj.mode === "time";
+    const workSec = isTimeMode ? Math.min(stSec, Math.max(5, Number(stObj.workSec) || 40)) : stSec;
+    const newPhase = (isTimeMode && inSlot >= workSec) ? "rest" : "work";
+
+    if (remInSlot <= 3 && remInSlot > 0) playBeep(720, 80, 0.12);
+    else if (isTimeMode && inSlot === workSec) {
+      playBeep(520, 180, 0.16);
+      try { if (navigator.vibrate) navigator.vibrate(100); } catch {}
+    }
+
+    if (stIdx !== activeTimed.curStationIdx || newPhase !== activeTimed.curPhase || inSlot === 0) {
+      if (inSlot === 0) {
+        playBeep(980, 180, 0.16);
+        try { if (navigator.vibrate) navigator.vibrate([100, 60, 100]); } catch {}
+      }
+      activeTimed.curStationIdx = stIdx;
+      activeTimed.curPhase = newPhase;
+      render();
+      return;
+    }
+
+    const displayRem = (isTimeMode && newPhase === "work") ? (workSec - inSlot) : remInSlot;
+    const clk = document.getElementById("tmClock");
+    if (clk) clk.textContent = fmtMMSS(displayRem);
+    const pf = document.getElementById("tmProgFill");
+    if (pf) pf.style.width = `${Math.min(100, Math.round((activeTimed.elapsedSec / Math.max(1, activeTimed.totalSec)) * 100))}%`;
+    const nxt = document.getElementById("tmNextIn");
+    if (nxt) nxt.textContent = `${remInSlot} s`;
+    return;
+  }
+
+  if (eng === "duo_lock") {
+    if (activeTimed.lockHolder === "lukasz") activeTimed.lockLSec++;
+    else if (activeTimed.lockHolder === "ania") activeTimed.lockASec++;
+    const clk = document.getElementById("tmClock");
+    if (clk) clk.textContent = fmtMMSS(activeTimed.elapsedSec);
+    const elL = document.getElementById("tmLockL");
+    if (elL) elL.textContent = fmtMMSS(activeTimed.lockLSec);
+    const elA = document.getElementById("tmLockA");
+    if (elA) elA.textContent = fmtMMSS(activeTimed.lockASec);
+  }
+}
+
+function toggleTimedPause() {
+  if (!activeTimed) return;
+  activeTimed.paused = !activeTimed.paused;
+  render();
+}
+
+function toggleTimedSound() {
+  ui.soundOn = !ui.soundOn;
+  if (ui.soundOn) playBeep(880, 80, 0.12);
+  render();
+}
+
+function skipTimedPrep() {
+  if (!activeTimed) return;
+  activeTimed.prepSec = 0;
+  playBeep(1040, 180, 0.16);
+  render();
+}
+
+function addAmrapRound(delta) {
+  if (!activeTimed) return;
+  activeTimed.rounds = Math.max(0, activeTimed.rounds + delta);
+  if (delta > 0) {
+    playBeep(960, 100, 0.14);
+    try { if (navigator.vibrate) navigator.vibrate(50); } catch {}
+  }
+  render();
+}
+
+function switchRelayRound(delta) {
+  if (!activeTimed) return;
+  if (delta > 0) {
+    if (activeTimed.activeTurn === "lukasz") activeTimed.lukaszRounds++;
+    else activeTimed.aniaRounds++;
+    activeTimed.rounds = activeTimed.lukaszRounds + activeTimed.aniaRounds;
+    activeTimed.activeTurn = activeTimed.activeTurn === "lukasz" ? "ania" : "lukasz";
+    playBeep(980, 130, 0.15);
+    try { if (navigator.vibrate) navigator.vibrate(70); } catch {}
+  } else if (activeTimed.rounds > 0) {
+    activeTimed.activeTurn = activeTimed.activeTurn === "lukasz" ? "ania" : "lukasz";
+    if (activeTimed.activeTurn === "lukasz" && activeTimed.lukaszRounds > 0) activeTimed.lukaszRounds--;
+    else if (activeTimed.activeTurn === "ania" && activeTimed.aniaRounds > 0) activeTimed.aniaRounds--;
+    activeTimed.rounds = activeTimed.lukaszRounds + activeTimed.aniaRounds;
+  }
+  render();
+}
+
+function setRelayTurnManual(who) {
+  if (!activeTimed) return;
+  activeTimed.activeTurn = who;
+  render();
+}
+
+function setLockHolder(who) {
+  if (!activeTimed) return;
+  activeTimed.lockHolder = who;
+  playBeep(who === "none" ? 480 : 840, 90, 0.12);
+  render();
+}
+
+function addLockTargetReps(tIdx, delta) {
+  if (!activeTimed) return;
+  if (delta > 0 && activeTimed.config.strictLock !== false && activeTimed.lockHolder === "none") {
+    showToast(`🧱 Ktoś musi trzymać: ${activeTimed.config.lockExercise || "Deska"}!`);
+    playBeep(320, 110, 0.12);
+    return;
+  }
+  const tar = activeTimed.config.targets[tIdx];
+  if (!tar) return;
+  activeTimed.targetCounts[tIdx] = Math.max(0, (activeTimed.targetCounts[tIdx] || 0) + delta);
+  if (delta > 0) playBeep(880, 65, 0.1);
+  render();
+
+  const allDone = activeTimed.config.targets.every((t, i) => (activeTimed.targetCounts[i] || 0) >= (Number(t.target) || 1));
+  if (allDone && !activeTimed.completedAuto) {
+    activeTimed.completedAuto = true;
+    activeTimed.paused = true;
+    playVictorySound();
+    openFinishTimedModal();
+  }
+}
+
+function jumpEmomStation(dir) {
+  if (!activeTimed || activeTimed.engine !== "emom") return;
+  const stSec = Math.max(15, Number(activeTimed.config.stationSec) || 60);
+  const curSlot = Math.floor(activeTimed.elapsedSec / stSec);
+  const nextSlot = Math.max(0, curSlot + dir);
+  activeTimed.elapsedSec = Math.min(activeTimed.totalSec - 1, nextSlot * stSec);
+  const stLen = Math.max(1, (activeTimed.config.stations || []).length);
+  activeTimed.curStationIdx = nextSlot % stLen;
+  activeTimed.curPhase = "work";
+  render();
+}
+
+function cancelTimedConfirmed() {
+  stopTimedSessionCleanup();
+  state.liveStatus = { active: false };
+  saveAndSync();
+  render();
+}
+
+function renderActiveTimedView() {
+  const at = activeTimed;
+  if (!at) return "";
+  const cfg = at.config;
+  const topControls = `
+    <div class="row-between" style="margin-bottom:10px">
+      <div style="min-width:0">
+        <div style="font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(cfg.name)}</div>
+        <div class="small muted">${wakeLockSentinel ? "☀️ Ekran aktywny • " : ""}${at.paused ? "⏸ Wstrzymano" : "🔴 Na żywo"}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button class="icon-btn" title="Dźwięk" onclick="toggleTimedSound()">${ui.soundOn ? "🔊" : "🔇"}</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleTimedPause()">${at.paused ? "▶ Wznów" : "⏸ Pauza"}</button>
+        <button class="btn btn-green btn-sm" onclick="openFinishTimedModal()">Zakończ</button>
+      </div>
+    </div>
+  `;
+
+  if (at.prepSec > 0) {
     return `
-      <div class="card" style="text-align:center;padding:24px 14px">
-        <div style="font-size:34px;margin-bottom:6px">🔍</div>
-        <div class="card-title">Brak pasujących ćwiczeń</div>
-        <div class="muted small" style="margin:4px 0 12px">Zmień filtry albo dodaj własne ćwiczenie do bazy.</div>
-        <button class="btn btn-primary btn-sm" onclick="openCustomExerciseModal(null)">➕ Dodaj własne ćwiczenie</button>
+      ${topControls}
+      <div class="timed-hero" style="padding:36px 16px">
+        <div class="badge" style="font-size:12px;margin-bottom:8px">PRZYGOTUJ SIĘ</div>
+        <div id="tmPrepNum" class="timed-clock" style="font-size:86px;color:var(--accent)">${at.prepSec}</div>
+        <div class="muted small" style="margin-bottom:16px">Startujemy za chwilę...</div>
+        <button class="btn btn-primary btn-sm" onclick="skipTimedPrep()">Start teraz ▶</button>
+      </div>
+      <button class="btn btn-danger btn-full" onclick="askConfirm('Anulować trening?','Trening czasowy nie zostanie zapisany.','cancelTimedConfirmed()')">Anuluj</button>
+    `;
+  }
+
+  // ---- ENGINE 1: AMRAP (e.g. Cindy) ----
+  if (at.engine === "amrap") {
+    const rem = Math.max(0, at.totalSec - at.elapsedSec);
+    const pct = Math.min(100, Math.round((at.elapsedSec / Math.max(1, at.totalSec)) * 100));
+    const best = getTimedBestRecord(cfg.id, "amrap");
+    return `
+      ${topControls}
+      <div class="timed-hero">
+        <div class="row-between" style="justify-content:center;gap:8px;margin-bottom:4px">
+          <span class="badge">⏱️ AMRAP • ${cfg.durationMin} min</span>
+          ${best ? `<span class="badge green">🏆 Rekord: ${esc(best.label)}</span>` : ""}
+        </div>
+        <div id="tmClock" class="timed-clock">${fmtMMSS(rem)}</div>
+        <div class="pbar" style="height:8px;margin:8px 0 12px"><div id="tmProgFill" class="pbar-fill" style="width:${pct}%"></div></div>
+        <div class="stat-grid" style="grid-template-columns:1fr 1fr">
+          <div class="stat-box"><div class="stat-box-val" style="font-size:26px;color:var(--accent)">${at.rounds}</div><div class="stat-box-lbl">Ukończone rundy</div></div>
+          <div class="stat-box"><div class="stat-box-val" style="font-size:22px;color:var(--green)">${at.rounds * (cfg.items || []).reduce((s, x) => s + (Number(x.reps) || 0), 0)}</div><div class="stat-box-lbl">Powtórzeń łącznie</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:6px">1 runda do wykonania:</div>
+        ${(cfg.items || []).map(it => `
+          <div class="ex-item">
+            <div style="min-width:0;flex:1;cursor:pointer" onclick="openExerciseDetailByName('${jsEsc(it.name)}','${jsEsc(it.muscle)}','${jsEsc(it.sec || "")}','${jsEsc(it.anim || "")}')">
+              <div class="ex-name"><span style="color:var(--accent);font-weight:900">${it.reps}×</span> ${esc(it.name)}</div>
+              <div class="ex-meta">Dotychczas zrobione: <b>${at.rounds * (Number(it.reps) || 0)}</b></div>
+            </div>
+            <button class="ex-info-btn" onclick="openExerciseDetailByName('${jsEsc(it.name)}','${jsEsc(it.muscle)}','${jsEsc(it.sec || "")}','${jsEsc(it.anim || "")}')">i</button>
+          </div>
+        `).join("")}
+      </div>
+
+      <div style="display:grid;grid-template-columns:64px 1fr;gap:8px;margin-bottom:10px">
+        <button class="btn btn-ghost" style="font-size:18px;font-weight:900" onclick="addAmrapRound(-1)">−1</button>
+        <button class="timed-big-btn btn-primary" onclick="addAmrapRound(1)">+1 RUNDA ✓</button>
+      </div>
+      <button class="btn btn-danger btn-full btn-sm" onclick="askConfirm('Anulować trening?','Trening nie zostanie zapisany.','cancelTimedConfirmed()')">Anuluj trening</button>
+    `;
+  }
+
+  // ---- ENGINE 2: EMOM / FLOW ----
+  if (at.engine === "emom") {
+    const stations = cfg.stations || [];
+    const stLen = Math.max(1, stations.length);
+    const stSec = Math.max(15, Number(cfg.stationSec) || 60);
+    const slotIdx = Math.floor(at.elapsedSec / stSec);
+    const inSlot = at.elapsedSec % stSec;
+    const remInSlot = stSec - inSlot;
+    const stIdx = slotIdx % stLen;
+    const curRound = Math.min(cfg.rounds || 4, Math.floor(slotIdx / stLen) + 1);
+    const st = stations[stIdx] || { name: "Stacja", mode: "time", workSec: 40, reps: 10, muscle: "mobilnosc" };
+    const nextSt = stations[(slotIdx + 1) % stLen];
+    const isLastSlot = (slotIdx + 1) >= (cfg.rounds || 4) * stLen;
+    const isTimeMode = st.mode === "time";
+    const workSec = isTimeMode ? Math.min(stSec, Math.max(5, Number(st.workSec) || 40)) : stSec;
+    const isRest = isTimeMode && inSlot >= workSec;
+    const displayRem = (isTimeMode && !isRest) ? (workSec - inSlot) : remInSlot;
+    const pct = Math.min(100, Math.round((at.elapsedSec / Math.max(1, at.totalSec)) * 100));
+    const guide = getExerciseGuide(st);
+
+    setTimeout(() => startEmomMiniAnimator(guide ? guide.anim : "plank"), 20);
+
+    return `
+      ${topControls}
+      <div class="timed-hero ${isRest ? "rest-phase" : ""}">
+        <div class="row-between" style="justify-content:center;gap:8px;margin-bottom:4px">
+          <span class="badge ${isRest ? "green" : ""}">${isRest ? "🌿 ODPOCZYNEK" : (isTimeMode ? "🔥 PRACA NA CZAS" : "✨ WYKONAJ I ODPOCZNIJ")}</span>
+          <span class="badge">Runda ${curRound}/${cfg.rounds || 4} • Stacja ${stIdx + 1}/${stLen}</span>
+        </div>
+        <div id="tmClock" class="timed-clock">${fmtMMSS(displayRem)}</div>
+        <div class="pbar" style="height:8px;margin:8px 0 6px"><div id="tmProgFill" class="pbar-fill" style="width:${pct}%"></div></div>
+        <div class="small muted">Łącznie: ${fmtMMSS(at.elapsedSec)} / ${fmtMMSS(at.totalSec)}</div>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="margin-bottom:6px">
+          <div style="min-width:0">
+            <div class="card-title" style="font-size:16px">${esc(st.name)}</div>
+            <div class="small" style="color:var(--accent);font-weight:800;margin-top:2px">
+              ${isTimeMode ? `Praca: ${workSec} s • Przerwa: ${Math.max(0, stSec - workSec)} s` : `Cel w tej minucie: ${st.reps} powtórzeń (reszta = przerwa)`}
+            </div>
+          </div>
+          <button class="ex-info-btn" onclick="openExerciseDetailByName('${jsEsc(st.name)}','${jsEsc(st.muscle)}','${jsEsc(st.sec || "")}','${jsEsc(st.anim || "")}')">i</button>
+        </div>
+        <div class="ex-stage-box" style="margin-bottom:8px;padding:6px">
+          <svg id="tmEmomSvg" viewBox="0 0 280 185" class="ex-stage-svg" style="max-height:155px"></svg>
+        </div>
+        <div class="row-between small" style="background:var(--card2);padding:8px 11px;border-radius:11px;border:1px solid var(--border)">
+          <span>${isLastSlot ? "🏁 Ostatnia stacja treningu!" : `Za chwilę (za <b id="tmNextIn">${remInSlot} s</b>): <b>${esc(nextSt.name)}</b>`}</span>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+        <button class="btn btn-ghost btn-sm" onclick="jumpEmomStation(-1)">⏮ Poprzednia</button>
+        <button class="btn btn-ghost btn-sm" onclick="jumpEmomStation(1)">Następna ⏭</button>
+      </div>
+      <button class="btn btn-danger btn-full btn-sm" onclick="askConfirm('Anulować trening?','Trening nie zostanie zapisany.','cancelTimedConfirmed()')">Anuluj trening</button>
+    `;
+  }
+
+  // ---- ENGINE 3: DUO RELAY (Sztafeta) ----
+  if (at.engine === "duo_relay") {
+    const rem = Math.max(0, at.totalSec - at.elapsedSec);
+    const pct = Math.min(100, Math.round((at.elapsedSec / Math.max(1, at.totalSec)) * 100));
+    const isLukasz = at.activeTurn === "lukasz";
+    const curItems = isLukasz ? (cfg.lukaszItems || []) : (cfg.aniaItems || []);
+    const best = getTimedBestRecord(cfg.id, "duo_relay");
+
+    return `
+      ${topControls}
+      <div class="timed-hero ${isLukasz ? "turn-lukasz" : "turn-ania"}">
+        <div class="row-between" style="justify-content:center;gap:6px;margin-bottom:4px">
+          <span class="badge partner">💞 SZTAFETA DUO</span>
+          ${best ? `<span class="badge green">🏆 Rekord: ${esc(best.label)}</span>` : ""}
+        </div>
+        <div id="tmClock" class="timed-clock">${fmtMMSS(rem)}</div>
+        <div class="pbar" style="height:8px;margin:8px 0 10px"><div id="tmProgFill" class="pbar-fill" style="width:${pct}%"></div></div>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-box-val" style="color:var(--green)">${at.rounds}</div><div class="stat-box-lbl">Razem rund</div></div>
+          <div class="stat-box"><div class="stat-box-val" style="color:#38bdf8">${at.lukaszRounds}</div><div class="stat-box-lbl">Łukasz</div></div>
+          <div class="stat-box"><div class="stat-box-val" style="color:#ec4899">${at.aniaRounds}</div><div class="stat-box-lbl">Ania</div></div>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:${isLukasz ? "#38bdf8" : "#ec4899"}">
+        <div class="row-between" style="margin-bottom:8px">
+          <div>
+            <div class="card-title" style="color:${isLukasz ? "#38bdf8" : "#ec4899"};font-size:16px">🔥 TERAZ ĆWICZY: ${isLukasz ? "ŁUKASZ" : "ANIA"}</div>
+            <div class="small muted">${isLukasz ? "Ania odpoczywa i dopinguje!" : "Łukasz odpoczywa i dopinguje!"}</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="setRelayTurnManual('${isLukasz ? "ania" : "lukasz"}')">⇄ Zmień</button>
+        </div>
+        ${curItems.map(it => `
+          <div class="ex-item">
+            <div style="min-width:0;flex:1;cursor:pointer" onclick="openExerciseDetailByName('${jsEsc(it.name)}','${jsEsc(it.muscle)}','${jsEsc(it.sec || "")}','${jsEsc(it.anim || "")}')">
+              <div class="ex-name"><span style="color:${isLukasz ? "#38bdf8" : "#ec4899"};font-weight:900">${it.reps}×</span> ${esc(it.name)}</div>
+            </div>
+            <button class="ex-info-btn" onclick="openExerciseDetailByName('${jsEsc(it.name)}','${jsEsc(it.muscle)}','${jsEsc(it.sec || "")}','${jsEsc(it.anim || "")}')">i</button>
+          </div>
+        `).join("")}
+      </div>
+
+      <div style="display:grid;grid-template-columns:64px 1fr;gap:8px;margin-bottom:10px">
+        <button class="btn btn-ghost" style="font-size:18px;font-weight:900" onclick="switchRelayRound(-1)">−1</button>
+        <button class="timed-big-btn btn-primary" style="background:linear-gradient(135deg,${isLukasz ? "#38bdf8,#0284c7" : "#f472b6,#db2777"});color:#fff" onclick="switchRelayRound(1)">+1 RUNDA → ZMIANA! 🔄</button>
+      </div>
+      <button class="btn btn-danger btn-full btn-sm" onclick="askConfirm('Anulować trening?','Wspólny trening nie zostanie zapisany.','cancelTimedConfirmed()')">Anuluj trening</button>
+    `;
+  }
+
+  // ---- ENGINE 4: DUO PLANK LOCK (Zamek z Deski) ----
+  if (at.engine === "duo_lock") {
+    const strict = cfg.strictLock !== false;
+    const locked = strict && at.lockHolder === "none";
+    const steps = (Array.isArray(cfg.steps) && cfg.steps.length) ? cfg.steps : [5, 10, 15];
+    const best = getTimedBestRecord(cfg.id, "duo_lock");
+
+    return `
+      ${topControls}
+      <div class="timed-hero ${at.lockHolder === "lukasz" ? "turn-lukasz" : (at.lockHolder === "ania" ? "turn-ania" : "")}">
+        <div class="row-between" style="justify-content:center;gap:6px;margin-bottom:4px">
+          <span class="badge partner">🧱 ${esc(cfg.lockExercise || "Deska")} = ZAMEK</span>
+          ${best ? `<span class="badge green">🏆 Rekord: ${esc(best.label)}</span>` : ""}
+        </div>
+        <div id="tmClock" class="timed-clock">${fmtMMSS(at.elapsedSec)}</div>
+        <div class="stat-grid" style="grid-template-columns:1fr 1fr;margin-top:8px">
+          <div class="stat-box"><div id="tmLockL" class="stat-box-val" style="color:#38bdf8">${fmtMMSS(at.lockLSec)}</div><div class="stat-box-lbl">🧱 Łukasz w zamku</div></div>
+          <div class="stat-box"><div id="tmLockA" class="stat-box-val" style="color:#ec4899">${fmtMMSS(at.lockASec)}</div><div class="stat-box-lbl">🧱 Ania w zamku</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px">Kto teraz trzyma: ${esc(cfg.lockExercise || "Deskę")}?</div>
+        <div class="lock-grid">
+          <button class="lock-btn ${at.lockHolder === "lukasz" ? "active-l" : ""}" onclick="setLockHolder('lukasz')">🧱 Łukasz trzyma<br><span class="small muted" style="font-weight:600">Ania nabija powt.</span></button>
+          <button class="lock-btn ${at.lockHolder === "ania" ? "active-a" : ""}" onclick="setLockHolder('ania')">🧱 Ania trzyma<br><span class="small muted" style="font-weight:600">Łukasz nabija powt.</span></button>
+        </div>
+        <button class="lock-btn ${at.lockHolder === "none" ? "active-none" : ""}" style="width:100%" onclick="setLockHolder('none')">⏸ Przerwa — nikt nie trzyma ${strict ? "(liczniki zablokowane)" : ""}</button>
+      </div>
+
+      ${(cfg.targets || []).map((tar, tIdx) => {
+        const cur = at.targetCounts[tIdx] || 0;
+        const goal = Math.max(1, Number(tar.target) || 100);
+        const pct = Math.min(100, Math.round((cur / goal) * 100));
+        const done = cur >= goal;
+        return `
+          <div class="card" style="${done ? "border-color:var(--green)" : ""}">
+            <div class="row-between">
+              <div class="card-title">${done ? "✅ " : ""}${esc(tar.name)}</div>
+              <div style="font-weight:900;font-size:16px;color:${done ? "var(--green)" : "var(--accent)"}">${cur} / ${goal}</div>
+            </div>
+            <div class="pbar" style="height:10px"><div class="pbar-fill" style="width:${pct}%"></div></div>
+            <div class="rep-add-row">
+              <button class="rep-add-btn" onclick="addLockTargetReps(${tIdx}, -${steps[0]})">−${steps[0]}</button>
+              ${steps.slice(0, 3).map(st => `<button class="rep-add-btn ${locked ? "locked" : ""}" onclick="addLockTargetReps(${tIdx}, ${st})">+${st}</button>`).join("")}
+            </div>
+          </div>
+        `;
+      }).join("")}
+
+      <button class="btn btn-danger btn-full btn-sm" onclick="askConfirm('Anulować trening?','Wspólny trening nie zostanie zapisany.','cancelTimedConfirmed()')">Anuluj trening</button>
+    `;
+  }
+  return "";
+}
+
+// ---- Finish Timed Workout Modal & Save ----
+function openFinishTimedModal() {
+  if (!activeTimed) return;
+  activeTimed.paused = true;
+  const at = activeTimed, cfg = at.config;
+  const isAmrapLike = at.engine === "amrap" || at.engine === "duo_relay";
+
+  let statsHTML = "";
+  if (at.engine === "amrap") {
+    statsHTML = `
+      <div class="stat-grid" style="margin-bottom:12px">
+        <div class="stat-box"><div class="stat-box-val" style="color:var(--accent)">${at.rounds}</div><div class="stat-box-lbl">Pełne rundy</div></div>
+        <div class="stat-box"><div class="stat-box-val">${fmtMMSS(at.elapsedSec)}</div><div class="stat-box-lbl">Czas</div></div>
+        <div class="stat-box"><div class="stat-box-val" style="color:var(--green)">${at.rounds * (cfg.items || []).reduce((s, x) => s + (Number(x.reps) || 0), 0)}</div><div class="stat-box-lbl">Powt. łącznie</div></div>
+      </div>
+    `;
+  } else if (at.engine === "emom") {
+    const stSec = Math.max(15, Number(cfg.stationSec) || 60);
+    const doneSlots = Math.min((cfg.rounds || 4) * (cfg.stations || []).length, Math.max(1, Math.round(at.elapsedSec / stSec)));
+    statsHTML = `
+      <div class="stat-grid" style="margin-bottom:12px">
+        <div class="stat-box"><div class="stat-box-val" style="color:var(--accent)">${doneSlots}</div><div class="stat-box-lbl">Stacje</div></div>
+        <div class="stat-box"><div class="stat-box-val">${fmtMMSS(at.elapsedSec)}</div><div class="stat-box-lbl">Czas</div></div>
+        <div class="stat-box"><div class="stat-box-val" style="color:var(--green)">✓</div><div class="stat-box-lbl">Ukończono</div></div>
+      </div>
+    `;
+  } else if (at.engine === "duo_relay") {
+    statsHTML = `
+      <div class="stat-grid" style="margin-bottom:12px">
+        <div class="stat-box"><div class="stat-box-val" style="color:var(--green)">${at.rounds}</div><div class="stat-box-lbl">Rundy pary</div></div>
+        <div class="stat-box"><div class="stat-box-val" style="color:#38bdf8">${at.lukaszRounds}</div><div class="stat-box-lbl">Łukasz</div></div>
+        <div class="stat-box"><div class="stat-box-val" style="color:#ec4899">${at.aniaRounds}</div><div class="stat-box-lbl">Ania</div></div>
+      </div>
+    `;
+  } else if (at.engine === "duo_lock") {
+    statsHTML = `
+      <div class="stat-grid" style="margin-bottom:12px">
+        <div class="stat-box"><div class="stat-box-val" style="color:var(--green)">${fmtMMSS(at.elapsedSec)}</div><div class="stat-box-lbl">Łączny czas</div></div>
+        <div class="stat-box"><div class="stat-box-val" style="color:#38bdf8">${fmtMMSS(at.lockLSec)}</div><div class="stat-box-lbl">Zamek Łukasz</div></div>
+        <div class="stat-box"><div class="stat-box-val" style="color:#ec4899">${fmtMMSS(at.lockASec)}</div><div class="stat-box-lbl">Zamek Ania</div></div>
       </div>
     `;
   }
 
-  return filtered.map(ex => {
-    const primLbl = getMuscleLabelById(ex.muscle);
-    const secLbl = ex.sec ? getMuscleLabelById(ex.sec) : "";
-    return `
-      <div class="lib-card">
-        <div style="min-width:0;flex:1;cursor:pointer" onclick="openExerciseDetailModal('library','${esc(ex.id)}',0)">
-          <div class="ex-name">${esc(ex.name)}</div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px">
-            <span class="badge" style="font-size:10px;padding:2px 7px">${esc(primLbl)}</span>
-            ${secLbl ? `<span class="badge green" style="font-size:10px;padding:2px 7px">+${esc(secLbl)}</span>` : ""}
-            <span class="muted" style="font-size:11px;font-weight:600">${ex.loc === "home" ? "🏠 Dom" : "🏋️ Sił."} • ${ex.sets}×${esc(ex.reps)}</span>
-            ${ex.isCustom ? `<span class="badge partner" style="font-size:10px;padding:2px 7px">⭐ Własne</span>` : ""}
-          </div>
-        </div>
-        <div style="display:flex;gap:5px;flex-shrink:0;align-items:center">
-          <button class="ex-info-btn" title="Animacja i technika" onclick="openExerciseDetailModal('library','${esc(ex.id)}',0)">i</button>
-          <button class="btn btn-ghost btn-sm" style="padding:6px 9px" title="Dodaj do treningu" onclick="openAddLibraryExToPlanModal('${esc(ex.id)}')">+ Plan</button>
-          ${ex.isCustom ? `<button class="icon-btn" style="width:30px;height:30px;font-size:12px" title="Edytuj" onclick="openCustomExerciseModal('${esc(ex.id)}')">✏️</button>` : ""}
-        </div>
+  openModal(`
+    <div style="text-align:center;padding:4px 0 10px">
+      <div style="font-size:38px;margin-bottom:4px">${at.scope === "duo" ? "💞" : "⏱️"}</div>
+      <div class="card-title" style="font-size:18px">Zakończyć: ${esc(cfg.name)}?</div>
+      <div class="muted small">${at.scope === "duo" ? "Wynik zapisze się u Ciebie oraz wyśle do historii partnera w Firebase!" : "Zapisz wynik w Historii i sprawdź, czy padł nowy rekord."}</div>
+    </div>
+    ${statsHTML}
+    ${isAmrapLike ? `
+      <div class="field">
+        <label>Dodatkowe powtórzenia z niepełnej rundy (opcjonalnie)</label>
+        <input type="number" min="0" class="text-input" id="tmExtraReps" value="${at.extraReps || 0}" />
       </div>
-    `;
-  }).join("");
+    ` : ""}
+    <div class="field">
+      <label>Notatka z treningu (opcjonalnie)</label>
+      <input class="text-input" id="tmNoteInput" placeholder="np. równe tempo, następnym razem +1 runda!" />
+    </div>
+    <button class="btn btn-green btn-full" style="margin-bottom:8px" onclick="confirmSaveTimedWorkout()">✅ Zapisz trening</button>
+    <button class="btn btn-ghost btn-full" onclick="closeModal();if(activeTimed){activeTimed.paused=false;render();}">Wróć do zegara</button>
+  `);
 }
 
-function updateLibrarySearch(val) {
-  ui.libQuery = val;
-  const el = document.getElementById("libraryList");
+function confirmSaveTimedWorkout() {
+  if (!activeTimed) return;
+  const at = activeTimed, cfg = at.config;
+  const extraEl = document.getElementById("tmExtraReps");
+  const extraReps = extraEl ? Math.max(0, Number(extraEl.value) || 0) : 0;
+  const note = (document.getElementById("tmNoteInput")?.value || "").trim();
+  const prevBest = getTimedBestRecord(cfg.id, at.engine);
+
+  let isPR = 0;
+  let summaryText = "";
+  let detailsLines = [];
+  let equivExercises = [];
+  let setsDone = 0;
+
+  if (at.engine === "amrap") {
+    const score = at.rounds * 10000 + extraReps;
+    if (!prevBest || score > prevBest.score) isPR = at.rounds > 0 ? 1 : 0;
+    summaryText = `${at.rounds} rund${extraReps ? ` + ${extraReps} powt.` : ""} • ${fmtMMSS(at.elapsedSec)}`;
+    const eqSets = Math.min(4, Math.max(1, Math.round(at.rounds / 3)));
+    (cfg.items || []).forEach(it => {
+      const tot = at.rounds * (Number(it.reps) || 0);
+      detailsLines.push(`${it.name}: ${tot} powt. (${at.rounds} × ${it.reps})`);
+      equivExercises.push({
+        name: it.name, muscle: mapMuscleToActiveProfile(it.muscle), sec: it.sec ? mapMuscleToActiveProfile(it.sec) : "",
+        sets: Array.from({ length: eqSets }, () => ({ weight: 0, reps: Number(it.reps) || 10, done: true }))
+      });
+      setsDone += eqSets;
+    });
+  } else if (at.engine === "emom") {
+    const stSec = Math.max(15, Number(cfg.stationSec) || 60);
+    const doneSlots = Math.min((cfg.rounds || 4) * (cfg.stations || []).length, Math.max(1, Math.round(at.elapsedSec / stSec)));
+    const doneRounds = Math.max(1, Math.round(doneSlots / Math.max(1, (cfg.stations || []).length)));
+    summaryText = `${doneRounds} rund (${doneSlots} st.) • ${fmtMMSS(at.elapsedSec)}`;
+    (cfg.stations || []).forEach(st => {
+      detailsLines.push(`${st.name}: ${st.mode === "time" ? `${st.workSec} s` : `${st.reps} powt.`} × ${doneRounds}`);
+      const sCnt = Math.min(4, doneRounds);
+      equivExercises.push({
+        name: st.name, muscle: mapMuscleToActiveProfile(st.muscle), sec: st.sec ? mapMuscleToActiveProfile(st.sec) : "",
+        sets: Array.from({ length: sCnt }, () => ({ weight: 0, reps: st.mode === "time" ? (Number(st.workSec) || 40) : (Number(st.reps) || 10), done: true }))
+      });
+      setsDone += sCnt;
+    });
+  } else if (at.engine === "duo_relay") {
+    const score = at.rounds * 10000 + extraReps;
+    if (!prevBest || score > prevBest.score) isPR = at.rounds > 0 ? 1 : 0;
+    summaryText = `${at.rounds} rund${extraReps ? ` + ${extraReps}` : ""} (Ł: ${at.lukaszRounds} • A: ${at.aniaRounds})`;
+    detailsLines.push(`Łukasz: ${at.lukaszRounds} rund • Ania: ${at.aniaRounds} rund • Czas: ${fmtMMSS(at.elapsedSec)}`);
+    const myItems = APP_CONFIG.userKey === "lukasz" ? (cfg.lukaszItems || []) : (cfg.aniaItems || []);
+    const myR = APP_CONFIG.userKey === "lukasz" ? at.lukaszRounds : at.aniaRounds;
+    const eqSets = Math.min(4, Math.max(1, Math.round(Math.max(1, myR) / 2)));
+    myItems.forEach(it => {
+      detailsLines.push(`${it.name}: ${myR * (Number(it.reps) || 0)} powt.`);
+      equivExercises.push({
+        name: it.name, muscle: mapMuscleToActiveProfile(it.muscle), sec: it.sec ? mapMuscleToActiveProfile(it.sec) : "",
+        sets: Array.from({ length: eqSets }, () => ({ weight: 0, reps: Number(it.reps) || 10, done: true }))
+      });
+      setsDone += eqSets;
+    });
+  } else if (at.engine === "duo_lock") {
+    const allHit = (cfg.targets || []).every((t, i) => (at.targetCounts[i] || 0) >= (Number(t.target) || 1));
+    if (allHit && (!prevBest || at.elapsedSec < prevBest.score)) isPR = 1;
+    summaryText = `Czas: ${fmtMMSS(at.elapsedSec)} • Zamek Ł: ${fmtMMSS(at.lockLSec)} / A: ${fmtMMSS(at.lockASec)}`;
+    detailsLines.push(`${cfg.lockExercise || "Deska"} — Łukasz: ${fmtMMSS(at.lockLSec)}, Ania: ${fmtMMSS(at.lockASec)}`);
+    (cfg.targets || []).forEach((t, i) => {
+      const doneVal = at.targetCounts[i] || 0;
+      detailsLines.push(`${t.name}: ${doneVal} / ${t.target}`);
+      const mId = APP_CONFIG.userKey === "lukasz" ? (t.muscleL || "nogi") : (t.muscleA || "uda");
+      equivExercises.push({
+        name: t.name, muscle: mapMuscleToActiveProfile(mId), sec: "",
+        sets: Array.from({ length: 3 }, () => ({ weight: 0, reps: Math.round(doneVal / 6), done: true }))
+      });
+      setsDone += 3;
+    });
+    equivExercises.push({
+      name: cfg.lockExercise || "Deska",
+      muscle: APP_CONFIG.userKey === "lukasz" ? "brzuch" : "mobilnosc", sec: "",
+      sets: [{ weight: 0, reps: APP_CONFIG.userKey === "lukasz" ? at.lockLSec : at.lockASec, done: true }]
+    });
+    setsDone += 1;
+  }
+
+  const duoSessionId = at.scope === "duo" ? ("duo_" + Date.now()) : "";
+  const entry = {
+    id: "w_" + Date.now(),
+    duoSessionId,
+    date: todayStr(0),
+    ts: Date.now(),
+    templateId: cfg.id,
+    name: cfg.name,
+    loc: cfg.loc || "home",
+    durationMin: Math.max(1, Math.round(at.elapsedSec / 60)),
+    setsDone: Math.max(1, setsDone),
+    tonnage: 0,
+    prCount: isPR,
+    energy: "high",
+    note,
+    exercises: equivExercises,
+    timedMeta: {
+      workoutId: cfg.id,
+      engine: at.engine,
+      isDuo: at.scope === "duo",
+      summaryText,
+      detailsLines,
+      rounds: at.rounds,
+      extraReps,
+      elapsedSec: at.elapsedSec,
+      lukaszRounds: at.lukaszRounds,
+      aniaRounds: at.aniaRounds,
+      lockLSec: at.lockLSec,
+      lockASec: at.lockASec
+    }
+  };
+
+  state.history.unshift(entry);
+  if (at.scope === "duo") pushDuoSessionToCloud(entry);
+
+  stopTimedSessionCleanup();
+  state.liveStatus = { active: false };
+  saveAndSync();
+  closeModal();
+  render();
+  openWorkoutSummaryModal(entry);
+}
+
+// ---- Full Timed Workout Editor (Solo & Duo) ----
+function openTimedEditorModal(id, scope) {
+  draftTimedScope = scope;
+  const list = scope === "duo" ? (sharedData.duoTimedWorkouts || DEFAULT_DUO_TIMED) : (state.timedWorkouts || []);
+  const existing = id ? list.find(x => x.id === id) : null;
+
+  if (existing) {
+    draftTimed = JSON.parse(JSON.stringify(existing));
+  } else if (scope === "duo") {
+    draftTimed = {
+      id: "duo_cust_" + Date.now(),
+      engine: "duo_relay",
+      name: "Nowa sztafeta Duo",
+      durationMin: 14,
+      loc: "home",
+      lukaszItems: [{ name: "Pompki klasyczne", reps: 10, muscle: "klatka", sec: "" }],
+      aniaItems: [{ name: "Przysiady", reps: 15, muscle: "uda", sec: "" }],
+      lockExercise: "Deska (Plank)",
+      strictLock: true,
+      steps: [5, 10, 15],
+      targets: [{ name: "Przysiady", target: 120, muscleL: "nogi", muscleA: "uda" }]
+    };
+  } else {
+    draftTimed = {
+      id: "tm_cust_" + Date.now(),
+      engine: "amrap",
+      name: "Mój trening czasowy",
+      durationMin: 15,
+      rounds: 4,
+      stationSec: 60,
+      loc: "home",
+      items: [{ name: "Przysiady", reps: 15, muscle: APP_CONFIG.muscles[0].id, sec: "" }],
+      stations: [{ name: "Deska", mode: "time", workSec: 40, reps: 12, muscle: APP_CONFIG.muscles[0].id, sec: "" }]
+    };
+  }
+  renderTimedEditorModal();
+}
+
+function changeDraftTimedEngine(newEng) {
+  if (!draftTimed) return;
+  draftTimed.engine = newEng;
+  if (newEng === "amrap" && (!draftTimed.items || !draftTimed.items.length)) {
+    draftTimed.items = [{ name: "Przysiady", reps: 15, muscle: APP_CONFIG.muscles[0].id, sec: "" }];
+    draftTimed.durationMin = draftTimed.durationMin || 15;
+  }
+  if (newEng === "emom" && (!draftTimed.stations || !draftTimed.stations.length)) {
+    draftTimed.stations = [{ name: "Deska", mode: "time", workSec: 40, reps: 12, muscle: APP_CONFIG.muscles[0].id, sec: "" }];
+    draftTimed.rounds = draftTimed.rounds || 4;
+    draftTimed.stationSec = draftTimed.stationSec || 60;
+  }
+  if (newEng === "duo_relay") {
+    draftTimed.durationMin = draftTimed.durationMin || 16;
+    if (!draftTimed.lukaszItems || !draftTimed.lukaszItems.length) draftTimed.lukaszItems = [{ name: "Pompki klasyczne", reps: 10, muscle: "klatka", sec: "" }];
+    if (!draftTimed.aniaItems || !draftTimed.aniaItems.length) draftTimed.aniaItems = [{ name: "Przysiady", reps: 15, muscle: "uda", sec: "" }];
+  }
+  if (newEng === "duo_lock") {
+    draftTimed.lockExercise = draftTimed.lockExercise || "Deska (Plank)";
+    if (!draftTimed.targets || !draftTimed.targets.length) draftTimed.targets = [{ name: "Przysiady", target: 150, muscleL: "nogi", muscleA: "uda" }];
+    if (!draftTimed.steps) draftTimed.steps = [5, 10, 15];
+  }
+  renderTimedEditorModal();
+}
+
+function addDraftTimedRow(arrKey) {
+  if (!draftTimed) return;
+  if (!Array.isArray(draftTimed[arrKey])) draftTimed[arrKey] = [];
+  if (arrKey === "stations") {
+    draftTimed.stations.push({ name: "Brzuszki", mode: "reps", workSec: 40, reps: 12, muscle: APP_CONFIG.muscles[0].id, sec: "" });
+  } else if (arrKey === "targets") {
+    draftTimed.targets.push({ name: "Pompki klasyczne", target: 60, muscleL: "klatka", muscleA: "klatka" });
+  } else {
+    draftTimed[arrKey].push({ name: "Przysiady", reps: 10, muscle: APP_CONFIG.muscles[0].id, sec: "" });
+  }
+  renderTimedEditorModal();
+}
+
+function removeDraftTimedRow(arrKey, idx) {
+  if (!draftTimed || !Array.isArray(draftTimed[arrKey]) || draftTimed[arrKey].length <= 1) {
+    showToast("Musi pozostać przynajmniej 1 pozycja");
+    return;
+  }
+  draftTimed[arrKey].splice(idx, 1);
+  renderTimedEditorModal();
+}
+
+function pickLibForDraftTimed(arrKey, idx, libName) {
+  if (!libName || !draftTimed || !draftTimed[arrKey] || !draftTimed[arrKey][idx]) return;
+  const libEx = getLibraryExercises().find(x => x.name === libName);
+  draftTimed[arrKey][idx].name = libName;
+  if (libEx) {
+    if (arrKey === "targets") {
+      draftTimed[arrKey][idx].muscleL = libEx.muscle;
+      draftTimed[arrKey][idx].muscleA = libEx.muscle;
+    } else {
+      draftTimed[arrKey][idx].muscle = libEx.muscle;
+      draftTimed[arrKey][idx].sec = libEx.sec || "";
+      draftTimed[arrKey][idx].anim = libEx.anim || "";
+    }
+  }
+  renderTimedEditorModal();
+}
+
+function isBuiltInTimedId(id) {
+  return ["tm_cindy", "tm_flow_back_hips", "duo_relay", "duo_plank_lock"].includes(id);
+}
+
+function restoreDefaultTimed(id, scope) {
+  const src = scope === "duo" ? DEFAULT_DUO_TIMED : (APP_CONFIG.defaultTimedWorkouts || []);
+  const def = src.find(x => x.id === id);
+  if (!def) return;
+  draftTimed = JSON.parse(JSON.stringify(def));
+  renderTimedEditorModal();
+  showToast("↺ Przywrócono ustawienia domyślne (kliknij Zapisz)");
+}
+
+function renderTimedEditorModal() {
+  if (!draftTimed) return;
+  const d = draftTimed;
+  const libList = getLibraryExercises();
+  const libSelect = (arrKey, idx) => `
+    <select style="font-size:12px;padding:6px 8px;margin-bottom:5px" onchange="pickLibForDraftTimed('${arrKey}',${idx},this.value)">
+      <option value="">📚 Wybierz z bazy (opcjonalnie)...</option>
+      ${libList.map(x => `<option value="${esc(x.name)}">${esc(x.name)}</option>`).join("")}
+    </select>
+  `;
+
+  let bodyHTML = "";
+  if (d.engine === "amrap") {
+    bodyHTML = `
+      <div class="field"><label>Czas całkowity (minuty)</label><input type="number" min="2" max="90" class="text-input" value="${d.durationMin || 20}" oninput="draftTimed.durationMin=Math.max(1,Number(this.value)||1)" /></div>
+      <div class="row-between" style="margin:8px 0 6px"><span class="small muted" style="font-weight:800">ĆWICZENIA W 1 RUNDZIE</span><button class="btn btn-ghost btn-sm" onclick="addDraftTimedRow('items')">➕ Dodaj</button></div>
+      ${(d.items || []).map((it, i) => `
+        <div style="background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:9px;margin-bottom:7px">
+          <div class="row-between" style="margin-bottom:5px"><span class="small muted" style="font-weight:800">#${i + 1}</span><button class="btn btn-danger btn-sm" style="padding:2px 8px" onclick="removeDraftTimedRow('items',${i})">✕</button></div>
+          ${libSelect("items", i)}
+          <div style="display:grid;grid-template-columns:1fr 76px;gap:6px">
+            <input class="text-input" style="padding:7px" value="${esc(it.name)}" placeholder="Nazwa ćwiczenia" oninput="draftTimed.items[${i}].name=this.value" />
+            <input type="number" min="1" class="text-input" style="padding:7px" value="${it.reps}" placeholder="Powt." oninput="draftTimed.items[${i}].reps=Math.max(1,Number(this.value)||1)" />
+          </div>
+        </div>
+      `).join("")}
+    `;
+  } else if (d.engine === "emom") {
+    bodyHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="field"><label>Liczba rund</label><input type="number" min="1" max="20" class="text-input" value="${d.rounds || 4}" oninput="draftTimed.rounds=Math.max(1,Number(this.value)||1)" /></div>
+        <div class="field"><label>Długość stacji (sek.)</label><input type="number" min="20" max="180" step="5" class="text-input" value="${d.stationSec || 60}" oninput="draftTimed.stationSec=Math.max(20,Number(this.value)||60)" /></div>
+      </div>
+      <div class="row-between" style="margin:8px 0 6px"><span class="small muted" style="font-weight:800">STACJE (KOLEJNOŚĆ)</span><button class="btn btn-ghost btn-sm" onclick="addDraftTimedRow('stations')">➕ Stacja</button></div>
+      ${(d.stations || []).map((st, i) => `
+        <div style="background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:9px;margin-bottom:7px">
+          <div class="row-between" style="margin-bottom:5px"><span class="small muted" style="font-weight:800">Stacja #${i + 1}</span><button class="btn btn-danger btn-sm" style="padding:2px 8px" onclick="removeDraftTimedRow('stations',${i})">✕</button></div>
+          ${libSelect("stations", i)}
+          <input class="text-input" style="padding:7px;margin-bottom:6px" value="${esc(st.name)}" placeholder="Nazwa ćwiczenia" oninput="draftTimed.stations[${i}].name=this.value" />
+          <div style="display:grid;grid-template-columns:1fr 90px;gap:6px">
+            <select style="padding:7px" onchange="draftTimed.stations[${i}].mode=this.value;renderTimedEditorModal()">
+              <option value="time" ${st.mode === "time" ? "selected" : ""}>⏱️ Na czas (sek.)</option>
+              <option value="reps" ${st.mode !== "time" ? "selected" : ""}>🔢 Na powtórzenia</option>
+            </select>
+            <input type="number" min="1" class="text-input" style="padding:7px" value="${st.mode === "time" ? (st.workSec || 40) : (st.reps || 10)}" oninput="if(draftTimed.stations[${i}].mode==='time')draftTimed.stations[${i}].workSec=Math.max(5,Number(this.value)||5);else draftTimed.stations[${i}].reps=Math.max(1,Number(this.value)||1);" />
+          </div>
+        </div>
+      `).join("")}
+    `;
+  } else if (d.engine === "duo_relay") {
+    const renderSide = (key, title, col) => `
+      <div class="row-between" style="margin:8px 0 6px"><span class="small" style="font-weight:800;color:${col}">${title}</span><button class="btn btn-ghost btn-sm" onclick="addDraftTimedRow('${key}')">➕ Dodaj</button></div>
+      ${(d[key] || []).map((it, i) => `
+        <div style="background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:8px;margin-bottom:6px">
+          <div style="display:grid;grid-template-columns:1fr 68px 34px;gap:5px;align-items:center">
+            <input class="text-input" style="padding:7px;font-size:13px" value="${esc(it.name)}" placeholder="Ćwiczenie" oninput="draftTimed.${key}[${i}].name=this.value" />
+            <input type="number" min="1" class="text-input" style="padding:7px;font-size:13px" value="${it.reps}" oninput="draftTimed.${key}[${i}].reps=Math.max(1,Number(this.value)||1)" />
+            <button class="btn btn-danger btn-sm" style="padding:6px 0" onclick="removeDraftTimedRow('${key}',${i})">✕</button>
+          </div>
+        </div>
+      `).join("")}
+    `;
+    bodyHTML = `
+      <div class="field"><label>Czas sztafety (minuty)</label><input type="number" min="2" max="60" class="text-input" value="${d.durationMin || 16}" oninput="draftTimed.durationMin=Math.max(2,Number(this.value)||16)" /></div>
+      ${renderSide("lukaszItems", "RUNDA ŁUKASZA", "#38bdf8")}
+      ${renderSide("aniaItems", "RUNDA ANI", "#ec4899")}
+    `;
+  } else if (d.engine === "duo_lock") {
+    bodyHTML = `
+      <div class="field"><label>Ćwiczenie „Zamek” (trzymane w tle)</label><input class="text-input" value="${esc(d.lockExercise || "Deska (Plank)")}" oninput="draftTimed.lockExercise=this.value" placeholder="np. Deska / Krzesełko przy ścianie" /></div>
+      <div class="field">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+          <input type="checkbox" ${d.strictLock !== false ? "checked" : ""} onchange="draftTimed.strictLock=this.checked" />
+          <span>Wymagaj aktywnego zamka do nabijania powtórzeń</span>
+        </label>
+      </div>
+      <div class="row-between" style="margin:8px 0 6px"><span class="small muted" style="font-weight:800">WSPÓLNA PULA CELÓW</span><button class="btn btn-ghost btn-sm" onclick="addDraftTimedRow('targets')">➕ Cel</button></div>
+      ${(d.targets || []).map((t, i) => `
+        <div style="background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:8px;margin-bottom:6px">
+          <div style="display:grid;grid-template-columns:1fr 78px 34px;gap:5px;align-items:center">
+            <input class="text-input" style="padding:7px;font-size:13px" value="${esc(t.name)}" placeholder="Ćwiczenie" oninput="draftTimed.targets[${i}].name=this.value" />
+            <input type="number" min="10" class="text-input" style="padding:7px;font-size:13px" value="${t.target}" oninput="draftTimed.targets[${i}].target=Math.max(1,Number(this.value)||10)" />
+            <button class="btn btn-danger btn-sm" style="padding:6px 0" onclick="removeDraftTimedRow('targets',${i})">✕</button>
+          </div>
+        </div>
+      `).join("")}
+    `;
+  }
+
+  const engineOpts = draftTimedScope === "duo"
+    ? `<option value="duo_relay" ${d.engine === "duo_relay" ? "selected" : ""}>💞 Sztafeta (AMRAP na zmianę)</option>
+       <option value="duo_lock" ${d.engine === "duo_lock" ? "selected" : ""}>🧱 Zamek z Deski (Co-op na czas)</option>`
+    : `<option value="amrap" ${d.engine === "amrap" ? "selected" : ""}>⏱️ AMRAP (ile rund w czasie)</option>
+       <option value="emom" ${d.engine === "emom" ? "selected" : ""}>🔄 EMOM / Flow (stacje co minutę)</option>`;
+
+  openModal(`
+    <div class="card-header">
+      <div class="card-title">✏️ Edytor treningu czasowego</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="field"><label>Nazwa treningu</label><input class="text-input" value="${esc(d.name)}" oninput="draftTimed.name=this.value" /></div>
+    <div class="field"><label>Tryb zegara</label><select onchange="changeDraftTimedEngine(this.value)">${engineOpts}</select></div>
+    ${bodyHTML}
+    <button class="btn btn-primary btn-full" style="margin-top:8px;margin-bottom:7px" onclick="saveDraftTimed()">💾 Zapisz trening czasowy</button>
+    ${isBuiltInTimedId(d.id)
+      ? `<button class="btn btn-ghost btn-full btn-sm" onclick="restoreDefaultTimed('${esc(d.id)}','${draftTimedScope}')">↺ Przywróć domyślny</button>`
+      : `<button class="btn btn-danger btn-full btn-sm" onclick="askConfirm('Usunąć trening?','Ten trening czasowy zostanie usunięty.','deleteTimedConfirmed(\\'${esc(d.id)}\\',\\'${draftTimedScope}\\')')">🗑 Usuń trening</button>`}
+  `);
+}
+
+function saveDraftTimed() {
+  if (!draftTimed) return;
+  draftTimed.name = (draftTimed.name || "").trim() || "Trening czasowy";
+  if (draftTimedScope === "duo") {
+    if (!Array.isArray(sharedData.duoTimedWorkouts)) sharedData.duoTimedWorkouts = JSON.parse(JSON.stringify(DEFAULT_DUO_TIMED));
+    const idx = sharedData.duoTimedWorkouts.findIndex(x => x.id === draftTimed.id);
+    if (idx >= 0) sharedData.duoTimedWorkouts[idx] = draftTimed;
+    else sharedData.duoTimedWorkouts.push(draftTimed);
+    saveDuoTimedToCloud();
+  } else {
+    if (!Array.isArray(state.timedWorkouts)) state.timedWorkouts = [];
+    const idx = state.timedWorkouts.findIndex(x => x.id === draftTimed.id);
+    if (idx >= 0) state.timedWorkouts[idx] = draftTimed;
+    else state.timedWorkouts.push(draftTimed);
+    saveAndSync();
+  }
+  draftTimed = null;
+  closeModal();
+  render();
+  showToast("✅ Zapisano trening czasowy!");
+}
+
+function deleteTimedConfirmed(id, scope) {
+  if (scope === "duo") {
+    sharedData.duoTimedWorkouts = (sharedData.duoTimedWorkouts || []).filter(x => x.id !== id);
+    saveDuoTimedToCloud();
+  } else {
+    state.timedWorkouts = (state.timedWorkouts || []).filter(x => x.id !== id);
+    saveAndSync();
+  }
+  render();
+  showToast("🗑 Usunięto trening czasowy");
+}
+
+// ---- Exercise Library Tab (Baza ćwiczeń + Własne) ----
+function renderLibraryListHTML() {
+  const q = (ui.libQuery || "").toLowerCase().trim();
+  const filtered = getLibraryExercises().filter(ex => {
+    if (ui.libLoc === "custom" && !ex.isCustom) return false;
+    if ((ui.libLoc === "gym" || ui.libLoc === "home") && ex.loc !== ui.libLoc) return false;
+    if (ui.libMuscle !== "all" && ex.muscle !== ui.libMuscle && ex.sec !== ui.libMuscle) return false;
+    if (q && !ex.name.toLowerCase().includes(q) && !getMuscleLabelById(ex.muscle).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (!filtered.length) {
+    return `<div class="card" style="text-align:center;padding:24px 12px"><div style="font-size:32px;margin-bottom:6px">🔍</div><div class="card-title">Brak pasujących ćwiczeń</div><div class="muted small" style="margin-top:4px">Zmień filtry albo dodaj własne ćwiczenie przyciskiem <b>➕ Własne</b>.</div></div>`;
+  }
+
+  return filtered.map(ex => `
+    <div class="lib-card">
+      <div style="min-width:0;flex:1;cursor:pointer" onclick="openExerciseDetailModal('library','${jsEsc(ex.id)}',0)">
+        <div class="ex-name">${esc(ex.name)}</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px">
+          <span class="badge" style="font-size:10px;padding:2px 7px">${esc(getMuscleLabelById(ex.muscle))}</span>
+          ${ex.sec ? `<span class="badge green" style="font-size:10px;padding:2px 7px">+ ${esc(getMuscleLabelById(ex.sec))}</span>` : ""}
+          <span class="badge" style="font-size:10px;padding:2px 7px;background:var(--card2);color:var(--muted)">${ex.loc === "home" ? "🏠 Dom" : "🏋️ Siłownia"}</span>
+          ${ex.isCustom ? `<span class="badge partner" style="font-size:10px;padding:2px 7px">⭐ Własne</span>` : ""}
+        </div>
+      </div>
+      <div style="display:flex;gap:5px;align-items:center;flex-shrink:0">
+        <button class="ex-info-btn" title="Technika i animacja" onclick="openExerciseDetailModal('library','${jsEsc(ex.id)}',0)">i</button>
+        <button class="btn btn-ghost btn-sm" onclick="openAddLibToTemplateModal('${jsEsc(ex.id)}')">+ Plan</button>
+        ${ex.isCustom ? `<button class="btn btn-ghost btn-sm" style="padding:7px 8px" title="Edytuj własne" onclick="openCustomExerciseModal('${jsEsc(ex.id)}')">✏️</button>` : ""}
+      </div>
+    </div>
+  `).join("");
+}
+
+function updateLibraryListOnly() {
+  const el = document.getElementById("libResultsContainer");
   if (el) el.innerHTML = renderLibraryListHTML();
 }
 
 function renderLibraryView() {
-  const all = getLibraryExercises();
+  const totalCount = getLibraryExercises().length;
   const customCount = (state.customExercises || []).length;
-
-  const locChips = [
-    { id: "all", label: `Wszystkie (${all.length})` },
-    { id: "gym", label: "🏋️ Siłownia" },
-    { id: "home", label: "🏠 Dom" },
-    { id: "custom", label: `⭐ Własne (${customCount})` }
-  ].map(c => `<button class="chip ${ui.libLoc === c.id ? "active" : ""}" onclick="ui.libLoc='${c.id}';render()">${c.label}</button>`).join("");
-
-  const muscleChips = `<button class="chip ${ui.libMuscle === "all" ? "active" : ""}" onclick="ui.libMuscle='all';render()">Wszystkie partie</button>` +
-    APP_CONFIG.muscles.map(m =>
-      `<button class="chip ${ui.libMuscle === m.id ? "active" : ""}" onclick="ui.libMuscle='${m.id}';render()">${esc(m.label)}</button>`
-    ).join("");
+  const muscleChips = [{ id: "all", label: "Wszystkie partie" }, ...APP_CONFIG.muscles].map(m =>
+    `<button class="chip ${ui.libMuscle === m.id ? "active" : ""}" onclick="ui.libMuscle='${m.id}';render()">${esc(m.label)}</button>`
+  ).join("");
 
   return `
-    <div class="card">
+    <div class="card" style="padding:13px">
       <div class="card-header" style="margin-bottom:8px">
         <div>
-          <div class="card-title">📚 Baza ćwiczeń</div>
-          <div class="card-sub">Przeglądaj animacje, technikę i dodawaj własne</div>
+          <div class="card-title">📚 Baza ćwiczeń (${totalCount})</div>
+          <div class="card-sub">Animacje SVG offline, opisy techniki i własne (${customCount})</div>
         </div>
         <button class="btn btn-primary btn-sm" onclick="openCustomExerciseModal(null)">➕ Własne</button>
       </div>
       <div class="field" style="margin-bottom:9px">
-        <input class="text-input" id="libSearchInput" placeholder="🔍 Szukaj ćwiczenia lub partii..." value="${esc(ui.libQuery)}" oninput="updateLibrarySearch(this.value)" />
+        <input class="text-input" value="${esc(ui.libQuery)}" placeholder="🔍 Szukaj ćwiczenia lub partii..." oninput="ui.libQuery=this.value;updateLibraryListOnly()" />
       </div>
-      <div class="lib-filter-scroll" style="margin-bottom:6px">${locChips}</div>
+      <div class="lib-filter-scroll" style="margin-bottom:6px">
+        <button class="chip ${ui.libLoc === "all" ? "active" : ""}" onclick="ui.libLoc='all';render()">Wszystkie</button>
+        <button class="chip ${ui.libLoc === "gym" ? "active" : ""}" onclick="ui.libLoc='gym';render()">🏋️ Siłownia</button>
+        <button class="chip ${ui.libLoc === "home" ? "active" : ""}" onclick="ui.libLoc='home';render()">🏠 Dom</button>
+        <button class="chip ${ui.libLoc === "custom" ? "active" : ""}" onclick="ui.libLoc='custom';render()">⭐ Własne (${customCount})</button>
+      </div>
       <div class="lib-filter-scroll">${muscleChips}</div>
     </div>
-    <div id="libraryList">${renderLibraryListHTML()}</div>
+    <div id="libResultsContainer">${renderLibraryListHTML()}</div>
   `;
 }
 
-function openCustomExerciseModal(editId) {
-  const existing = editId ? (state.customExercises || []).find(x => x.id === editId) : null;
-  const muscleOpts = selId => APP_CONFIG.muscles.map(m => `<option value="${m.id}" ${m.id === selId ? "selected" : ""}>${esc(m.label)}</option>`).join("");
-  const secOpts = selId => `<option value="">— Brak —</option>` + muscleOpts(selId);
-  const animOpts = selAnim => `<option value="">Automatyczna (wg nazwy/partii)</option>` +
-    ANIM_CHOICES.map(a => `<option value="${a.id}" ${a.id === selAnim ? "selected" : ""}>${esc(a.label)}</option>`).join("");
-
-  openModal(`
-    <div class="card-header">
-      <div class="card-title">${existing ? "✏️ Edytuj własne ćwiczenie" : "➕ Nowe własne ćwiczenie"}</div>
-      <button class="icon-btn" onclick="closeModal()">✕</button>
-    </div>
-    <div class="field">
-      <label>Nazwa ćwiczenia</label>
-      <input class="text-input" id="ceName" value="${esc(existing ? existing.name : "")}" placeholder="np. Wznosy kolan na poręczach" />
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <div class="field">
-        <label>Miejsce</label>
-        <select id="ceLoc">
-          <option value="gym" ${!existing || existing.loc === "gym" ? "selected" : ""}>🏋️ Siłownia</option>
-          <option value="home" ${existing && existing.loc === "home" ? "selected" : ""}>🏠 Dom</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Główna partia</label>
-        <select id="ceMuscle">${muscleOpts(existing ? existing.muscle : APP_CONFIG.muscles[0].id)}</select>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <div class="field">
-        <label>Partia pomocnicza</label>
-        <select id="ceSec">${secOpts(existing ? existing.sec : "")}</select>
-      </div>
-      <div class="field">
-        <label>Animacja ruchu</label>
-        <select id="ceAnim">${animOpts(existing ? existing.anim : "")}</select>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
-      <div class="field"><label>Serie</label><input type="number" min="1" max="15" class="text-input" id="ceSets" value="${existing ? existing.sets : 3}" /></div>
-      <div class="field"><label>Powt./Sek.</label><input class="text-input" id="ceReps" value="${esc(existing ? existing.reps : "10-12")}" /></div>
-      <div class="field"><label>Ciężar (kg)</label><input type="number" step="0.5" min="0" class="text-input" id="ceWt" value="${existing ? (existing.weight || 0) : 0}" /></div>
-    </div>
-    <div class="field">
-      <label>Własna wskazówka / technika (opcjonalnie)</label>
-      <input class="text-input" id="ceTip" value="${esc(existing ? (existing.tip || "") : "")}" placeholder="np. wolne opuszczanie 3s, ustawienie ławki na 3" />
-    </div>
-    <button class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="saveCustomExercise('${esc(existing ? existing.id : "")}')">💾 Zapisz w bazie</button>
-    ${existing ? `<button class="btn btn-danger btn-full" onclick="askConfirm('Usunąć z bazy?','Własne ćwiczenie zostanie usunięte z bazy ćwiczeń.','deleteCustomExerciseConfirmed(\\'${esc(existing.id)}\\')')">🗑 Usuń ćwiczenie</button>` : ""}
-  `);
-}
-
-function saveCustomExercise(editId) {
-  const name = (document.getElementById("ceName").value || "").trim();
-  if (!name) return showToast("Wpisz nazwę ćwiczenia");
-  const item = {
-    id: editId || ("cust_" + Date.now()),
-    name,
-    loc: document.getElementById("ceLoc").value || "gym",
-    muscle: document.getElementById("ceMuscle").value || APP_CONFIG.muscles[0].id,
-    sec: document.getElementById("ceSec").value || "",
-    anim: document.getElementById("ceAnim").value || "",
-    sets: Math.max(1, Number(document.getElementById("ceSets").value) || 3),
-    reps: (document.getElementById("ceReps").value || "10-12").trim(),
-    weight: Math.max(0, Number(document.getElementById("ceWt").value) || 0),
-    tip: (document.getElementById("ceTip").value || "").trim(),
-    isCustom: true
-  };
-  if (!Array.isArray(state.customExercises)) state.customExercises = [];
-  const idx = state.customExercises.findIndex(x => x.id === item.id);
-  if (idx >= 0) state.customExercises[idx] = item;
-  else state.customExercises.unshift(item);
-
-  saveAndSync();
-  closeModal();
-  render();
-  showToast(editId ? "✅ Zaktualizowano ćwiczenie!" : "⭐ Dodano własne ćwiczenie do bazy!");
-}
-
-function deleteCustomExerciseConfirmed(id) {
-  state.customExercises = (state.customExercises || []).filter(x => x.id !== id);
-  saveAndSync();
-  render();
-  showToast("🗑 Usunięto ćwiczenie z bazy");
-}
-
-function openAddLibraryExToPlanModal(libId) {
+function openAddLibToTemplateModal(libId) {
   const ex = getLibraryExercises().find(x => x.id === libId);
   if (!ex) return;
-  const tplOpts = (state.activeWorkout ? `<option value="__active__">🔥 Bieżący trening na żywo (${esc(state.activeWorkout.name)})</option>` : "") +
-    Object.values(state.templates || {}).map(t => `<option value="${esc(t.id)}">${t.loc === "home" ? "🏠" : "🏋️"} ${esc(t.name)}</option>`).join("");
-
+  const tpls = Object.values(state.templates || {});
+  if (!tpls.length) {
+    showToast("Najpierw utwórz trening w zakładce Plan!");
+    return;
+  }
+  const tplOpts = tpls.map(t => `<option value="${esc(t.id)}">${t.loc === "home" ? "🏠" : "🏋️"} ${esc(t.name)}</option>`).join("");
   openModal(`
     <div class="card-header">
       <div class="card-title">➕ Dodaj do treningu</div>
       <button class="icon-btn" onclick="closeModal()">✕</button>
     </div>
-    <div style="font-weight:800;font-size:14.5px;margin-bottom:10px">${esc(ex.name)}</div>
+    <div class="small" style="font-weight:800;margin-bottom:10px;color:var(--accent)">${esc(ex.name)}</div>
     <div class="field">
       <label>Wybierz trening docelowy</label>
       <select id="libTargetTpl">${tplOpts}</select>
@@ -4829,47 +6161,131 @@ function openAddLibraryExToPlanModal(libId) {
       <div class="field"><label>Powt./Sek.</label><input class="text-input" id="libAddReps" value="${esc(ex.reps || "10-12")}" /></div>
       <div class="field"><label>Ciężar (kg)</label><input type="number" step="0.5" min="0" class="text-input" id="libAddWt" value="${ex.weight || 0}" /></div>
     </div>
-    <button class="btn btn-primary btn-full" onclick="confirmAddLibraryExToPlan('${esc(ex.id)}')">Dodaj do wybranego treningu</button>
+    <button class="btn btn-primary btn-full" onclick="confirmAddLibToTemplate('${jsEsc(ex.id)}')">Dodaj do treningu</button>
   `);
 }
 
-function confirmAddLibraryExToPlan(libId) {
+function confirmAddLibToTemplate(libId) {
   const ex = getLibraryExercises().find(x => x.id === libId);
-  const targetId = document.getElementById("libTargetTpl").value;
-  if (!ex || !targetId) return;
-  const setsN = Math.max(1, Number(document.getElementById("libAddSets").value) || 3);
-  const repsStr = (document.getElementById("libAddReps").value || "10").trim();
-  const repsNum = parseInt(repsStr, 10) || 10;
-  const wtN = Math.max(0, Number(document.getElementById("libAddWt").value) || 0);
+  const tplId = document.getElementById("libTargetTpl")?.value;
+  if (!ex || !tplId || !state.templates[tplId]) return;
+  const sets = Math.max(1, Number(document.getElementById("libAddSets").value) || 3);
+  const reps = (document.getElementById("libAddReps").value || "10").trim();
+  const weight = Math.max(0, Number(document.getElementById("libAddWt").value) || 0);
 
-  if (targetId === "__active__" && state.activeWorkout) {
-    state.activeWorkout.exercises.push({
-      id: ex.id, name: ex.name, muscle: ex.muscle, sec: ex.sec || "", anim: ex.anim || "", tip: ex.tip || "",
-      prevBest: getBestExerciseScore(ex.name), prevText: "",
-      sets: Array.from({ length: setsN }, () => ({ weight: wtN, reps: repsNum, done: false }))
-    });
-    saveLocal(false);
-    closeModal();
-    showToast(`✅ Dodano „${ex.name}” do aktywnego treningu!`);
-  } else if (state.templates[targetId]) {
-    state.templates[targetId].exercises.push({
-      id: ex.id, name: ex.name, muscle: ex.muscle, sec: ex.sec || "", anim: ex.anim || "", tip: ex.tip || "",
-      sets: setsN, reps: repsStr, weight: wtN
-    });
-    saveAndSync();
-    closeModal();
-    showToast(`✅ Dodano do: ${state.templates[targetId].short}`);
-  }
+  state.templates[tplId].exercises.push({
+    id: ex.id,
+    name: ex.name,
+    muscle: ex.muscle,
+    sec: ex.sec || "",
+    anim: ex.anim || "",
+    guideId: ex.guideId || "",
+    tip: ex.tip || "",
+    sets,
+    reps,
+    weight
+  });
+  saveAndSync();
+  closeModal();
+  render();
+  showToast(`✅ Dodano do: ${state.templates[tplId].short}`);
+}
+
+function openCustomExerciseModal(customId) {
+  const existing = customId ? (state.customExercises || []).find(x => x.id === customId) : null;
+  const ex = existing || {
+    id: "cust_" + Date.now(),
+    name: "",
+    loc: "gym",
+    muscle: APP_CONFIG.muscles[0].id,
+    sec: "",
+    anim: "bw_squat",
+    sets: 3,
+    reps: "10-12",
+    weight: 0,
+    tip: ""
+  };
+  const mOpts = sel => APP_CONFIG.muscles.map(m => `<option value="${m.id}" ${m.id === sel ? "selected" : ""}>${esc(m.label)}</option>`).join("");
+  const animOpts = ANIM_CHOICES.map(a => `<option value="${a.id}" ${a.id === ex.anim ? "selected" : ""}>${esc(a.label)}</option>`).join("");
+
+  openModal(`
+    <div class="card-header">
+      <div class="card-title">${existing ? "✏️ Edytuj własne ćwiczenie" : "➕ Nowe własne ćwiczenie"}</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="field"><label>Nazwa ćwiczenia</label><input class="text-input" id="ceName" value="${esc(ex.name)}" placeholder="np. Wyciskanie hantli na skosie" /></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="field">
+        <label>Miejsce</label>
+        <select id="ceLoc">
+          <option value="gym" ${ex.loc === "gym" ? "selected" : ""}>🏋️ Siłownia</option>
+          <option value="home" ${ex.loc === "home" ? "selected" : ""}>🏠 Dom</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Animacja ruchu</label>
+        <select id="ceAnim">${animOpts}</select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="field"><label>Główna partia</label><select id="ceMuscle">${mOpts(ex.muscle)}</select></div>
+      <div class="field"><label>Pomocnicza (opcjonalnie)</label><select id="ceSec"><option value="">Brak</option>${mOpts(ex.sec)}</select></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div class="field"><label>Serie</label><input type="number" min="1" class="text-input" id="ceSets" value="${ex.sets || 3}" /></div>
+      <div class="field"><label>Powt./Sek.</label><input class="text-input" id="ceReps" value="${esc(ex.reps || "10-12")}" /></div>
+      <div class="field"><label>Ciężar (kg)</label><input type="number" step="0.5" min="0" class="text-input" id="ceWt" value="${ex.weight || 0}" /></div>
+    </div>
+    <div class="field"><label>Własny opis / wskazówka techniczna</label><input class="text-input" id="ceTip" value="${esc(ex.tip || "")}" placeholder="np. wolne opuszczanie 3 sekundy, siedzisko poz. 4" /></div>
+    <button class="btn btn-primary btn-full" style="margin-bottom:7px" onclick="saveCustomExercise('${jsEsc(ex.id)}')">💾 Zapisz w bazie</button>
+    ${existing ? `<button class="btn btn-danger btn-full btn-sm" onclick="askConfirm('Usunąć ćwiczenie?','Zniknie z Twojej bazy własnych ćwiczeń.','deleteCustomExerciseConfirmed(\\'${jsEsc(ex.id)}\\')')">🗑 Usuń ćwiczenie</button>` : ""}
+  `);
+}
+
+function saveCustomExercise(id) {
+  const name = (document.getElementById("ceName")?.value || "").trim();
+  if (!name) return showToast("Wpisz nazwę ćwiczenia");
+  const item = {
+    id,
+    name,
+    loc: document.getElementById("ceLoc").value,
+    muscle: document.getElementById("ceMuscle").value,
+    sec: document.getElementById("ceSec").value,
+    anim: document.getElementById("ceAnim").value,
+    sets: Math.max(1, Number(document.getElementById("ceSets").value) || 3),
+    reps: (document.getElementById("ceReps").value || "10").trim(),
+    weight: Math.max(0, Number(document.getElementById("ceWt").value) || 0),
+    tip: (document.getElementById("ceTip").value || "").trim(),
+    isCustom: true
+  };
+  if (!Array.isArray(state.customExercises)) state.customExercises = [];
+  const idx = state.customExercises.findIndex(x => x.id === id);
+  if (idx >= 0) state.customExercises[idx] = item;
+  else state.customExercises.unshift(item);
+  saveAndSync();
+  closeModal();
+  render();
+  showToast("✅ Zapisano ćwiczenie w bazie!");
+}
+
+function deleteCustomExerciseConfirmed(id) {
+  state.customExercises = (state.customExercises || []).filter(x => x.id !== id);
+  saveAndSync();
+  render();
+  showToast("🗑 Usunięto ćwiczenie z bazy");
 }
 
 function render() {
   const main = document.getElementById("mainView");
   if (!main) return;
+  const liveBanner = (activeTimed && ui.tab !== "plan")
+    ? `<div class="timed-banner" onclick="setTab('plan')"><span>⏱️ <b>${esc(activeTimed.config.name)}</b> działa w tle</span><span class="badge">Wróć →</span></div>`
+    : "";
   if (ui.tab === "plan") main.innerHTML = renderPlanView();
-  else if (ui.tab === "library") main.innerHTML = renderLibraryView();
-  else if (ui.tab === "progress") main.innerHTML = renderProgressView();
-  else if (ui.tab === "couple") main.innerHTML = renderCoupleView();
-  else if (ui.tab === "history") main.innerHTML = renderHistoryView();
+  else if (ui.tab === "library") main.innerHTML = liveBanner + renderLibraryView();
+  else if (ui.tab === "progress") main.innerHTML = liveBanner + renderProgressView();
+  else if (ui.tab === "couple") main.innerHTML = liveBanner + renderCoupleView();
+  else if (ui.tab === "history") main.innerHTML = liveBanner + renderHistoryView();
   updateSyncUI();
 }
 
